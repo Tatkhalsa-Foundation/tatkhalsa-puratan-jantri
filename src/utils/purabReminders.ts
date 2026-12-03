@@ -1,5 +1,6 @@
 import type {JantriDay, PersonalDesiDate} from '../data/types';
-import {addDaysIso, getJantriDay, toGurmukhiNumerals} from './bikramiEngine';
+import {addDaysIso, toGurmukhiNumerals} from './bikramiCore';
+import {getJantriDayLite, type PerpetualEventsResolver} from './jantriLite';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from './personalDates';
 
 export const LAST_NOTIFIED_TOMORROW_KEY = 'tatkhalsa_last_notified_tomorrow_v1';
@@ -28,9 +29,10 @@ export interface TomorrowReminderSummary {
 export function getTomorrowObservances(
   todayIso: string,
   personalDates: PersonalDesiDate[] = [],
+  perpetualResolver?: PerpetualEventsResolver | null,
 ): TomorrowReminderSummary {
   const tomorrowIso = addDaysIso(todayIso, 1);
-  const tomorrowDay = getJantriDay(tomorrowIso, true);
+  const tomorrowDay = getJantriDayLite(tomorrowIso, true, perpetualResolver);
   const items: TomorrowReminderItem[] = [];
 
   if (tomorrowDay.solar.isSangrand) {
@@ -130,7 +132,7 @@ export function dispatchTomorrowPurabNotification(
   try {
     new Notification(isPa ? summary.titlePa : summary.titleEn, {
       body: isPa ? summary.bodyPa : summary.bodyEn,
-      icon: './logo.png?v=3',
+      icon: './logo.png?v=5',
       tag: `tatkhalsa-purab-${summary.tomorrowIso}`,
     });
     setLastNotifiedTomorrowIso(summary.tomorrowIso);

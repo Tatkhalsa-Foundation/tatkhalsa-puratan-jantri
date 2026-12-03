@@ -166,12 +166,12 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                   ? 'Gregorian → Puratan Bikrami Lookup · ਤਾਰੀਖ਼ ਖੋਜ'
                   : 'Gregorian → Puratan Bikrami Date Lookup'}
             </p>
-            <h2
+            <p
               id="date-lookup-heading"
               className="mt-0.5 font-display text-2xl font-semibold text-[var(--text-heading)]"
             >
               {isPa ? 'ਕਿਸੇ ਵੀ ਤਾਰੀਖ਼ (1900–2150+) ਦਾ ਦੇਸੀ ਮਹੀਨਾ ਅਤੇ ਤਿਥੀ ਵੇਖੋ' : 'Convert Any Date (1900–2150+)'}
-            </h2>
+            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto">
@@ -245,6 +245,7 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
               <MoonPhaseIcon
                 elongationDeg={lookupResult.day.lunar.elongationDeg}
                 size={48}
+                decorative
                 className="shrink-0 mt-0.5"
               />
               <div className="min-w-0 space-y-1">
@@ -488,7 +489,7 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                       <span className={`font-semibold ${categoryColor(item.category)}`}>
                         {categoryLabel(item.category, isPa)}
                       </span>
-                      <span aria-hidden="true" className="text-[var(--accent-gold)]">
+                      <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
                         ·
                       </span>
                       <span className="font-medium text-[var(--text-secondary)]">
@@ -496,7 +497,7 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                       </span>
                       {item.citationCount > 0 && (
                         <>
-                          <span aria-hidden="true" className="text-[var(--accent-gold)]">
+                          <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
                             ·
                           </span>
                           <span className="text-[var(--text-faint)] inline-flex items-center gap-1">

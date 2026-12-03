@@ -5,7 +5,7 @@ import {
   getBikramiSolarDate,
   getSolarMonthSpansForSambat,
   toGurmukhiNumerals,
-} from './bikramiEngine';
+} from './bikramiCore';
 
 export const PERSONAL_DATES_STORAGE_KEY = 'tatkhalsa_personal_desi_dates_v1';
 

@@ -2,7 +2,7 @@ import {CalendarHeart, CalendarPlus, Plus, Trash2, X} from 'lucide-react';
 import React, {useEffect, useState} from 'react';
 import {BIKRAMI_MONTHS} from '../data/sambatData';
 import type {LanguageMode, PersonalDateKind, PersonalDesiDate} from '../data/types';
-import {formatGregorianDate, toGurmukhiNumerals} from '../utils/bikramiEngine';
+import {formatGregorianDate, toGurmukhiNumerals} from '../utils/bikramiCore';
 import {
   formatPersonalDesiDateLabel,
   getMaxDaysForBikramiMonth,
@@ -135,7 +135,7 @@ export const PersonalDatesDrawer: React.FC<PersonalDatesDrawerProps> = ({
             aria-label={isPa ? 'ਬੰਦ ਕਰੋ' : 'Close My Desi Dates drawer'}
             className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors shrink-0 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -313,7 +313,7 @@ export const PersonalDatesDrawer: React.FC<PersonalDatesDrawerProps> = ({
                           <span className="font-semibold text-[var(--accent-personal)]">
                             {isPa ? desiPa : `${desiEn} · ${desiPa}`}
                           </span>
-                          <span aria-hidden="true" className="text-[var(--accent-gold)]">
+                          <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
                             ·
                           </span>
                           <span className="text-[var(--text-muted)]">
@@ -348,7 +348,7 @@ export const PersonalDatesDrawer: React.FC<PersonalDatesDrawerProps> = ({
                         aria-label={isPa ? `'${pd.title}' ਹਟਾਓ` : `Delete '${pd.title}'`}
                         className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-md text-[var(--text-faint)] hover:text-[var(--accent-shaheedi)] hover:bg-[var(--bg-hover)] transition-colors shrink-0 cursor-pointer"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </li>
                   );

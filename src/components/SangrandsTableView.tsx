@@ -8,7 +8,7 @@ import {
   formatNum,
   getSolarMonthSpansForSambat,
   toGurmukhiNumerals,
-} from '../utils/bikramiEngine';
+} from '../utils/bikramiCore';
 
 const PERPETUAL_SANGRAND_SAMBATS = Array.from({length: 16}, (_, i) => 2080 + i);
 

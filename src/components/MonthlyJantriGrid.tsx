@@ -8,7 +8,7 @@ import {
   Printer,
   SlidersHorizontal,
 } from 'lucide-react';
-import React, {useMemo, useRef, useState} from 'react';
+import React, {memo, useMemo, useRef, useState} from 'react';
 import {getBikramiMonthMeta, GREGORIAN_MONTHS, WEEKDAYS} from '../data/sambatData';
 import type {
   CalendarGridMode,
@@ -30,7 +30,7 @@ import {
   SUPPORTED_MAX_MONTH,
   SUPPORTED_MIN_MONTH,
   toGurmukhiNumerals,
-} from '../utils/bikramiEngine';
+} from '../utils/bikramiCore';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from '../utils/personalDates';
 import {MoonPhaseIcon} from './MoonPhaseIcon';
 import {PWAInstallButton} from './PWAInstallButton';
@@ -109,7 +109,7 @@ function dayMatchesFilter(
   return day.events.some((e) => e.category === filter);
 }
 
-export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
+export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
   gridMode,
   activeSambat,
   activeMonthId,
@@ -226,52 +226,52 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
       {/* Compact Calendar-First Toolbar */}
       <div className="space-y-3 border-b border-[var(--border-subtle)] pb-3.5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-start justify-between gap-2 sm:block min-w-0">
-            <div className="min-w-0">
+          <div className="space-y-1 sm:space-y-0.5 min-w-0">
+            <div className="flex items-center justify-between gap-2 sm:block min-w-0 min-h-[44px] sm:min-h-0">
               <h2
                 id="monthly-jantri-heading"
-                className={`font-display text-2xl sm:text-3xl font-semibold text-[var(--text-heading)] leading-tight ${
+                className={`font-display text-xl sm:text-3xl font-semibold text-[var(--text-heading)] leading-tight whitespace-nowrap truncate ${
                   isPa ? 'font-gurmukhi' : ''
                 }`}
               >
                 {primaryHeading}
               </h2>
-              <p className="mt-0.5 text-xs sm:text-sm font-medium text-[var(--accent-primary-text)]">
-                {secondarySubheading}
-              </p>
-            </div>
 
-            {/* Mobile-only bold < Today > inline with month heading */}
-            <div className="inline-flex sm:hidden items-center gap-1.5 shrink-0 pt-0.5">
-              <button
-                type="button"
-                onClick={onPrevMonth}
-                disabled={!canGoPrev}
-                data-testid="prev-month-btn-mobile"
-                aria-label={isPa ? 'ਪਿਛਲਾ ਮਹੀਨਾ' : 'Previous month'}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-heading)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={onGoToday}
-                data-testid="today-btn-mobile"
-                className="min-h-[44px] px-3 text-xs font-semibold rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-heading)] hover:bg-[var(--bg-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {isPa ? 'ਅੱਜ' : 'Today'}
-              </button>
-              <button
-                type="button"
-                onClick={onNextMonth}
-                disabled={!canGoNext}
-                data-testid="next-month-btn-mobile"
-                aria-label={isPa ? 'ਅਗਲਾ ਮਹੀਨਾ' : 'Next month'}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-heading)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
-              </button>
+              {/* Mobile-only bold < Today > inline with month heading */}
+              <div className="inline-flex sm:hidden items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={onPrevMonth}
+                  disabled={!canGoPrev}
+                  data-testid="prev-month-btn-mobile"
+                  aria-label={isPa ? 'ਪਿਛਲਾ ਮਹੀਨਾ' : 'Previous month'}
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-heading)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onGoToday}
+                  data-testid="today-btn-mobile"
+                  className="min-h-[44px] px-3 text-xs font-semibold rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-heading)] hover:bg-[var(--bg-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {isPa ? 'ਅੱਜ' : 'Today'}
+                </button>
+                <button
+                  type="button"
+                  onClick={onNextMonth}
+                  disabled={!canGoNext}
+                  data-testid="next-month-btn-mobile"
+                  aria-label={isPa ? 'ਅਗਲਾ ਮਹੀਨਾ' : 'Next month'}
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-heading)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+                </button>
+              </div>
             </div>
+            <p className="text-xs sm:text-sm font-medium text-[var(--accent-primary-text)] leading-5 min-h-[20px]">
+              {secondarySubheading}
+            </p>
           </div>
 
           {/* Primary Month Nav (Desktop) + Balanced + My Desi Dates & Filter & Export */}
@@ -532,7 +532,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
       </div>
 
       {/* Plain-Language Legend (Unboxed typography with clear helpers) */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--text-muted)]">
+      <div className="flex flex-wrap items-center content-start gap-x-3 sm:gap-x-4 gap-y-1.5 min-h-[60px] sm:min-h-[20px] text-xs text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-primary)]" aria-hidden="true" />
           <span>
@@ -540,11 +540,11 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
           </span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <MoonPhaseIcon elongationDeg={180} size={13} />
+          <MoonPhaseIcon elongationDeg={180} size={13} decorative />
           <span>{isPa ? 'ਪੂਰਨਮਾਸ਼ੀ (ਪੂਰਾ ਚੰਨ)' : 'Puranmashi (Full Moon)'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <MoonPhaseIcon elongationDeg={0} size={13} />
+          <MoonPhaseIcon elongationDeg={0} size={13} decorative />
           <span>{isPa ? 'ਮੱਸਿਆ (ਅਮਾਵਸਿਆ)' : 'Masya (New Moon)'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -565,7 +565,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
         className="min-h-[430px] sm:min-h-[630px] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] touch-pan-y"
       >
         {/* Weekday Headers */}
-        <div className="grid grid-cols-7 border-b border-[var(--border-subtle)] bg-[var(--grid-header-bg)] text-[var(--grid-header-text)]">
+        <div className="grid grid-cols-7 min-h-[37px] border-b border-[var(--border-subtle)] bg-[var(--grid-header-bg)] text-[var(--grid-header-text)]">
           {WEEKDAYS.map((wd) => (
             <div
               key={wd.index}
@@ -699,12 +699,12 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
                             : 'text-[var(--text-faint)]'
                     }`}
                   >
-                    <span className="sm:hidden">
+                    <span className="sm:hidden" aria-hidden="true">
                       {isPa
                         ? `${day.lunar.pakshPa[0]}${toGurmukhiNumerals(day.lunar.pakshDay)}`
                         : `${day.lunar.paksh[0]}${day.lunar.pakshDay}`}
                     </span>
-                    <span className="hidden sm:inline">
+                    <span className="hidden sm:inline" aria-hidden="true">
                       {isPa ? day.lunar.shortTithiPa : day.lunar.shortTithiEn}
                     </span>
                   </span>
@@ -713,6 +713,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
                     <MoonPhaseIcon
                       elongationDeg={day.lunar.elongationDeg}
                       size={14}
+                      decorative
                       className="shrink-0"
                     />
                   )}
@@ -952,6 +953,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
                       <MoonPhaseIcon
                         elongationDeg={day.lunar.elongationDeg}
                         size={22}
+                        decorative
                         className="mt-0.5"
                       />
                       <ChevronRight
@@ -968,4 +970,4 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = ({
       </div>
     </section>
   );
-};
+});

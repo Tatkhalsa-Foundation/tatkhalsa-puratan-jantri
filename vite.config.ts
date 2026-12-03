@@ -14,8 +14,7 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'logo.png',
-          'og-jantri-v3.png',
+          'logo.webp',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -53,7 +52,8 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,webp,svg,json,woff2}'],
+          globIgnores: ['og-jantri-*.png', 'logo.png', 'assets/aistudio/**'],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,

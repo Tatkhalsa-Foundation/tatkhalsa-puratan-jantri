@@ -1,5 +1,5 @@
 import {BookOpen, CalendarDays, Check, Compass, Flame, Moon, Printer, Sun} from 'lucide-react';
-import React, {useEffect, useRef, useState} from 'react';
+import React, {memo, useEffect, useRef, useState} from 'react';
 import type {LanguageMode, ThemeId} from '../data/types';
 import {PWAInstallButton} from './PWAInstallButton';
 
@@ -33,9 +33,9 @@ const LANG_OPTIONS: readonly {
   shortLabel: string;
   ariaLabel: string;
 }[] = [
-  {id: 'en', shortLabel: 'EN', ariaLabel: 'Switch language to English'},
-  {id: 'pa', shortLabel: 'ਪੰ', ariaLabel: 'Switch language to Gurmukhi Punjabi'},
-  {id: 'bi', shortLabel: 'Both', ariaLabel: 'Switch to side-by-side Bilingual display'},
+  {id: 'en', shortLabel: 'EN', ariaLabel: 'EN — English'},
+  {id: 'pa', shortLabel: 'ਪੰ', ariaLabel: 'ਪੰ — Gurmukhi Punjabi'},
+  {id: 'bi', shortLabel: 'Both', ariaLabel: 'Both — English and Punjabi'},
 ];
 
 const THEME_OPTIONS: readonly {
@@ -80,7 +80,7 @@ const THEME_OPTIONS: readonly {
   },
 ];
 
-export const Header: React.FC<HeaderProps> = ({
+export const Header: React.FC<HeaderProps> = memo(({
   activeView,
   onSelectView,
   lang,
@@ -127,9 +127,9 @@ export const Header: React.FC<HeaderProps> = ({
             }
           >
             <picture className="shrink-0">
-              <source srcSet="./logo.webp?v=4" type="image/webp" />
+              <source srcSet="./logo.webp?v=5" type="image/webp" />
               <img
-                src="./logo.png?v=3"
+                src="./logo.png?v=5"
                 alt={isPa ? 'ਤੱਤਖ਼ਾਲਸਾ ਪੁਰਾਤਨ ਜੰਤਰੀ ਮੋਹਰ' : 'Tat Khalsa Puratan Jantri Logo'}
                 width={36}
                 height={36}
@@ -328,4 +328,4 @@ export const Header: React.FC<HeaderProps> = ({
       </nav>
     </>
   );
-};
+});

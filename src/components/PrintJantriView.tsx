@@ -13,7 +13,7 @@ import {
   SUPPORTED_MAX_MONTH,
   SUPPORTED_MIN_MONTH,
   toGurmukhiNumerals,
-} from '../utils/bikramiEngine';
+} from '../utils/bikramiCore';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from '../utils/personalDates';
 import {MoonPhaseIcon} from './MoonPhaseIcon';
 
@@ -97,7 +97,7 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
             aria-label={isPa ? 'ਪਿਛਲਾ ਮਹੀਨਾ' : 'Previous month'}
             className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -106,7 +106,7 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
             aria-label={isPa ? 'ਅਗਲਾ ਮਹੀਨਾ' : 'Next month'}
             className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -126,9 +126,9 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-[#1B263B] pb-3.5">
           <div className="flex items-center gap-3.5">
             <picture className="shrink-0">
-              <source srcSet="./logo.webp?v=4" type="image/webp" />
+              <source srcSet="./logo.webp?v=5" type="image/webp" />
               <img
-                src="./logo.png?v=3"
+                src="./logo.png?v=5"
                 alt="Tat Khalsa Puratan Jantri Seal"
                 width={48}
                 height={48}
@@ -223,7 +223,7 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
                       {day.lunar.shortTithiPa}
                     </span>
                     {(day.lunar.isPuranmashi || day.lunar.isMasya) && (
-                      <MoonPhaseIcon elongationDeg={day.lunar.elongationDeg} size={12} />
+                      <MoonPhaseIcon elongationDeg={day.lunar.elongationDeg} size={12} decorative />
                     )}
                   </div>
 

@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {getEffectiveTodayIso} from '../utils/bikramiEngine';
+import {getEffectiveTodayIso} from '../utils/bikramiCore';
 
 export interface LiveClockSnapshot {
   now: Date;
@@ -12,6 +12,64 @@ export interface LiveClockSnapshot {
   effectiveTodayIso: string;
 }
 
+interface LiveClockFormatters {
+  localTime: Intl.DateTimeFormat;
+  localDate: Intl.DateTimeFormat;
+  localTz: Intl.DateTimeFormat;
+}
+
+const IST_CLOCK_TIME_FMT = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: true,
+});
+
+const IST_CLOCK_DATE_FMT = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata',
+  day: 'numeric',
+  month: 'short',
+});
+
+const localFormatterCache = new Map<string, LiveClockFormatters>();
+let cachedDefaultTz: string | null = null;
+
+function getDefaultTz(): string {
+  if (!cachedDefaultTz) {
+    cachedDefaultTz =
+      (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC') ||
+      'UTC';
+  }
+  return cachedDefaultTz;
+}
+
+function getLocalClockFormatters(tz: string): LiveClockFormatters {
+  let entry = localFormatterCache.get(tz);
+  if (!entry) {
+    entry = {
+      localTime: new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      }),
+      localDate: new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        day: 'numeric',
+        month: 'short',
+      }),
+      localTz: new Intl.DateTimeFormat('en-US', {
+        timeZone: tz,
+        timeZoneName: 'short',
+      }),
+    };
+    localFormatterCache.set(tz, entry);
+  }
+  return entry;
+}
+
 function normalizeAmPm(timeText: string): string {
   return timeText
     .replace(/[\u202f\u00a0]/g, ' ')
@@ -21,49 +79,17 @@ function normalizeAmPm(timeText: string): string {
 }
 
 export function formatLiveClockSnapshot(now: Date, localTimeZone?: string): LiveClockSnapshot {
-  const resolvedLocalTz =
-    localTimeZone ||
-    (typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : 'UTC') ||
-    'UTC';
+  const resolvedLocalTz = localTimeZone || getDefaultTz();
+  const localFmt = getLocalClockFormatters(resolvedLocalTz);
 
-  const anandpurTime = normalizeAmPm(
-    new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-    }).format(now),
-  );
-
-  const anandpurDate = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    day: 'numeric',
-    month: 'short',
-  }).format(now);
-
-  const localTime = normalizeAmPm(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: resolvedLocalTz,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-    }).format(now),
-  );
-
-  const localDate = new Intl.DateTimeFormat('en-US', {
-    timeZone: resolvedLocalTz,
-    day: 'numeric',
-    month: 'short',
-  }).format(now);
+  const anandpurTime = normalizeAmPm(IST_CLOCK_TIME_FMT.format(now));
+  const anandpurDate = IST_CLOCK_DATE_FMT.format(now);
+  const localTime = normalizeAmPm(localFmt.localTime.format(now));
+  const localDate = localFmt.localDate.format(now);
 
   let localTimeZoneLabel = resolvedLocalTz;
   try {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: resolvedLocalTz,
-      timeZoneName: 'short',
-    }).formatToParts(now);
+    const parts = localFmt.localTz.formatToParts(now);
     const tzPart = parts.find((p) => p.type === 'timeZoneName')?.value;
     if (tzPart) {
       const city = resolvedLocalTz.split('/').pop()?.replace(/_/g, ' ') || resolvedLocalTz;
@@ -89,8 +115,34 @@ export function formatLiveClockSnapshot(now: Date, localTimeZone?: string): Live
 }
 
 /**
+ * Lightweight hook for top-level <App> that ONLY triggers a re-render when the local
+ * Gregorian date actually rolls over at midnight (eliminates per-second full-tree re-renders).
+ */
+export function useTodayIso(): string {
+  const [todayIso, setTodayIso] = useState<string>(() => getEffectiveTodayIso(new Date()));
+
+  useEffect(() => {
+    const checkDate = () => {
+      const next = getEffectiveTodayIso(new Date());
+      setTodayIso((prev) => (prev === next ? prev : next));
+    };
+    const intervalId = window.setInterval(checkDate, 30000);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') checkDate();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  return todayIso;
+}
+
+/**
  * Live 1-second phone/device-synced clock hook alongside Sri Anandpur Sahib (IST).
- * Automatically reflects midnight/date rollovers so Ajj Da Din and countdowns stay current without reloads.
+ * Used inside isolated clock widgets so ticking seconds never re-render the full calendar grid.
  */
 export function useLiveClock(): LiveClockSnapshot {
   const [snapshot, setSnapshot] = useState<LiveClockSnapshot>(() =>
@@ -102,7 +154,6 @@ export function useLiveClock(): LiveClockSnapshot {
       setSnapshot(formatLiveClockSnapshot(new Date()));
     };
     const intervalId = window.setInterval(tick, 1000);
-    // Refresh immediately when user returns to an open mobile tab after midnight
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') tick();
     };

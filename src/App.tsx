@@ -18,20 +18,23 @@ import type {
   PersonalDesiDate,
   ThemeId,
 } from './data/types';
-import {useLiveClock} from './hooks/useLiveClock';
+import {useTodayIso} from './hooks/useLiveClock';
 import {
   getBikramiSolarDate,
-  getJantriDay,
-  getMonthCalendarGrid,
   getNextMilestones,
-  getSolarMonthCalendarGridByYearMonth,
   getSolarMonthSpanByYearMonth,
   MAX_PERPETUAL_SAMBAT,
   MIN_PERPETUAL_SAMBAT,
   stepSolarYearMonth,
   SUPPORTED_MAX_MONTH,
   SUPPORTED_MIN_MONTH,
-} from './utils/bikramiEngine';
+} from './utils/bikramiCore';
+import {
+  getJantriDayLite,
+  getMonthCalendarGridLite,
+  getSolarMonthCalendarGridLite,
+  type PerpetualEventsResolver,
+} from './utils/jantriLite';
 import {
   getPersonalDatesForSolarDay,
   loadPersonalDates,
@@ -98,8 +101,7 @@ const TabLoadingFallback = () => (
 );
 
 export default function App() {
-  const liveClock = useLiveClock();
-  const todayIso = liveClock.effectiveTodayIso;
+  const todayIso = useTodayIso();
   const [todayYear, todayMonth1] = useMemo(() => todayIso.split('-').map(Number), [todayIso]);
   const todaySolar = useMemo(() => getBikramiSolarDate(todayIso), [todayIso]);
 
@@ -160,6 +162,8 @@ export default function App() {
   const [shareToast, setShareToast] = useState<string | null>(null);
   const shareToastTimerRef = useRef<number | null>(null);
   const prevTodayRef = useRef<string>(todayIso);
+  const hasMountedRef = useRef<boolean>(false);
+  const [perpetualResolver, setPerpetualResolver] = useState<PerpetualEventsResolver | null>(null);
   const [notificationPermission, setNotificationPermission] = useState<
     NotificationPermission | 'unsupported'
   >(getInitialNotificationPermission);
@@ -251,10 +255,38 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
     window.scrollTo({top: 0, behavior: 'auto'});
   }, [activeView]);
 
-  const todayRecord = useMemo(() => getJantriDay(todayIso, true), [todayIso]);
+  // Lazily load perpetual Purab projection engine ONLY when viewing a year outside core 2082–2084
+  const needsPerpetualEvents =
+    activeSambat < 2082 ||
+    activeSambat > 2084 ||
+    todaySolar.sambat < 2082 ||
+    todaySolar.sambat > 2084 ||
+    (gridMode === 'gregorian' && (viewYear < 2025 || viewYear > 2028));
+
+  useEffect(() => {
+    if (!needsPerpetualEvents || perpetualResolver) return;
+    let cancelled = false;
+    import('./utils/bikramiEngine').then((mod) => {
+      if (!cancelled) {
+        setPerpetualResolver(() => mod.getEventsForDate);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [needsPerpetualEvents, perpetualResolver]);
+
+  const todayRecord = useMemo(
+    () => getJantriDayLite(todayIso, true, perpetualResolver),
+    [todayIso, perpetualResolver],
+  );
   const todayPersonalDates = useMemo(
     () =>
       getPersonalDatesForSolarDay(
@@ -265,8 +297,8 @@ export default function App() {
     [personalDates, todayRecord.solar.monthId, todayRecord.solar.day],
   );
   const tomorrowSummary = useMemo(
-    () => getTomorrowObservances(todayIso, personalDates),
-    [todayIso, personalDates],
+    () => getTomorrowObservances(todayIso, personalDates, perpetualResolver),
+    [todayIso, personalDates, perpetualResolver],
   );
 
   // Check on app open and on midnight rollover if tomorrow has a Sangrand, Puranmashi, Masya, Gurpurab, or Personal Desi Date
@@ -277,16 +309,12 @@ export default function App() {
   }, [remindersEnabled, tomorrowSummary, lang]);
 
   const milestones = useMemo(() => getNextMilestones(todayIso), [todayIso]);
-  const drawerDay = useMemo(
-    () => (drawerDateIso ? getJantriDay(drawerDateIso, true) : null),
-    [drawerDateIso],
-  );
   const monthGrid = useMemo(
     () =>
       gridMode === 'solar'
-        ? getSolarMonthCalendarGridByYearMonth(activeSambat, activeMonthId)
-        : getMonthCalendarGrid(viewYear, viewMonth0),
-    [gridMode, activeSambat, activeMonthId, viewYear, viewMonth0],
+        ? getSolarMonthCalendarGridLite(activeSambat, activeMonthId, perpetualResolver)
+        : getMonthCalendarGridLite(viewYear, viewMonth0, perpetualResolver),
+    [gridMode, activeSambat, activeMonthId, viewYear, viewMonth0, perpetualResolver],
   );
 
   const activeMonthMeta = getBikramiMonthMeta(activeMonthId);
@@ -528,7 +556,6 @@ export default function App() {
             <TodayHero
               today={todayRecord}
               todayPersonalDates={todayPersonalDates}
-              liveClock={liveClock}
               milestones={milestones}
               lang={lang}
               onJumpToDate={handleJumpToDateAndOpen}
@@ -736,12 +763,11 @@ export default function App() {
       )}
 
       {/* Lazily Mounted Modals & Drawers — Zero startup overhead when closed */}
-      {drawerDay && (
+      {drawerDateIso && (
         <Suspense fallback={null}>
           <EventColophonDrawer
-            day={drawerDay}
+            dateIso={drawerDateIso}
             personalDates={personalDates}
-            liveClock={liveClock}
             lang={lang}
             onAddPersonalDateForDay={handleOpenPersonalDatesForDay}
             onClose={() => setDrawerDateIso(null)}

@@ -8,7 +8,7 @@ import {
   MIN_PERPETUAL_SAMBAT,
   SUPPORTED_MAX_MONTH,
   SUPPORTED_MIN_MONTH,
-} from './bikramiEngine';
+} from './bikramiCore';
 
 export const APP_STATE_STORAGE_KEY = 'tatkhalsa_jantri_state_v1';
 export const SESSION_NAV_STORAGE_KEY = 'tatkhalsa_jantri_session_nav_v1';

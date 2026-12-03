@@ -5,6 +5,7 @@ interface MoonPhaseIconProps {
   size?: number;
   className?: string;
   title?: string;
+  decorative?: boolean;
 }
 
 /**
@@ -20,6 +21,7 @@ export const MoonPhaseIcon: React.FC<MoonPhaseIconProps> = ({
   size = 24,
   className = '',
   title,
+  decorative = false,
 }) => {
   const norm = ((elongationDeg % 360) + 360) % 360;
   const r = 42;
@@ -53,10 +55,11 @@ export const MoonPhaseIcon: React.FC<MoonPhaseIconProps> = ({
       height={size}
       viewBox="0 0 100 100"
       className={className}
-      role="img"
-      aria-label={title || `Lunar phase ${Math.round(norm)} degrees`}
+      aria-hidden={decorative ? 'true' : undefined}
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : title || `Lunar phase ${Math.round(norm)} degrees`}
     >
-      {title && <title>{title}</title>}
+      {!decorative && title && <title>{title}</title>}
       {size >= 56 && (
         <circle
           cx={cx}

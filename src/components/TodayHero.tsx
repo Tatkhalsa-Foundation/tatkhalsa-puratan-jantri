@@ -1,21 +1,51 @@
 import {ArrowUpRight, BookOpen, ChevronDown, ChevronUp, Clock, Share2} from 'lucide-react';
-import React, {useState} from 'react';
+import React, {memo, useState} from 'react';
 import {POTHI_BARAH_MAHA_URL} from '../data/sambatData';
 import type {JantriDay, LanguageMode, PersonalDesiDate, UpcomingMilestone} from '../data/types';
-import type {LiveClockSnapshot} from '../hooks/useLiveClock';
+import {useLiveClock} from '../hooks/useLiveClock';
 import {
   formatDualTime,
   formatGregorianDate,
   formatNum,
   toGurmukhiNumerals,
-} from '../utils/bikramiEngine';
+} from '../utils/bikramiCore';
 import {getPersonalDateKindLabel} from '../utils/personalDates';
 import {MoonPhaseIcon} from './MoonPhaseIcon';
+
+const LiveClockRow: React.FC<{isPa: boolean}> = memo(({isPa}) => {
+  const liveClock = useLiveClock();
+  return (
+    <div className="flex items-center gap-3.5 min-h-[44px] text-xs border-t border-[var(--border-subtle)] pt-2.5 sm:border-t-0 sm:pt-0">
+      <div className="min-w-[118px]">
+        <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+          <Clock className="w-3 h-3 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
+          <span>{isPa ? 'ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST)' : 'Sri Anandpur Sahib (IST)'}</span>
+        </span>
+        <p
+          data-testid="live-clock-anandpur"
+          className="font-mono-tabular text-xs sm:text-sm font-semibold text-[var(--text-heading)]"
+        >
+          {liveClock.anandpurTime}
+        </p>
+      </div>
+      <div className="border-l border-[var(--border-subtle)] pl-3.5 min-w-[112px]">
+        <span className="block text-[11px] text-[var(--text-muted)] truncate max-w-[140px]">
+          {isPa ? 'ਸਥਾਨਕ ਸਮਾਂ' : liveClock.localTimeZoneLabel}
+        </span>
+        <p
+          data-testid="live-clock-local"
+          className="font-mono-tabular text-xs sm:text-sm font-semibold text-[var(--text-primary)]"
+        >
+          {liveClock.localTime}
+        </p>
+      </div>
+    </div>
+  );
+});
 
 interface TodayHeroProps {
   today: JantriDay;
   todayPersonalDates: PersonalDesiDate[];
-  liveClock: LiveClockSnapshot;
   milestones: {
     sangrand: UpcomingMilestone | null;
     puranmashi: UpcomingMilestone | null;
@@ -26,10 +56,9 @@ interface TodayHeroProps {
   onShareToday: () => void;
 }
 
-export const TodayHero: React.FC<TodayHeroProps> = ({
+export const TodayHero: React.FC<TodayHeroProps> = memo(({
   today,
   todayPersonalDates,
-  liveClock,
   milestones,
   lang,
   onJumpToDate,
@@ -114,7 +143,7 @@ export const TodayHero: React.FC<TodayHeroProps> = ({
     <section
       aria-labelledby="ajj-da-din-heading"
       data-testid="today-hero-card"
-      className="no-print min-h-[188px] sm:min-h-[144px] border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] rounded-2xl p-4 sm:p-5 lg:p-6"
+      className="no-print min-h-[320px] sm:min-h-[152px] border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] rounded-2xl p-4 sm:p-5 lg:p-6"
     >
       {/* Compact Primary Row: Today's Desi Date + Lunar Tithi + Live Clocks + 2 Clean Action Buttons */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -135,7 +164,7 @@ export const TodayHero: React.FC<TodayHeroProps> = ({
               <span className="font-semibold text-[var(--accent-primary-text)]">
                 {isPa ? 'ਅੱਜ ਦਾ ਦਿਨ' : isBi ? 'Ajj Da Din · ਅੱਜ ਦਾ ਦਿਨ' : 'Ajj Da Din'}
               </span>
-              <span aria-hidden="true" className="text-[var(--accent-gold)]">
+              <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
                 ·
               </span>
               <span>{formatGregorianDate(today.isoDate, lang, true)}</span>
@@ -171,32 +200,8 @@ export const TodayHero: React.FC<TodayHeroProps> = ({
 
         {/* Right: Compact Live Dual Clocks + Two Primary Action Buttons */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end xl:flex-row xl:items-center shrink-0">
-          {/* Compact Live Anandpur Sahib (IST) + Device Clock */}
-          <div className="flex items-center gap-3.5 min-h-[42px] text-xs border-t border-[var(--border-subtle)] pt-2.5 sm:border-t-0 sm:pt-0">
-            <div className="min-w-0">
-              <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] whitespace-nowrap">
-                <Clock className="w-3 h-3 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
-                <span>{isPa ? 'ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST)' : 'Sri Anandpur Sahib (IST)'}</span>
-              </span>
-              <p
-                data-testid="live-clock-anandpur"
-                className="font-mono-tabular text-xs sm:text-sm font-semibold text-[var(--text-heading)]"
-              >
-                {liveClock.anandpurTime}
-              </p>
-            </div>
-            <div className="border-l border-[var(--border-subtle)] pl-3.5 min-w-0">
-              <span className="block text-[11px] text-[var(--text-muted)] truncate max-w-[140px]">
-                {isPa ? 'ਸਥਾਨਕ ਸਮਾਂ' : liveClock.localTimeZoneLabel}
-              </span>
-              <p
-                data-testid="live-clock-local"
-                className="font-mono-tabular text-xs sm:text-sm font-semibold text-[var(--text-primary)]"
-              >
-                {liveClock.localTime}
-              </p>
-            </div>
-          </div>
+          {/* Compact Live Anandpur Sahib (IST) + Device Clock (isolated from parent re-renders) */}
+          <LiveClockRow isPa={isPa} />
 
           {/* Two Clean Action Buttons: Share Today & Today's Nitnem */}
           <div className="flex items-center gap-2 shrink-0">
@@ -407,4 +412,4 @@ export const TodayHero: React.FC<TodayHeroProps> = ({
       )}
     </section>
   );
-};
+});

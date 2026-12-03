@@ -27,7 +27,7 @@ export const PurabReminderStrip: React.FC<PurabReminderStripProps> = ({
   return (
     <section
       aria-label={isPa ? 'ਪੁਰਬ ਯਾਦ-ਦਹਾਨੀ' : 'Purab reminder settings'}
-      className="no-print rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-4 py-3.5 sm:px-5 space-y-2.5"
+      className="no-print min-h-[76px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-4 py-3.5 sm:px-5 space-y-2.5"
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-start gap-3 min-w-0">
@@ -43,14 +43,15 @@ export const PurabReminderStrip: React.FC<PurabReminderStripProps> = ({
             />
           )}
           <div className="min-w-0">
-            <label
-              htmlFor="purab-reminder-toggle"
+            <span
+              id="purab-reminder-label"
+              onClick={onToggleReminders}
               className="block text-sm font-medium text-[var(--text-heading)] leading-snug cursor-pointer"
             >
               {isPa
                 ? 'ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ ਅਤੇ ਗੁਰਪੁਰਬਾਂ ਤੋਂ ੧ ਦਿਨ ਪਹਿਲਾਂ ਯਾਦ ਦਿਵਾਓ'
                 : 'Remind me 1 day before Sangrand, Puranmashi & Gurpurabs'}
-            </label>
+            </span>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               {statusFeedback
                 ? statusFeedback
@@ -74,6 +75,7 @@ export const PurabReminderStrip: React.FC<PurabReminderStripProps> = ({
           type="button"
           role="switch"
           aria-checked={enabled}
+          aria-labelledby="purab-reminder-label"
           data-testid="purab-reminder-switch"
           onClick={onToggleReminders}
           className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] ${
@@ -82,11 +84,6 @@ export const PurabReminderStrip: React.FC<PurabReminderStripProps> = ({
               : 'bg-[var(--bg-hover)] border-[var(--border-strong)]'
           }`}
         >
-          <span className="sr-only">
-            {isPa
-              ? '੧ ਦਿਨ ਪਹਿਲਾਂ ਯਾਦ-ਦਹਾਨੀ ਚਾਲੂ ਜਾਂ ਬੰਦ ਕਰੋ'
-              : 'Toggle 1-day-before Purab reminders'}
-          </span>
           <span
             aria-hidden="true"
             className={`inline-block h-5 w-5 rounded-full shadow-xs transition-transform ${

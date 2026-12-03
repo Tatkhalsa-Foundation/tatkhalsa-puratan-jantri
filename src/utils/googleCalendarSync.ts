@@ -1,4 +1,4 @@
-import {addDaysIso} from './bikramiEngine';
+import {addDaysIso} from './bikramiCore';
 import type {IcsRecord} from './icsExport';
 
 /**

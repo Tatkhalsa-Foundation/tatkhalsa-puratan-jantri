@@ -11,34 +11,57 @@ import {
   ScrollText,
   X,
 } from 'lucide-react';
-import React, {useEffect, useState} from 'react';
+import React, {memo, useEffect, useMemo, useState} from 'react';
 import {BARAH_MAHA_PAURIS} from '../data/barahMahaData';
 import {resolveCitationReader} from '../data/citationSourcesData';
 import {POTHI_BARAH_MAHA_URL} from '../data/sambatData';
-import type {JantriDay, LanguageMode, PersonalDesiDate} from '../data/types';
-import type {LiveClockSnapshot} from '../hooks/useLiveClock';
+import type {LanguageMode, PersonalDesiDate} from '../data/types';
+import {useLiveClock} from '../hooks/useLiveClock';
 import {
   formatDualTime,
   formatGregorianDate,
+  getJantriDay,
   toGurmukhiNumerals,
 } from '../utils/bikramiEngine';
 import {generateSingleDayIcs} from '../utils/icsExport';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from '../utils/personalDates';
 import {MoonPhaseIcon} from './MoonPhaseIcon';
 
+const DrawerLiveClockStrip: React.FC<{isPa: boolean}> = memo(({isPa}) => {
+  const liveClock = useLiveClock();
+  return (
+    <div className="border-t border-[var(--border-subtle)] pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+      <div>
+        <p className="text-[11px] text-[var(--text-faint)]">
+          {isPa ? 'ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST · ਲਾਈਵ)' : 'Sri Anandpur Sahib (IST · Live)'}
+        </p>
+        <p className="font-mono-tabular font-semibold text-[var(--text-heading)]">
+          {liveClock.anandpurTime}
+        </p>
+      </div>
+      <div className="sm:border-l sm:border-[var(--border-subtle)] sm:pl-3">
+        <p className="text-[11px] text-[var(--text-faint)]">
+          {isPa ? 'ਤੁਹਾਡਾ ਸਥਾਨਕ ਸਮਾਂ (ਲਾਈਵ)' : `Local (${liveClock.localTimeZoneLabel})`}
+        </p>
+        <p className="font-mono-tabular font-semibold text-[var(--text-primary)]">
+          {liveClock.localTime}
+        </p>
+      </div>
+    </div>
+  );
+});
+
 interface EventColophonDrawerProps {
-  day: JantriDay | null;
+  dateIso: string | null;
   personalDates: PersonalDesiDate[];
-  liveClock: LiveClockSnapshot;
   lang: LanguageMode;
   onAddPersonalDateForDay: (monthId: number, day: number) => void;
   onClose: () => void;
 }
 
 export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
-  day,
+  dateIso,
   personalDates,
-  liveClock,
   lang,
   onAddPersonalDateForDay,
   onClose,
@@ -46,6 +69,8 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
   const isPa = lang === 'pa';
   const isBi = lang === 'bi';
   const [expandedCitations, setExpandedCitations] = useState<Record<string, boolean>>({});
+
+  const day = useMemo(() => (dateIso ? getJantriDay(dateIso, true) : null), [dateIso]);
 
   useEffect(() => {
     setExpandedCitations({});
@@ -192,7 +217,7 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
             aria-label={isPa ? 'ਵੇਰਵਾ ਬੰਦ ਕਰੋ' : 'Close colophon drawer'}
             className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] transition-colors shrink-0 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -229,24 +254,7 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
             </div>
 
             {/* Live Dual Clock Strip */}
-            <div className="border-t border-[var(--border-subtle)] pt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div>
-                <p className="text-[11px] text-[var(--text-faint)]">
-                  {isPa ? 'ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST · ਲਾਈਵ)' : 'Sri Anandpur Sahib (IST · Live)'}
-                </p>
-                <p className="font-mono-tabular font-semibold text-[var(--text-heading)]">
-                  {liveClock.anandpurTime}
-                </p>
-              </div>
-              <div className="sm:border-l sm:border-[var(--border-subtle)] sm:pl-3">
-                <p className="text-[11px] text-[var(--text-faint)]">
-                  {isPa ? 'ਤੁਹਾਡਾ ਸਥਾਨਕ ਸਮਾਂ (ਲਾਈਵ)' : `Local (${liveClock.localTimeZoneLabel})`}
-                </p>
-                <p className="font-mono-tabular font-semibold text-[var(--text-primary)]">
-                  {liveClock.localTime}
-                </p>
-              </div>
-            </div>
+            <DrawerLiveClockStrip isPa={isPa} />
 
             <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2 text-xs text-[var(--text-secondary)]">
               <div className="flex items-start gap-2">

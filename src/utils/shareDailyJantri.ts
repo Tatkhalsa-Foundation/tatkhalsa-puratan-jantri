@@ -1,5 +1,5 @@
 import type {JantriDay, PersonalDesiDate} from '../data/types';
-import {formatGregorianDate, toGurmukhiNumerals} from './bikramiEngine';
+import {formatGregorianDate, toGurmukhiNumerals} from './bikramiCore';
 import {getPersonalDateKindLabel} from './personalDates';
 
 export const JANTRI_SHARE_URL = 'https://calendar.tatkhalsa.in/';
