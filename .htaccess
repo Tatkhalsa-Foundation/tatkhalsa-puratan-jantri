@@ -1,0 +1,46 @@
+# Tat Khalsa Puratan Jantri — Hostinger / Apache Security, Compression & Caching Headers
+<IfModule mod_headers.c>
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Enable Gzip compression for text-based static assets
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/calendar
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Long-lived immutable cache (1 year) for static versioned/hashed assets & optimized images
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/calendar "access plus 1 hour"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+<FilesMatch "\.(webp|png|jpg|jpeg|svg|ico|woff2|js|css)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </IfModule>
+</FilesMatch>
+
+# Keep HTML and static .ics subscription feeds fresh for Google/Apple Calendar clients
+<FilesMatch "\.(html|ics)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+# Ensure Workbox service worker and PWA manifest are always revalidated cleanly
+<FilesMatch "^(sw\.js|registerSW\.js|manifest\.webmanifest)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>
