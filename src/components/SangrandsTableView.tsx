@@ -202,20 +202,20 @@ export const SangrandsTableView: React.FC<SangrandsTableViewProps> = ({
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-[var(--border-subtle)] bg-[var(--grid-header-bg)] text-xs font-medium text-[var(--grid-header-text)]">
-              <th className="py-3 px-4">{isPa ? 'ਦੇਸੀ ਮਹੀਨਾ' : 'Solar Month'}</th>
-              <th className="py-3 px-4">
+              <th scope="col" className="py-3 px-4">{isPa ? 'ਦੇਸੀ ਮਹੀਨਾ' : 'Solar Month'}</th>
+              <th scope="col" className="py-3 px-4">
                 {isPa ? 'ਸੰਗਰਾਂਦ (ਮਹੀਨੇ ਦਾ ਆਰੰਭ)' : 'Sangrand (Month Start)'}
               </th>
-              <th className="py-3 px-4">{isPa ? 'ਦਿਨ' : 'Days'}</th>
-              <th className="py-3 px-4">
+              <th scope="col" className="py-3 px-4">{isPa ? 'ਦਿਨ' : 'Days'}</th>
+              <th scope="col" className="py-3 px-4">
                 {isPa
                   ? 'ਸੰਕ੍ਰਾਂਤੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ IST)'
                   : 'Sankranti (Sri Anandpur Sahib IST)'}
               </th>
-              <th className="py-3 px-4 hidden lg:table-cell">
+              <th scope="col" className="py-3 px-4 hidden lg:table-cell">
                 {isPa ? 'ਤੁਹਾਡਾ ਸਥਾਨਕ ਸਮਾਂ' : 'Your Local Time'}
               </th>
-              <th className="py-3 px-4 text-right">{isPa ? 'ਬਾਰਹ ਮਾਹਾ' : 'Barah Maha'}</th>
+              <th scope="col" className="py-3 px-4 text-right">{isPa ? 'ਬਾਰਹ ਮਾਹਾ' : 'Barah Maha'}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border-divider)] text-sm">

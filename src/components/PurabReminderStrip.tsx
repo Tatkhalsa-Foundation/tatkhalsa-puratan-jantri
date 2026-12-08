@@ -43,15 +43,15 @@ export const PurabReminderStrip: React.FC<PurabReminderStripProps> = ({
             />
           )}
           <div className="min-w-0">
-            <span
+            <label
               id="purab-reminder-label"
-              onClick={onToggleReminders}
+              htmlFor="purab-reminder-toggle"
               className="block text-sm font-medium text-[var(--text-heading)] leading-snug cursor-pointer"
             >
               {isPa
                 ? 'ਸੰਗਰਾਂਦ, ਪੂਰਨਮਾਸ਼ੀ ਅਤੇ ਗੁਰਪੁਰਬਾਂ ਤੋਂ ੧ ਦਿਨ ਪਹਿਲਾਂ ਯਾਦ ਦਿਵਾਓ'
                 : 'Remind me 1 day before Sangrand, Puranmashi & Gurpurabs'}
-            </span>
+            </label>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               {statusFeedback
                 ? statusFeedback

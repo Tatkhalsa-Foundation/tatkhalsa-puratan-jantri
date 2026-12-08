@@ -31,8 +31,15 @@
   </IfModule>
 </FilesMatch>
 
-# Keep HTML and static .ics subscription feeds fresh for Google/Apple Calendar clients
-<FilesMatch "\.(html|ics)$">
+# Never serve stale index.html so desktop/mobile browsers always resolve fresh chunk hashes
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+# Keep static .ics subscription feeds fresh for Google/Apple Calendar clients
+<FilesMatch "\.ics$">
   <IfModule mod_headers.c>
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </IfModule>

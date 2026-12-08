@@ -3,12 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {ArrowUpRight, Check, Mail, MessageSquareText, Scale, X} from 'lucide-react';
-import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
+import {ArrowUpRight, Check, Loader2, Mail, MessageSquareText, Scale, X} from 'lucide-react';
+import {Suspense, useEffect, useMemo, useRef, useState} from 'react';
 import {Header, type AppView} from './components/Header';
 import {MonthlyJantriGrid, type CalendarFilter} from './components/MonthlyJantriGrid';
 import {PWAInstallButton} from './components/PWAInstallButton';
 import {PurabReminderStrip} from './components/PurabReminderStrip';
+import {TabErrorBoundary} from './components/TabErrorBoundary';
 import {TodayHero} from './components/TodayHero';
 import {getBikramiMonthMeta, POTHI_BARAH_MAHA_URL} from './data/sambatData';
 import type {
@@ -35,6 +36,7 @@ import {
   getSolarMonthCalendarGridLite,
   type PerpetualEventsResolver,
 } from './utils/jantriLite';
+import {lazyWithRetry} from './utils/lazyWithRetry';
 import {
   getPersonalDatesForSolarDay,
   loadPersonalDates,
@@ -53,29 +55,29 @@ import {
   type DirectorySambatState,
 } from './utils/statePersistence';
 
-// Lazy-load off-screen views and modals to minimize initial JS parse & Total Blocking Time
-const EventsDirectoryView = lazy(() =>
+// Lazy-load off-screen views and modals with stale-chunk retry to keep desktop & mobile tabs resilient
+const EventsDirectoryView = lazyWithRetry(() =>
   import('./components/EventsDirectoryView').then((m) => ({default: m.EventsDirectoryView})),
 );
-const SangrandsTableView = lazy(() =>
+const SangrandsTableView = lazyWithRetry(() =>
   import('./components/SangrandsTableView').then((m) => ({default: m.SangrandsTableView})),
 );
-const PrintJantriView = lazy(() =>
+const PrintJantriView = lazyWithRetry(() =>
   import('./components/PrintJantriView').then((m) => ({default: m.PrintJantriView})),
 );
-const EventColophonDrawer = lazy(() =>
+const EventColophonDrawer = lazyWithRetry(() =>
   import('./components/EventColophonDrawer').then((m) => ({default: m.EventColophonDrawer})),
 );
-const PersonalDatesDrawer = lazy(() =>
+const PersonalDatesDrawer = lazyWithRetry(() =>
   import('./components/PersonalDatesDrawer').then((m) => ({default: m.PersonalDatesDrawer})),
 );
-const IcsExportModal = lazy(() =>
+const IcsExportModal = lazyWithRetry(() =>
   import('./components/IcsExportModal').then((m) => ({default: m.IcsExportModal})),
 );
-const LicenseCreditsModal = lazy(() =>
+const LicenseCreditsModal = lazyWithRetry(() =>
   import('./components/LicenseCreditsModal').then((m) => ({default: m.LicenseCreditsModal})),
 );
-const FeedbackModal = lazy(() =>
+const FeedbackModal = lazyWithRetry(() =>
   import('./components/FeedbackModal').then((m) => ({default: m.FeedbackModal})),
 );
 
@@ -92,12 +94,34 @@ function getInitialNotificationPermission(): NotificationPermission | 'unsupport
   return Notification.permission;
 }
 
-const TabLoadingFallback = () => (
+const TabLoadingFallback = ({
+  isPa,
+  onReturnToJantri,
+}: {
+  isPa: boolean;
+  onReturnToJantri: () => void;
+}) => (
   <div
     role="status"
     aria-live="polite"
-    className="min-h-[420px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] animate-pulse"
-  />
+    data-testid="tab-loading-fallback"
+    className="min-h-[420px] flex flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] p-6 text-center"
+  >
+    <Loader2
+      className="w-6 h-6 animate-spin text-[var(--accent-primary-text)]"
+      aria-hidden="true"
+    />
+    <p className="text-sm font-medium text-[var(--text-heading)]">
+      {isPa ? 'ਪੁਰਾਤਨ ਜੰਤਰੀ ਭਾਗ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…' : 'Loading Puratan Jantri view…'}
+    </p>
+    <button
+      type="button"
+      onClick={onReturnToJantri}
+      className="min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-heading)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+    >
+      {isPa ? 'ਮੁੱਖ ਜੰਤਰੀ ਕੈਲੰਡਰ ਵੇਖੋ' : 'Open Jantri Calendar'}
+    </button>
+  </div>
 );
 
 export default function App() {
@@ -273,11 +297,15 @@ export default function App() {
   useEffect(() => {
     if (!needsPerpetualEvents || perpetualResolver) return;
     let cancelled = false;
-    import('./utils/bikramiEngine').then((mod) => {
-      if (!cancelled) {
-        setPerpetualResolver(() => mod.getEventsForDate);
-      }
-    });
+    import('./utils/bikramiEngine')
+      .then((mod) => {
+        if (!cancelled) {
+          setPerpetualResolver(() => mod.getEventsForDate);
+        }
+      })
+      .catch(() => {
+        // Core lite solar/lunar grid remains functional even if perpetual dataset fails offline
+      });
     return () => {
       cancelled = true;
     };
@@ -541,6 +569,13 @@ export default function App() {
     <div
       className={`min-h-screen flex flex-col parchment-surface text-[var(--text-primary)] ${isPa ? 'lang-pa' : ''}`}
     >
+      <a
+        href="#main-content"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[var(--accent-navy)] focus:text-[var(--accent-on-navy)] focus:px-3.5 focus:py-2 focus:text-xs focus:font-semibold focus:shadow-lg"
+      >
+        {isPa ? 'ਮੁੱਖ ਕੈਲੰਡਰ ’ਤੇ ਜਾਓ' : 'Skip to calendar content'}
+      </a>
+
       <Header
         activeView={activeView}
         onSelectView={setActiveView}
@@ -550,110 +585,132 @@ export default function App() {
         onSelectTheme={setTheme}
       />
 
-      <main className="flex-1 mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-12 space-y-5 sm:space-y-6">
-        {activeView === 'jantri' && (
-          <>
-            <TodayHero
-              today={todayRecord}
-              todayPersonalDates={todayPersonalDates}
-              milestones={milestones}
-              lang={lang}
-              onJumpToDate={handleJumpToDateAndOpen}
-              onShareToday={handleShareToday}
-            />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-12 space-y-5 sm:space-y-6 focus:outline-none"
+      >
+        <TabErrorBoundary
+          lang={lang}
+          resetKey={activeView}
+          onReturnToJantri={() => setActiveView('jantri')}
+        >
+          {activeView === 'jantri' && (
+            <>
+              <TodayHero
+                today={todayRecord}
+                todayPersonalDates={todayPersonalDates}
+                milestones={milestones}
+                lang={lang}
+                onJumpToDate={handleJumpToDateAndOpen}
+                onShareToday={handleShareToday}
+              />
 
-            <MonthlyJantriGrid
-              gridMode={gridMode}
-              activeSambat={activeSambat}
-              activeMonthId={activeMonthId}
-              year={viewYear}
-              monthIndex0={viewMonth0}
-              days={monthGrid}
-              todayIso={todayIso}
-              selectedIso={selectedIso}
-              activeFilter={activeFilter}
-              personalDates={personalDates}
-              lang={lang}
-              onChangeGridMode={setGridMode}
-              onSelectSolarMonth={handleSelectSolarMonth}
-              onPrevMonth={handlePrevMonth}
-              onNextMonth={handleNextMonth}
-              onGoToday={handleGoToday}
-              onJumpSambat={handleJumpSambat}
-              onSelectFilter={setActiveFilter}
-              onSelectDay={handleSelectDay}
-              onOpenIcsModal={() => setIsIcsOpen(true)}
-              onOpenPersonalDates={() => {
-                setPersonalDateDraft({
-                  monthId: todayRecord.solar.monthId,
-                  day: todayRecord.solar.day,
-                });
-                setIsPersonalDatesOpen(true);
-              }}
-              onOpenPrintView={() => setActiveView('print')}
-            />
+              <MonthlyJantriGrid
+                gridMode={gridMode}
+                activeSambat={activeSambat}
+                activeMonthId={activeMonthId}
+                year={viewYear}
+                monthIndex0={viewMonth0}
+                days={monthGrid}
+                todayIso={todayIso}
+                selectedIso={selectedIso}
+                activeFilter={activeFilter}
+                personalDates={personalDates}
+                lang={lang}
+                onChangeGridMode={setGridMode}
+                onSelectSolarMonth={handleSelectSolarMonth}
+                onPrevMonth={handlePrevMonth}
+                onNextMonth={handleNextMonth}
+                onGoToday={handleGoToday}
+                onJumpSambat={handleJumpSambat}
+                onSelectFilter={setActiveFilter}
+                onSelectDay={handleSelectDay}
+                onOpenIcsModal={() => setIsIcsOpen(true)}
+                onOpenPersonalDates={() => {
+                  setPersonalDateDraft({
+                    monthId: todayRecord.solar.monthId,
+                    day: todayRecord.solar.day,
+                  });
+                  setIsPersonalDatesOpen(true);
+                }}
+                onOpenPrintView={() => setActiveView('print')}
+              />
 
-            <PurabReminderStrip
-              lang={lang}
-              enabled={remindersEnabled}
-              permissionStatus={notificationPermission}
-              statusFeedback={reminderFeedback}
-              tomorrowSummary={tomorrowSummary}
-              onToggleReminders={handleToggleReminders}
-              onInspectTomorrow={handleJumpToDateAndOpen}
-            />
-          </>
-        )}
+              <PurabReminderStrip
+                lang={lang}
+                enabled={remindersEnabled}
+                permissionStatus={notificationPermission}
+                statusFeedback={reminderFeedback}
+                tomorrowSummary={tomorrowSummary}
+                onToggleReminders={handleToggleReminders}
+                onInspectTomorrow={handleJumpToDateAndOpen}
+              />
+            </>
+          )}
 
-        {activeView === 'events' && (
-          <Suspense fallback={<TabLoadingFallback />}>
-            <EventsDirectoryView
-              todayIso={todayIso}
-              lang={lang}
-              query={directoryQuery}
-              onQueryChange={setDirectoryQuery}
-              category={directoryCategory}
-              onCategoryChange={setDirectoryCategory}
-              sambat={directorySambat}
-              onSambatChange={setDirectorySambat}
-              upcomingOnly={directoryUpcomingOnly}
-              onUpcomingOnlyChange={setDirectoryUpcomingOnly}
-              lookupInput={lookupInput}
-              onLookupInputChange={setLookupInput}
-              onSelectDate={handleJumpToDateAndOpen}
-              onJumpToGridDate={handleJumpToGridDate}
-            />
-          </Suspense>
-        )}
+          {activeView === 'events' && (
+            <Suspense
+              fallback={
+                <TabLoadingFallback isPa={isPa} onReturnToJantri={() => setActiveView('jantri')} />
+              }
+            >
+              <EventsDirectoryView
+                todayIso={todayIso}
+                lang={lang}
+                query={directoryQuery}
+                onQueryChange={setDirectoryQuery}
+                category={directoryCategory}
+                onCategoryChange={setDirectoryCategory}
+                sambat={directorySambat}
+                onSambatChange={setDirectorySambat}
+                upcomingOnly={directoryUpcomingOnly}
+                onUpcomingOnlyChange={setDirectoryUpcomingOnly}
+                lookupInput={lookupInput}
+                onLookupInputChange={setLookupInput}
+                onSelectDate={handleJumpToDateAndOpen}
+                onJumpToGridDate={handleJumpToGridDate}
+              />
+            </Suspense>
+          )}
 
-        {activeView === 'sangrands' && (
-          <Suspense fallback={<TabLoadingFallback />}>
-            <SangrandsTableView
-              lang={lang}
-              selectedSambat={sangrandYear}
-              onSelectSambat={setSangrandYear}
-              onSelectDate={handleJumpToDateAndOpen}
-            />
-          </Suspense>
-        )}
+          {activeView === 'sangrands' && (
+            <Suspense
+              fallback={
+                <TabLoadingFallback isPa={isPa} onReturnToJantri={() => setActiveView('jantri')} />
+              }
+            >
+              <SangrandsTableView
+                lang={lang}
+                selectedSambat={sangrandYear}
+                onSelectSambat={setSangrandYear}
+                onSelectDate={handleJumpToDateAndOpen}
+              />
+            </Suspense>
+          )}
 
-        {activeView === 'print' && (
-          <Suspense fallback={<TabLoadingFallback />}>
-            <PrintJantriView
-              gridMode={gridMode}
-              activeSambat={activeSambat}
-              activeMonthId={activeMonthId}
-              year={viewYear}
-              monthIndex0={viewMonth0}
-              days={monthGrid}
-              personalDates={personalDates}
-              lang={lang}
-              onPrevMonth={handlePrevMonth}
-              onNextMonth={handleNextMonth}
-              onBackToInteractive={() => setActiveView('jantri')}
-            />
-          </Suspense>
-        )}
+          {activeView === 'print' && (
+            <Suspense
+              fallback={
+                <TabLoadingFallback isPa={isPa} onReturnToJantri={() => setActiveView('jantri')} />
+              }
+            >
+              <PrintJantriView
+                gridMode={gridMode}
+                activeSambat={activeSambat}
+                activeMonthId={activeMonthId}
+                year={viewYear}
+                monthIndex0={viewMonth0}
+                days={monthGrid}
+                personalDates={personalDates}
+                lang={lang}
+                onPrevMonth={handlePrevMonth}
+                onNextMonth={handleNextMonth}
+                onBackToInteractive={() => setActiveView('jantri')}
+              />
+            </Suspense>
+          )}
+        </TabErrorBoundary>
       </main>
 
       {/* Quiet Archival Institutional Footer */}
@@ -666,7 +723,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-tatkhalsa-link"
-                className="inline-flex items-center gap-0.5 min-h-[28px] py-1 hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+                className="inline-flex items-center gap-0.5 min-h-[36px] py-1 hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
               >
                 <span>{isPa ? 'ਤੱਤਖ਼ਾਲਸਾ ਫ਼ਾਊਂਡੇਸ਼ਨ' : 'Tatkhalsa Foundation'}</span>
                 <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
@@ -680,13 +737,13 @@ export default function App() {
                 : 'Authentic Luni-Solar Puratan Bikrami Chronology (Sambat 2082–2084 Verified & Perpetual Engine) · Anchored to Sri Anandpur Sahib (IST).'}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 shrink-0">
             <PWAInstallButton lang={lang} variant="footer" />
             <button
               type="button"
               data-testid="open-feedback-btn"
               onClick={() => setIsFeedbackOpen(true)}
-              className="inline-flex items-center gap-1.5 min-h-[32px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[36px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <MessageSquareText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{isPa ? 'ਸੁਝਾਅ / ਸੁਧਾਰ' : 'Feedback'}</span>
@@ -694,7 +751,7 @@ export default function App() {
             <a
               href="mailto:info@tatkhalsa.in"
               data-testid="footer-email-link"
-              className="inline-flex items-center gap-1 min-h-[32px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[36px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <span>info@tatkhalsa.in</span>
@@ -703,7 +760,7 @@ export default function App() {
               type="button"
               data-testid="license-credits-btn"
               onClick={() => setIsLicenseOpen(true)}
-              className="inline-flex items-center gap-1.5 min-h-[32px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[36px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <Scale className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
@@ -716,7 +773,7 @@ export default function App() {
               href="https://github.com/Tatkhalsa-Foundation/tatkhalsa-puratan-jantri"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[32px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[36px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -725,7 +782,7 @@ export default function App() {
               href={POTHI_BARAH_MAHA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 min-h-[32px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[36px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
             >
               <span>{isPa ? 'ਪੋਥੀ ਸਾਹਿਬ' : 'pothi.tatkhalsa.in'}</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -733,7 +790,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsIcsOpen(true)}
-              className="inline-flex items-center min-h-[32px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center min-h-[36px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               {isPa ? '.ics / ਸਿੰਕ' : 'Export .ics'}
             </button>

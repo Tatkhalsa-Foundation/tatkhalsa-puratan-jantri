@@ -245,7 +245,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
               key={ev.id}
               type="button"
               onClick={() => onJumpToDate(today.isoDate)}
-              className="inline-flex items-center gap-1 min-h-[28px] py-0.5 text-left font-semibold text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1 min-h-[36px] py-1 text-left font-semibold text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <span>
                 {isPa ? ev.titlePa : isBi ? `${ev.titleEn} · ${ev.titlePa}` : ev.titleEn}
@@ -257,7 +257,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
               key={pd.id}
               type="button"
               onClick={() => onJumpToDate(today.isoDate)}
-              className="inline-flex items-center gap-1 min-h-[28px] py-0.5 text-left font-semibold text-[var(--accent-personal)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1 min-h-[36px] py-1 text-left font-semibold text-[var(--accent-personal)] hover:underline underline-offset-4 cursor-pointer"
             >
               <span>
                 {pd.title} ({getPersonalDateKindLabel(pd.kind, isPa)})

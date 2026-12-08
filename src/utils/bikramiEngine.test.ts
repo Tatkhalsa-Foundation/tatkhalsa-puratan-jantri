@@ -35,6 +35,13 @@ import {
   resolveNextOccurrenceForPersonalDate,
 } from './personalDates';
 import {getTomorrowObservances, shouldDispatchReminderForDate} from './purabReminders';
+import React from 'react';
+import {renderToString} from 'react-dom/server';
+import App from '../App';
+import {EventsDirectoryView} from '../components/EventsDirectoryView';
+import {SangrandsTableView} from '../components/SangrandsTableView';
+import {TabErrorBoundary} from '../components/TabErrorBoundary';
+import {isChunkLoadError} from './lazyWithRetry';
 import {buildDailyShareText, JANTRI_SHARE_URL} from './shareDailyJantri';
 import {createDefaultPersistedState, parsePersistedState} from './statePersistence';
 
@@ -1205,3 +1212,63 @@ test('Master Puratan Chronology Audit: all 8 Guru Gurgaddi/Joti Jot Purabs, Vais
   assert.equal(chhoteEvent.includes('Tithi ends'), false);
   assert.ok(chhoteEvent.includes('Fixed Desi Solar Parvishta'));
 });
+
+test('App renders default calendar synchronously and EventsDirectoryView / TabErrorBoundary / lazy chunk detection recover safely', () => {
+  const appHtml = renderToString(React.createElement(App));
+  assert.ok(appHtml.includes('id="main-content"'), 'App must render main landmark');
+  assert.ok(appHtml.includes('ajj-da-din-heading'), 'Default TodayHero heading must render synchronously');
+  assert.ok(appHtml.includes('monthly-jantri-heading'), 'Default MonthlyJantriGrid must render synchronously');
+  assert.ok(appHtml.includes('calendar-grid-container'), 'Calendar grid container must render synchronously');
+
+  const eventsHtml = renderToString(
+    React.createElement(EventsDirectoryView, {
+      todayIso: '2026-11-24',
+      lang: 'en',
+      query: '',
+      onQueryChange: () => {},
+      category: 'all',
+      onCategoryChange: () => {},
+      sambat: '2083',
+      onSambatChange: () => {},
+      upcomingOnly: false,
+      onUpcomingOnlyChange: () => {},
+      lookupInput: '2026-11-24',
+      onLookupInputChange: () => {},
+      onSelectDate: () => {},
+      onJumpToGridDate: () => {},
+    }),
+  );
+  assert.ok(eventsHtml.includes('events-directory-heading'));
+  assert.ok(eventsHtml.includes('557th Parkash'));
+
+  const sangrandsHtml = renderToString(
+    React.createElement(SangrandsTableView, {
+      lang: 'en',
+      selectedSambat: 2083,
+      onSelectSambat: () => {},
+      onSelectDate: () => {},
+    }),
+  );
+  assert.ok(sangrandsHtml.includes('sangrands-heading'));
+  assert.ok(sangrandsHtml.includes('scope="col"'));
+
+  const boundary = new TabErrorBoundary({
+    lang: 'en',
+    resetKey: 'events',
+    onReturnToJantri: () => {},
+    children: null,
+  });
+  assert.deepEqual(
+    TabErrorBoundary.getDerivedStateFromError(new Error('Failed to fetch dynamically imported module')),
+    {hasError: true, errorMessage: 'Failed to fetch dynamically imported module'},
+  );
+  assert.ok(boundary);
+
+  assert.equal(
+    isChunkLoadError(new TypeError('Failed to fetch dynamically imported module: ./assets/EventsDirectoryView-abc.js')),
+    true,
+  );
+  assert.equal(isChunkLoadError(new Error('ChunkLoadError: Loading chunk 12 failed.')), true);
+  assert.equal(isChunkLoadError(new Error('Unrelated error')), false);
+});
+

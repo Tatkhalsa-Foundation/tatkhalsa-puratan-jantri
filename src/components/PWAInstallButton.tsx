@@ -83,7 +83,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   className="w-5 h-5 text-[var(--accent-primary-text)] shrink-0"
                   aria-hidden="true"
                 />
-                <h3
+                <h2
                   id="pwa-install-guide-title"
                   className="font-display text-xl font-semibold text-[var(--text-heading)] leading-tight"
                 >
@@ -94,7 +94,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     : isPa
                       ? 'ਤੱਤਖ਼ਾਲਸਾ ਪੁਰਾਤਨ ਜੰਤਰੀ ਐਪ ਇੰਸਟਾਲ ਕਰੋ'
                       : 'Install Tat Khalsa Puratan Jantri'}
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"

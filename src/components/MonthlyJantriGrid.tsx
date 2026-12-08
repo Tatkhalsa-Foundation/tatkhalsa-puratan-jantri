@@ -636,7 +636,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                         ? 'bg-[var(--bg-surface-soft)]'
                         : 'bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-hover)]'
                 } ${isSelected ? 'ring-2 ring-inset ring-[var(--accent-primary)]' : ''} ${
-                  dimmedByFilter ? 'opacity-30' : ''
+                  dimmedByFilter ? 'opacity-45' : ''
                 }`}
               >
                 <span className="sr-only">{cellAccessibleLabel}</span>
