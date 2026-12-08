@@ -194,7 +194,7 @@ export const IcsExportModal: React.FC<IcsExportModalProps> = ({
       checked: includeGurpurabs,
       onChange: setIncludeGurpurabs,
       labelEn: 'Gurpurabs (Parkash, Gurgaddi & Joti Jot)',
-      labelPa: 'ਗੁਰਪੁਰਬ (ਪ੍ਰਕਾਸ਼, ਗੁਰਗੱਦੀ ਅਤੇ ਜੋਤੀ ਜੋਤ)',
+      labelPa: 'ਗੁਰਪੁਰਬ (ਪ੍ਰਕਾਸ਼, ਗੁਰਗੱਦੀ ਅਤੇ ਜੋਤੀ ਜੋਤਿ)',
     },
     {
       id: 'ics-shaheedi',

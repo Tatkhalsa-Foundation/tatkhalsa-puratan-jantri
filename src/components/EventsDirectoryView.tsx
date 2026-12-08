@@ -1,7 +1,12 @@
 import {ArrowRight, BookMarked, CalendarSearch, Search} from 'lucide-react';
 import React, {useMemo} from 'react';
 import {WEEKDAYS} from '../data/sambatData';
-import type {DirectoryCategory, DirectoryObservance, LanguageMode} from '../data/types';
+import type {
+  DirectoryCategory,
+  DirectoryObservance,
+  EventCalendarType,
+  LanguageMode,
+} from '../data/types';
 import {
   formatGregorianDate,
   getAllDirectoryObservances,
@@ -87,6 +92,19 @@ function categoryColor(cat: DirectoryObservance['category']): string {
   return 'text-[var(--accent-primary-text)]';
 }
 
+function calendarTypeLabel(calType: EventCalendarType, isPa: boolean): string {
+  switch (calType) {
+    case 'lunar_tithi':
+      return isPa ? 'ਚੰਦਰ ਤਿਥੀ' : 'Lunar Tithi';
+    case 'solar_parvishta':
+      return isPa ? 'ਸੂਰਜੀ ਪਰਵਿਸ਼ਟਾ' : 'Solar Parvishta';
+    case 'modern_gregorian':
+      return isPa ? 'ਨਿਸ਼ਚਿਤ ਗ੍ਰੈਗੋਰੀਅਨ' : 'Fixed Gregorian';
+    case 'commemorative_unrecorded':
+      return isPa ? 'ਤਿਥੀ ਅਣਲਿਖਤ' : 'Unrecorded Tithi';
+  }
+}
+
 export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
   todayIso,
   lang,
@@ -144,6 +162,8 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
         item.rulePa.toLowerCase().includes(q) ||
         item.summaryEn.toLowerCase().includes(q) ||
         item.summaryPa.toLowerCase().includes(q) ||
+        (item.puratanVariantNote?.toLowerCase().includes(q) ?? false) ||
+        (item.puratanVariantNotePa?.toLowerCase().includes(q) ?? false) ||
         item.sourceSearchText.toLowerCase().includes(q) ||
         item.date.includes(q)
       );
@@ -489,6 +509,9 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                       <span className={`font-semibold ${categoryColor(item.category)}`}>
                         {categoryLabel(item.category, isPa)}
                       </span>
+                      <span className="inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                        {calendarTypeLabel(item.calendarType, isPa)}
+                      </span>
                       <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
                         ·
                       </span>
@@ -521,6 +544,16 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-3xl">
                       {isPa ? item.summaryPa : item.summaryEn}
                     </p>
+                    {(item.puratanVariantNote || item.puratanVariantNotePa) && (
+                      <p className="text-xs text-[var(--text-secondary)] max-w-3xl border-l-2 border-[var(--accent-gold)] pl-2.5">
+                        <span className="font-semibold text-[var(--text-heading)]">
+                          {isPa ? 'ਪੁਰਾਤਨ ਪਾਠਾਂਤਰ: ' : 'Puratan Variant: '}
+                        </span>
+                        {isPa
+                          ? item.puratanVariantNotePa ?? item.puratanVariantNote
+                          : item.puratanVariantNote}
+                      </p>
+                    )}
                   </div>
 
                   <div className="sm:text-right shrink-0 pt-1 sm:pt-0 sm:pl-4">

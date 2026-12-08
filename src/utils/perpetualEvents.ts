@@ -1,13 +1,21 @@
 import {HISTORICAL_EVENTS} from '../data/eventsData';
 import {BIKRAMI_MONTHS, getBikramiMonthMeta} from '../data/sambatData';
-import type {HistoricalEvent, LunarInfo, LunarPaksh, SolarMonthSpan} from '../data/types';
+import type {
+  EventCalendarType,
+  HistoricalEvent,
+  LunarInfo,
+  LunarPaksh,
+  SolarMonthSpan,
+} from '../data/types';
+import {getBikramiSolarDate} from './bikramiCore';
 
 /**
  * Pure rule-based perpetual Purab / Gurpurab / Shaheedi / Barsi projector.
  * For verified Sambat 2082–2084, returns the authoritative verified dataset directly.
  * For any other Sambat year (e.g., 2085–2150 / 2030 CE+ or historical years),
- * derives canonical solar/lunar Bikrami rules from the verified Sambat 2083 template set
- * and projects every observance dynamically using Sri Anandpur Sahib (IST) luni-solar astronomy.
+ * derives canonical rules strictly respecting each event's `calendarType`
+ * (`lunar_tithi`, `solar_parvishta`, `modern_gregorian`, `commemorative_unrecorded`)
+ * and projects every observance dynamically using Sri Anandpur Sahib (IST) reckoning.
  */
 
 type RecurrenceRule =
@@ -21,6 +29,13 @@ type RecurrenceRule =
       kind: 'solar';
       monthId: number;
       day: number;
+    }
+  | {
+      kind: 'gregorian';
+      month: number;
+      day: number;
+      eraSuffixEn: string;
+      eraSuffixPa: string;
     };
 
 interface CanonicalTemplate {
@@ -31,9 +46,78 @@ interface CanonicalTemplate {
 
 const GURMUKHI_DIGITS = ['੦', '੧', '੨', '੩', '੪', '੫', '੬', '੭', '੮', '੯'] as const;
 
+const GREGORIAN_MONTHS_EN = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+const GREGORIAN_MONTHS_PA = [
+  'ਜਨਵਰੀ',
+  'ਫ਼ਰਵਰੀ',
+  'ਮਾਰਚ',
+  'ਅਪ੍ਰੈਲ',
+  'ਮਈ',
+  'ਜੂਨ',
+  'ਜੁਲਾਈ',
+  'ਅਗਸਤ',
+  'ਸਤੰਬਰ',
+  'ਅਕਤੂਬਰ',
+  'ਨਵੰਬਰ',
+  'ਦਸੰਬਰ',
+] as const;
+
 const MONTH_NAME_TO_ID: ReadonlyMap<string, number> = new Map(
   BIKRAMI_MONTHS.map((m) => [m.nameEn.toLowerCase(), m.id]),
 );
+
+/**
+ * Superseded or dual-combined 2083 slugs where Sambat 2084 provides clean individual templates
+ * (to avoid duplicate events when projecting Sambat 2085+).
+ */
+const SUPERSEDED_2083_SLUGS = new Set([
+  'chet-sangrand-new-year',
+  'joti-jot-baba-gurditta-ji',
+  'parkash-bhagat-pipa-ji',
+  'parkash-guru-amar-das-nalwa',
+  'parkash-bhagat-kabir-ranjit-singh',
+  'adi-bir-colophon-bhatts',
+  'joti-jot-guru-nanak-dev',
+  'aagman-sheikh-farid-ji',
+  'parkash-bhagat-ravidas',
+]);
+
+/**
+ * Commemorative events with unrecorded historical tithis that are co-observed
+ * alongside a canonical Guru/Granth Purab (so they move with that Purab across years).
+ */
+const COMMEMORATIVE_COANCHOR_LUNAR_RULES: Readonly<
+  Record<string, {lunarMonthId: number; paksh: LunarPaksh; pakshDay: number}>
+> = {
+  'guru-angad-dev-parivar-mata-khivi-ji': {lunarMonthId: 2, paksh: 'Vadhi', pakshDay: 1},
+  'guru-amar-das-parivar-mata-mansa-devi-ji': {lunarMonthId: 2, paksh: 'Sudhi', pakshDay: 14},
+  'all-11-bhatt-sahibaan-sggs': {lunarMonthId: 5, paksh: 'Sudhi', pakshDay: 15},
+  'bhagat-bani-trilochan-beni-bhikhan-sadhna-parmanand-surdas': {
+    lunarMonthId: 6,
+    paksh: 'Sudhi',
+    pakshDay: 1,
+  },
+  'bhai-satta-bhai-balwand-ji': {lunarMonthId: 6, paksh: 'Sudhi', pakshDay: 1},
+  'guru-nanak-parivar-bebe-nanaki-mata-sulakhni-baba-lakhmi-das': {
+    lunarMonthId: 7,
+    paksh: 'Vadhi',
+    pakshDay: 10,
+  },
+};
 
 function toGurmukhi(val: number | string): string {
   return String(val).replace(/\d/g, (d) => GURMUKHI_DIGITS[Number(d)]);
@@ -61,42 +145,43 @@ function ordinalEn(n: number): string {
 }
 
 function formatReadableGreg(isoDate: string): string {
-  const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
   const [y, m, d] = isoDate.split('-').map(Number);
-  return `${d} ${months[m - 1]} ${y}`;
+  return `${d} ${GREGORIAN_MONTHS_EN[m - 1]} ${y}`;
 }
 
-function parseRuleFromEvent(ev: HistoricalEvent): RecurrenceRule | null {
-  const rule = ev.tithiRuleEn.trim();
+function parseSolarRuleFromText(rule: string): RecurrenceRule | null {
+  const solarMatch = rule.match(/^(\d{1,2})\s+([A-Za-z]+)\b/);
+  if (solarMatch) {
+    const day = Number(solarMatch[1]);
+    const id = MONTH_NAME_TO_ID.get(solarMatch[2].toLowerCase());
+    if (id && day >= 1 && day <= 32) {
+      return {kind: 'solar', monthId: id, day};
+    }
+  }
+  const parenSolar = rule.match(/\((\d{1,2})\s+([A-Za-z]+)\b/);
+  if (parenSolar) {
+    const day = Number(parenSolar[1]);
+    const id = MONTH_NAME_TO_ID.get(parenSolar[2].toLowerCase());
+    if (id && day >= 1 && day <= 32) {
+      return {kind: 'solar', monthId: id, day};
+    }
+  }
+  return null;
+}
 
-  // 1. "<Month> Puranmashi"
+function parseLunarRuleFromText(rule: string): RecurrenceRule | null {
   const puranMatch = rule.match(/^([A-Za-z]+)\s+Puranmashi\b/i);
   if (puranMatch) {
     const id = MONTH_NAME_TO_ID.get(puranMatch[1].toLowerCase());
     if (id) return {kind: 'lunar', lunarMonthId: id, paksh: 'Sudhi', pakshDay: 15};
   }
 
-  // 2. "<Month> Masya"
   const masyaMatch = rule.match(/^([A-Za-z]+)\s+Masya\b/i);
   if (masyaMatch) {
     const id = MONTH_NAME_TO_ID.get(masyaMatch[1].toLowerCase());
     if (id) return {kind: 'lunar', lunarMonthId: id, paksh: 'Vadhi', pakshDay: 15};
   }
 
-  // 3. "<Month> Sudhi|Vadhi <N>"
   const lunarMatch = rule.match(/^([A-Za-z]+)\s+(Sudhi|Vadhi)\s+(\d{1,2})\b/i);
   if (lunarMatch) {
     const id = MONTH_NAME_TO_ID.get(lunarMatch[1].toLowerCase());
@@ -106,44 +191,65 @@ function parseRuleFromEvent(ev: HistoricalEvent): RecurrenceRule | null {
       return {kind: 'lunar', lunarMonthId: id, paksh, pakshDay: day};
     }
   }
-
-  // 4. "<N> <Month>" (fixed Desi solar date)
-  const solarMatch = rule.match(/^(\d{1,2})\s+([A-Za-z]+)\b/);
-  if (solarMatch) {
-    const day = Number(solarMatch[1]);
-    const id = MONTH_NAME_TO_ID.get(solarMatch[2].toLowerCase());
-    if (id && day >= 1 && day <= 32) {
-      return {kind: 'solar', monthId: id, day};
-    }
-  }
-
-  // 5. Fallback: look for "(<N> <Month>" inside parenthetical
-  const parenSolar = rule.match(/\((\d{1,2})\s+([A-Za-z]+)\b/);
-  if (parenSolar) {
-    const day = Number(parenSolar[1]);
-    const id = MONTH_NAME_TO_ID.get(parenSolar[2].toLowerCase());
-    if (id && day >= 1 && day <= 32) {
-      return {kind: 'solar', monthId: id, day};
-    }
-  }
-
   return null;
+}
+
+function parseRuleFromEvent(ev: HistoricalEvent, slug: string): RecurrenceRule | null {
+  const calendarType: EventCalendarType = ev.calendarType;
+  const rule = ev.tithiRuleEn.trim();
+
+  if (calendarType === 'modern_gregorian') {
+    const [, mStr, dStr] = ev.date.split('-');
+    const month = Number(mStr);
+    const day = Number(dStr);
+    const suffixEnMatch = rule.match(/·\s*(.+)$/);
+    const suffixPaMatch = ev.tithiRulePa.trim().match(/·\s*(.+)$/);
+    return {
+      kind: 'gregorian',
+      month,
+      day,
+      eraSuffixEn: suffixEnMatch ? suffixEnMatch[1].replace(/\)$/, '').trim() : 'Fixed Gregorian (NS)',
+      eraSuffixPa: suffixPaMatch ? suffixPaMatch[1].replace(/\)$/, '').trim() : 'ਨਿਸ਼ਚਿਤ ਗ੍ਰੈਗੋਰੀਅਨ (NS)',
+    };
+  }
+
+  if (calendarType === 'commemorative_unrecorded') {
+    const coanchor = COMMEMORATIVE_COANCHOR_LUNAR_RULES[slug];
+    if (coanchor) {
+      return {
+        kind: 'lunar',
+        lunarMonthId: coanchor.lunarMonthId,
+        paksh: coanchor.paksh,
+        pakshDay: coanchor.pakshDay,
+      };
+    }
+    return parseSolarRuleFromText(rule);
+  }
+
+  if (calendarType === 'solar_parvishta') {
+    return parseSolarRuleFromText(rule);
+  }
+
+  // lunar_tithi
+  return parseLunarRuleFromText(rule) ?? parseSolarRuleFromText(rule);
 }
 
 let cachedTemplates: readonly CanonicalTemplate[] | null = null;
 
 function getCanonicalTemplates(): readonly CanonicalTemplate[] {
   if (cachedTemplates) return cachedTemplates;
-  // Sambat 2083 has complete 12-month parity across all categories; merge any unique slugs from 2084 as fallback
+  // Prefer Sambat 2084 templates (which split combined observances cleanly & include all 8 Gurgaddi/Joti Jot Purabs),
+  // then fall back to any Sambat 2083 slugs not yet covered (skipping superseded combined aliases).
   const bySlug = new Map<string, CanonicalTemplate>();
   const preferredOrder = [
+    ...HISTORICAL_EVENTS.filter((e) => e.sambat === 2084 && e.id !== '2084-holla-mohalla-phagun'),
     ...HISTORICAL_EVENTS.filter((e) => e.sambat === 2083),
-    ...HISTORICAL_EVENTS.filter((e) => e.sambat === 2084),
   ];
   for (const ev of preferredOrder) {
     const slug = ev.id.replace(/^\d{4}-/, '');
+    if (ev.sambat === 2083 && SUPERSEDED_2083_SLUGS.has(slug)) continue;
     if (bySlug.has(slug)) continue;
-    const rule = parseRuleFromEvent(ev);
+    const rule = parseRuleFromEvent(ev, slug);
     if (!rule) continue;
     bySlug.set(slug, {slug, template: ev, rule});
   }
@@ -156,7 +262,7 @@ function updateDynamicAnniversary(text: string, fromSambat: number, toSambat: nu
     .replace(new RegExp(`\\b${fromSambat}\\b`, 'g'), String(toSambat))
     .replace(new RegExp(toGurmukhi(fromSambat), 'g'), toGurmukhi(toSambat));
 
-  // Guru Nanak Dev Ji Parkash anniversary (Sambat 1526 = 1469 CE)
+  // Guru Nanak Dev Ji Parkash anniversary (Sambat 1526 = 1469 CE OS)
   const oldNanak = fromSambat - 1526;
   const newNanak = toSambat - 1526;
   if (newNanak > 0 && oldNanak !== newNanak) {
@@ -165,7 +271,7 @@ function updateDynamicAnniversary(text: string, fromSambat: number, toSambat: nu
       .replace(new RegExp(toGurmukhi(oldNanak), 'g'), toGurmukhi(newNanak));
   }
 
-  // Khalsa Sajna Divas anniversary (Sambat 1756 = 1699 CE)
+  // Khalsa Sajna Divas anniversary (Sambat 1756 = 1699 CE OS)
   const oldKhalsa = fromSambat - 1756;
   const newKhalsa = toSambat - 1756;
   if (newKhalsa > 0 && oldKhalsa !== newKhalsa) {
@@ -183,7 +289,7 @@ const perpetualEventsCache = new Map<number, readonly HistoricalEvent[]>();
  * Get all historical observances for ANY Bikrami Sambat year.
  * - For Sambat 2082–2084: returns the exact verified `HISTORICAL_EVENTS` slice.
  * - For any other Sambat year (e.g. 2085–2150 / 2030 CE+): dynamically computes every observance
- *   from canonical solar/lunar Puratan Bikrami rules and caches the result.
+ *   from canonical lunar/solar/Gregorian/commemorative rules and caches the result.
  */
 export function getHistoricalEventsForSambat(
   sambat: number,
@@ -207,7 +313,6 @@ export function getHistoricalEventsForSambat(
   const yearStart = spansForSambat[0].startDate;
   const yearEnd = spansForSambat[spansForSambat.length - 1].endDate;
 
-  // Build day-by-day lunar index across Sambat year (include 4-day tail margin only if needed)
   interface DayEntry {
     iso: string;
     solarMonthId: number;
@@ -233,7 +338,6 @@ export function getHistoricalEventsForSambat(
     }
   }
 
-  // Index lunar dates by key `${lunarMonthId}-${paksh}-${pakshDay}` -> first matching day in Sambat year
   const lunarExactIndex = new Map<string, DayEntry>();
   const puranmashiByMonth = new Map<number, DayEntry>();
   const masyaByMonth = new Map<number, DayEntry>();
@@ -279,7 +383,6 @@ export function getHistoricalEventsForSambat(
       }
     }
 
-    // Fallback: closest day in that lunar month & paksh
     let best: DayEntry | null = null;
     let bestDist = 99;
     for (const entry of days) {
@@ -305,15 +408,34 @@ export function getHistoricalEventsForSambat(
     let tithiRuleEn = '';
     let tithiRulePa = '';
 
-    if (rule.kind === 'solar') {
+    if (rule.kind === 'gregorian') {
+      const candidates = [sambat - 57, sambat - 56].map(
+        (gy) => `${gy}-${String(rule.month).padStart(2, '0')}-${String(rule.day).padStart(2, '0')}`,
+      );
+      const matchIso = candidates.find((c) => c >= yearStart && c <= yearEnd);
+      if (!matchIso) continue;
+      resolvedIso = matchIso;
+      const solar = getBikramiSolarDate(resolvedIso);
+      resolvedSolarMonthId = solar.monthId;
+      resolvedSolarDay = solar.day;
+      const gregMonthEn = GREGORIAN_MONTHS_EN[rule.month - 1];
+      const gregMonthPa = GREGORIAN_MONTHS_PA[rule.month - 1];
+      tithiRuleEn = `${rule.day} ${gregMonthEn} (${solar.day} ${solar.monthMeta.nameEn}, Sambat ${sambat}) · ${rule.eraSuffixEn}`;
+      tithiRulePa = `${toGurmukhi(rule.day)} ${gregMonthPa} (${toGurmukhi(solar.day)} ${solar.monthMeta.namePa}, ਸੰਮਤ ${toGurmukhi(sambat)}) · ${rule.eraSuffixPa}`;
+    } else if (rule.kind === 'solar') {
       const sp = spanByMonthId.get(rule.monthId);
       if (!sp) continue;
       resolvedSolarDay = Math.min(rule.day, sp.days);
       resolvedSolarMonthId = sp.monthId;
       resolvedIso = addDaysUtc(sp.startDate, resolvedSolarDay - 1);
       const mMeta = getBikramiMonthMeta(resolvedSolarMonthId);
-      tithiRuleEn = `${resolvedSolarDay} ${mMeta.nameEn}, Sambat ${sambat}`;
-      tithiRulePa = `${toGurmukhi(resolvedSolarDay)} ${mMeta.namePa}, ਸੰਮਤ ${toGurmukhi(sambat)}`;
+      if (template.calendarType === 'commemorative_unrecorded') {
+        tithiRuleEn = `Commemorative Remembrance (${resolvedSolarDay} ${mMeta.nameEn}, Sambat ${sambat} · Exact Tithi Unrecorded)`;
+        tithiRulePa = `ਯਾਦਗਾਰੀ ਦਿਹਾੜਾ (${toGurmukhi(resolvedSolarDay)} ${mMeta.namePa}, ਸੰਮਤ ${toGurmukhi(sambat)} · ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ)`;
+      } else {
+        tithiRuleEn = `${resolvedSolarDay} ${mMeta.nameEn}, Sambat ${sambat} (Solar Parvishta)`;
+        tithiRulePa = `${toGurmukhi(resolvedSolarDay)} ${mMeta.namePa}, ਸੰਮਤ ${toGurmukhi(sambat)} (ਸੂਰਜੀ ਪਰਵਿਸ਼ਟਾ)`;
+      }
     } else {
       const match = findLunarDay(rule.lunarMonthId, rule.paksh, rule.pakshDay);
       if (!match) continue;
@@ -322,7 +444,10 @@ export function getHistoricalEventsForSambat(
       resolvedSolarDay = match.solarDay;
       const lMeta = getBikramiMonthMeta(rule.lunarMonthId);
       const sMeta = getBikramiMonthMeta(resolvedSolarMonthId);
-      if (rule.paksh === 'Sudhi' && rule.pakshDay === 15) {
+      if (template.calendarType === 'commemorative_unrecorded') {
+        tithiRuleEn = `Commemorative Remembrance (${resolvedSolarDay} ${sMeta.nameEn}, Sambat ${sambat} · Exact Tithi Unrecorded)`;
+        tithiRulePa = `ਯਾਦਗਾਰੀ ਦਿਹਾੜਾ (${toGurmukhi(resolvedSolarDay)} ${sMeta.namePa}, ਸੰਮਤ ${toGurmukhi(sambat)} · ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ)`;
+      } else if (rule.paksh === 'Sudhi' && rule.pakshDay === 15) {
         tithiRuleEn = `${lMeta.nameEn} Puranmashi (${resolvedSolarDay} ${sMeta.nameEn}, Sambat ${sambat})`;
         tithiRulePa = `${lMeta.namePa} ਪੂਰਨਮਾਸ਼ੀ (${toGurmukhi(resolvedSolarDay)} ${sMeta.namePa}, ਸੰਮਤ ${toGurmukhi(sambat)})`;
       } else if (rule.paksh === 'Vadhi' && rule.pakshDay === 15) {
@@ -345,11 +470,26 @@ export function getHistoricalEventsForSambat(
     const summaryEn = updateDynamicAnniversary(template.summaryEn, template.sambat, sambat);
     const summaryPa = updateDynamicAnniversary(template.summaryPa, template.sambat, sambat);
 
+    const contextPrefixEn =
+      template.calendarType === 'modern_gregorian'
+        ? `Fixed-Gregorian commemoration mapped to Bikrami Sambat ${sambat} (${readableGreg} · ${tithiRuleEn}).`
+        : template.calendarType === 'commemorative_unrecorded'
+          ? `Commemorative Puratan remembrance in Bikrami Sambat ${sambat} (${readableGreg} · Exact tithi unrecorded in primary sources).`
+          : `Astronomically projected for Bikrami Sambat ${sambat} (${readableGreg} · ${tithiRuleEn}) using Sri Anandpur Sahib (IST) Puratan Bikrami reckoning.`;
+
+    const contextPrefixPa =
+      template.calendarType === 'modern_gregorian'
+        ? `ਨਿਸ਼ਚਿਤ ਗ੍ਰੈਗੋਰੀਅਨ ਮਿਤੀ (ਸੰਮਤ ${toGurmukhi(sambat)} · ${tithiRulePa})।`
+        : template.calendarType === 'commemorative_unrecorded'
+          ? `ਸੰਮਤ ${toGurmukhi(sambat)} ਵਿੱਚ ਯਾਦਗਾਰੀ ਦਿਹਾੜਾ (${tithiRulePa})।`
+          : `ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST) ਪੁਰਾਤਨ ਬਿਕ੍ਰਮੀ ਗਣਨਾ ਅਨੁਸਾਰ ਸੰਮਤ ${toGurmukhi(sambat)} (${tithiRulePa})।`;
+
     projected.push({
       ...template,
       id: `${sambat}-${slug}`,
       date: resolvedIso,
       sambat,
+      calendarType: template.calendarType,
       titleEn,
       titlePa,
       shortLabelEn,
@@ -358,8 +498,26 @@ export function getHistoricalEventsForSambat(
       tithiRulePa,
       summaryEn,
       summaryPa,
-      historicalContextEn: `Astronomically projected for Bikrami Sambat ${sambat} (${readableGreg} · ${tithiRuleEn}) using Sri Anandpur Sahib (IST) Puratan Bikrami reckoning. ${updateDynamicAnniversary(template.historicalContextEn, template.sambat, sambat)}`,
-      historicalContextPa: `ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST) ਪੁਰਾਤਨ ਬਿਕ੍ਰਮੀ ਗਣਨਾ ਅਨੁਸਾਰ ਸੰਮਤ ${toGurmukhi(sambat)} (${tithiRulePa})। ${updateDynamicAnniversary(template.historicalContextPa, template.sambat, sambat)}`,
+      historicalContextEn: `${contextPrefixEn} ${updateDynamicAnniversary(template.historicalContextEn, template.sambat, sambat)}`,
+      historicalContextPa: `${contextPrefixPa} ${updateDynamicAnniversary(template.historicalContextPa, template.sambat, sambat)}`,
+      ...(template.puratanVariantNote
+        ? {
+            puratanVariantNote: updateDynamicAnniversary(
+              template.puratanVariantNote,
+              template.sambat,
+              sambat,
+            ),
+          }
+        : {}),
+      ...(template.puratanVariantNotePa
+        ? {
+            puratanVariantNotePa: updateDynamicAnniversary(
+              template.puratanVariantNotePa,
+              template.sambat,
+              sambat,
+            ),
+          }
+        : {}),
     });
   }
 

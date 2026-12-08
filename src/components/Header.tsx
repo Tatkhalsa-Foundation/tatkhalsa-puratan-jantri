@@ -126,7 +126,7 @@ export const Header: React.FC<HeaderProps> = memo(({
               isPa ? 'ਤੱਤਖ਼ਾਲਸਾ ਪੁਰਾਤਨ ਜੰਤਰੀ — ਮੁੱਖ ਪੰਨਾ' : 'Tat Khalsa Puratan Jantri — Home'
             }
           >
-            <picture className="shrink-0">
+            <picture className="block w-9 h-9 sm:w-10 sm:h-10 aspect-square shrink-0">
               <source srcSet="./logo.webp?v=5" type="image/webp" />
               <img
                 src="./logo.png?v=5"
@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = memo(({
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-[var(--accent-gold)] object-cover shrink-0 shadow-xs bg-[#FAF6EE]"
+                className="w-full h-full aspect-square rounded-lg border border-[var(--accent-gold)] object-cover shrink-0 shadow-xs bg-[#FAF6EE]"
               />
             </picture>
             <span
@@ -280,7 +280,7 @@ export const Header: React.FC<HeaderProps> = memo(({
                     onClick={() => onSelectLang(opt.id)}
                     aria-pressed={active}
                     aria-label={opt.ariaLabel}
-                    className={`min-h-[34px] px-2 sm:px-2.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-primary)] ${
+                    className={`min-h-[34px] min-w-[30px] px-2 sm:px-2.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-primary)] ${
                       active
                         ? 'bg-[var(--accent-navy)] text-[var(--accent-on-navy)]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-heading)]'

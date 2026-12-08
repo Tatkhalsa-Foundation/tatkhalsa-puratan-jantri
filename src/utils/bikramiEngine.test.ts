@@ -1118,8 +1118,90 @@ test('Static webcal .ics subscription feeds exist and are valid RFC 5545 calenda
   assert.ok(obsContent.includes('557th Parkash'));
 });
 
+test('Master Puratan Chronology Audit: all 8 Guru Gurgaddi/Joti Jot Purabs, Vaisakh Vadhi 7, calendarType discipline & orthography across 2082–2084 + 2087', () => {
+  const requiredSlugs = [
+    'parkash-guru-arjan-dev',
+    'joti-jot-guru-angad-dev-gurgaddi-guru-amar-das',
+    'joti-jot-guru-hargobind-gurgaddi-guru-har-rai',
+    'joti-jot-guru-harkrishan-gurgaddi-guru-tegh-bahadur',
+    'gurgaddi-guru-hargobind-sahib',
+    'joti-jot-guru-ram-das-gurgaddi-guru-arjan-dev',
+    'joti-jot-guru-amar-das-gurgaddi-guru-ram-das',
+    'gurgaddi-guru-angad-dev',
+    'joti-jot-guru-har-rai-gurgaddi-guru-harkrishan',
+  ];
 
+  const validCalTypes = new Set([
+    'lunar_tithi',
+    'solar_parvishta',
+    'modern_gregorian',
+    'commemorative_unrecorded',
+  ]);
 
+  // Verify verified 2082, 2083, 2084 and perpetual 2087 coverage
+  for (const sambat of [2082, 2083, 2084, 2087] as const) {
+    const dir = getDirectoryObservancesForSambat(sambat);
+    const idSet = new Set(dir.map((o) => o.id));
+    for (const slug of requiredSlugs) {
+      assert.ok(
+        idSet.has(`${sambat}-${slug}`),
+        `Missing ${sambat}-${slug} in Sambat ${sambat} directory`,
+      );
+    }
+    for (const item of dir) {
+      assert.ok(validCalTypes.has(item.calendarType), `Invalid calendarType on ${item.id}`);
+      const blob = `${item.titleEn} ${item.titlePa} ${item.ruleEn} ${item.rulePa} ${item.summaryEn} ${item.summaryPa}`;
+      assert.equal(/ਜੋਤੀ ਜੋਤ([^ਿ]|$)/.test(blob), false, `Orthography regression (ਜੋਤੀ ਜੋਤ) in ${item.id}`);
+      assert.equal(/\bGurgadhi\b/i.test(blob), false, `Spelling regression (Gurgadhi) in ${item.id}`);
+    }
+  }
 
+  // Verify Fixed Gregorian events stay pinned to exact Gregorian calendar dates across 2082–2084 and 2087
+  const fixedGregorianChecks: readonly [string, string][] = [
+    ['10-30', 'saka-sri-panja-sahib'],
+    ['10-31', 'shaheedi-bhai-beant-singh-ji'],
+    ['12-05', 'janam-dr-bhai-vir-singh-ji'],
+    ['01-01', 'shaheedi-jathedar-gurdev-singh-kaunke'],
+    ['01-06', 'shaheedi-bhai-satwant-singh-kehar-singh'],
+    ['02-21', 'saka-sri-nankana-sahib'],
+    ['03-11', 'delhi-fateh'],
+  ];
+  for (const sambat of [2082, 2083, 2084, 2087] as const) {
+    const dir = getDirectoryObservancesForSambat(sambat);
+    for (const [mmdd, slugPart] of fixedGregorianChecks) {
+      const match = dir.find((o) => o.id.includes(slugPart));
+      assert.ok(match, `Missing fixed Gregorian event ${slugPart} in Sambat ${sambat}`);
+      assert.equal(match.calendarType, 'modern_gregorian');
+      assert.ok(match.date.endsWith(`-${mmdd}`), `${match.id} landed on ${match.date}, expected *-${mmdd}`);
+      assert.equal(
+        /\b(Sudhi|Vadhi|Puranmashi|Masya)\b/i.test(match.ruleEn),
+        false,
+        `Coincidental lunar tithi leaked into fixed Gregorian rule for ${match.id}: ${match.ruleEn}`,
+      );
+    }
+  }
 
+  // Verify ICS exporter omits "Tithi ends" on non-lunar events
+  const selective = generateJantriIcs({
+    includeDaily: false,
+    includeSangrands: false,
+    includePuranmashi: false,
+    includeMasya: false,
+    includeGurpurabs: true,
+    includeShaheedi: true,
+    includeKhalsa: true,
+    includeBarsis: true,
+    sambatScope: '2083',
+    language: 'en',
+  });
+  const vevents = selective.content.split('BEGIN:VEVENT\r\n').slice(1);
+  const panjaEvent = vevents.find((v) => v.includes('UID:event-2083-saka-sri-panja-sahib'));
+  assert.ok(panjaEvent, 'Missing 2083-saka-sri-panja-sahib VEVENT');
+  assert.equal(panjaEvent.includes('Tithi ends'), false);
+  assert.ok(panjaEvent.includes('Fixed Gregorian Historical Date'));
 
+  const chhoteEvent = vevents.find((v) => v.includes('UID:event-2083-chhote-sahibzade'));
+  assert.ok(chhoteEvent, 'Missing 2083-chhote-sahibzade VEVENT');
+  assert.equal(chhoteEvent.includes('Tithi ends'), false);
+  assert.ok(chhoteEvent.includes('Fixed Desi Solar Parvishta'));
+});

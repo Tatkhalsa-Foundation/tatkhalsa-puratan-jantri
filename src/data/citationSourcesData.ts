@@ -461,7 +461,7 @@ const CURATED_SOURCES: readonly CuratedSourceEntry[] = [
       gurmukhiLines: [
         'ਸੰਮਤ ਸਤਾਰਾਂ ਸੌ ਇਕਾਠ ਪੋਹ ਮਾਸੇ ਤੇਰਾਂ ਪ੍ਰਵਿਸ਼ਟੇ (੧੩ ਪੋਹ) ਬੁੱਧਵਾਰ ਕੇ ਦਿਹੁ,',
         'ਸਾਹਿਬਜ਼ਾਦਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਤੇ ਫ਼ਤਿਹ ਸਿੰਘ ਜੀ ਨੀਹਾਂ ਵਿੱਚ ਚਿਣਵਾਏ ਗਏ ਤੇ ਸ਼ਹੀਦ ਹੋਏ ॥',
-        'ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਠੰਢੇ ਬੁਰਜ ਵਿੱਚ ਜੋਤੀ ਜੋਤ ਸਮਾਏ, ਦੀਵਾਨ ਟੋਡਰ ਮੱਲ ਨੇ ਸਸਕਾਰ ਸੇਵਾ ਨਿਭਾਈ ॥',
+        'ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਠੰਢੇ ਬੁਰਜ ਵਿੱਚ ਜੋਤੀ ਜੋਤਿ ਸਮਾਏ, ਦੀਵਾਨ ਟੋਡਰ ਮੱਲ ਨੇ ਸਸਕਾਰ ਸੇਵਾ ਨਿਭਾਈ ॥',
       ],
       transliterationLines: [
         'Sambat sataaraan sau ikaath Poh maase teraan pravishte (13 Poh) Budhvaar ke dihu,',
@@ -617,7 +617,7 @@ const CURATED_SOURCES: readonly CuratedSourceEntry[] = [
       translationEn:
         'In Adhyay 18 of Sri Gur Sobha (completed 1711 CE), Kavi Sainapati documents the final dialogue at Nanded before Katak Sudhi 5, Sambat 1765: when Sikhs asked what form the Guru would take hereafter, Dashmesh Pita declared that His eternal essence abides in the Shabad Guru (Sri Guru Granth Sahib Ji) and in the Khalsa Panth.',
       translationPa:
-        'ਸ੍ਰੀ ਗੁਰ ਸੋਭਾ ਦੇ ਅਧਿਆਇ ੧੮ ਵਿੱਚ ਕਵੀ ਸੈਨਾਪਤਿ ਸੰਮਤ ੧੭੬੫ ਕੱਤਕ ਸੁਦੀ ਪੰਚਮੀ ਦੇ ਨਾਂਦੇੜ ਪ੍ਰਸੰਗ ਦਾ ਵਰਣਨ ਕਰਦੇ ਹਨ ਕਿ ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਨੇ ਗੁਰਿਆਈ ਸ਼ਬਦ ਗੁਰੂ ਅਤੇ ਖ਼ਾਲਸੇ ਨੂੰ ਸੌਂਪ ਕੇ ਜੋਤੀ ਜੋਤ ਸਮਾਉਣ ਦਾ ਕੌਤਕ ਵਰਤਾਇਆ।',
+        'ਸ੍ਰੀ ਗੁਰ ਸੋਭਾ ਦੇ ਅਧਿਆਇ ੧੮ ਵਿੱਚ ਕਵੀ ਸੈਨਾਪਤਿ ਸੰਮਤ ੧੭੬੫ ਕੱਤਕ ਸੁਦੀ ਪੰਚਮੀ ਦੇ ਨਾਂਦੇੜ ਪ੍ਰਸੰਗ ਦਾ ਵਰਣਨ ਕਰਦੇ ਹਨ ਕਿ ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਨੇ ਗੁਰਿਆਈ ਸ਼ਬਦ ਗੁਰੂ ਅਤੇ ਖ਼ਾਲਸੇ ਨੂੰ ਸੌਂਪ ਕੇ ਜੋਤੀ ਜੋਤਿ ਸਮਾਉਣ ਦਾ ਕੌਤਕ ਵਰਤਾਇਆ।',
       exactGranthUrl: POTHI_SGGS_URL,
       exactGranthLabelEn: 'Open Sri Guru Granth Sahib Ji (pothi.tatkhalsa.in)',
       exactGranthLabelPa: 'ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਖੋਲ੍ਹੋ (pothi.tatkhalsa.in)',

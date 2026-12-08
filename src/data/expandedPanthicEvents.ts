@@ -22,6 +22,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-11-03',
     sambat: 2083,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Parkash Purab — Mata Sahib Kaur Ji (Mother of the Khalsa)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਮਾਤਾ ਸਾਹਿਬ ਕੌਰ ਜੀ (ਖ਼ਾਲਸੇ ਦੇ ਮਾਤਾ)',
@@ -51,6 +52,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-11-30',
     sambat: 2083,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Parkash Purab — Sahibzada Baba Zorawar Singh Ji',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ',
@@ -80,27 +82,28 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-02',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Joti Jot Divas — Brahmgyani Baba Budha Ji (Ramdas)',
-    titlePa: 'ਜੋਤੀ ਜੋਤ ਦਿਵਸ — ਬ੍ਰਹਮਗਿਆਨੀ ਬਾਬਾ ਬੁੱਢਾ ਜੀ (ਰਮਦਾਸ)',
+    titlePa: 'ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ — ਬ੍ਰਹਮਗਿਆਨੀ ਬਾਬਾ ਬੁੱਢਾ ਜੀ (ਰਮਦਾਸ)',
     shortLabelEn: 'Baba Budha Ji Joti Jot',
-    shortLabelPa: 'ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਜੋਤੀ ਜੋਤ',
+    shortLabelPa: 'ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਜੋਤੀ ਜੋਤਿ',
     tithiRuleEn: '17 Maghar, Sambat 2083 (Maghar Sudhi 4 tradition)',
     tithiRulePa: '੧੭ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੩ (ਮੱਘਰ ਸੁਦੀ ੪ ਪਰੰਪਰਾ)',
     summaryEn:
       'Passing of Brahmgyani Baba Budha Ji at Ramdas (Sambat 1688 Bikrami) in the physical presence of Sixth Patshah Sri Guru Hargobind Sahib Ji.',
     summaryPa:
-      'ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਹਜ਼ੂਰੀ ਵਿੱਚ ਰਮਦਾਸ ਵਿਖੇ ਬ੍ਰਹਮਗਿਆਨੀ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤ ਦਿਵਸ (ਸੰਮਤ ੧੬੮੮)।',
+      'ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਹਜ਼ੂਰੀ ਵਿੱਚ ਰਮਦਾਸ ਵਿਖੇ ਬ੍ਰਹਮਗਿਆਨੀ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ (ਸੰਮਤ ੧੬੮੮)।',
     historicalContextEn:
       'Having served six Guru Sahibs from Sri Guru Nanak Dev Ji to Sri Guru Hargobind Sahib Ji and consecrated five Gurgaddi Tilaks, First Head Granthi Baba Budha Ji departed on 17 Maghar / Maghar Sudhi 4, Sambat 1688 (1631 CE) at Ramdas, where Guru Hargobind Sahib Ji personally shouldered His bier.',
     historicalContextPa:
-      'ਛੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੀ ਸੇਵਾ ਕਰਨ ਅਤੇ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੇ ਪਹਿਲੇ ਮੁੱਖ ਗ੍ਰੰਥੀ ਵਜੋਂ ਸੇਵਾ ਨਿਭਾਉਣ ਉਪਰੰਤ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਸੰਮਤ ੧੬੮੮ ਵਿੱਚ ਰਮਦਾਸ ਵਿਖੇ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗੋਦ ਵਿੱਚ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।',
+      'ਛੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੀ ਸੇਵਾ ਕਰਨ ਅਤੇ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੇ ਪਹਿਲੇ ਮੁੱਖ ਗ੍ਰੰਥੀ ਵਜੋਂ ਸੇਵਾ ਨਿਭਾਉਣ ਉਪਰੰਤ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਸੰਮਤ ੧੬੮੮ ਵਿੱਚ ਰਮਦਾਸ ਵਿਖੇ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਗੋਦ ਵਿੱਚ ਜੋਤੀ ਜੋਤਿ ਸਮਾਏ।',
     citations: [
       {
         sourceEn: 'Sri Gur Pratap Suraj Granth',
         sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
         referenceEn: 'Raas 6, Ansu 42–46 · Baba Budha Ji Joti Jot at Ramdas',
-        referencePa: 'ਰਾਸਿ ੬, ਅੰਸੂ ੪੨–੪੬ · ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਜੋਤੀ ਜੋਤ (ਰਮਦਾਸ)',
+        referencePa: 'ਰਾਸਿ ੬, ਅੰਸੂ ੪੨–੪੬ · ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਜੋਤੀ ਜੋਤਿ (ਰਮਦਾਸ)',
       },
     ],
   },
@@ -109,17 +112,18 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-04',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['bhagat-bhatt', 'gursikh'],
     titleEn: 'Joti Jot Divas — Bhai Mardana Ji (First Rababi & SGGS Bani-kar)',
-    titlePa: 'ਜੋਤੀ ਜੋਤ ਦਿਵਸ — ਭਾਈ ਮਰਦਾਨਾ ਜੀ (ਪਹਿਲੇ ਰਬਾਬੀ ਅਤੇ ਗੁਰਸਿੱਖ ਬਾਣੀਕਾਰ)',
+    titlePa: 'ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ — ਭਾਈ ਮਰਦਾਨਾ ਜੀ (ਪਹਿਲੇ ਰਬਾਬੀ ਅਤੇ ਗੁਰਸਿੱਖ ਬਾਣੀਕਾਰ)',
     shortLabelEn: 'Bhai Mardana Ji Joti Jot',
-    shortLabelPa: 'ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਜੋਤੀ ਜੋਤ',
+    shortLabelPa: 'ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਜੋਤੀ ਜੋਤਿ',
     tithiRuleEn: '19 Maghar, Sambat 2083 (Maghar Vadhi 11 tradition)',
     tithiRulePa: '੧੯ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੩ (ਮੱਘਰ ਵਦੀ ੧੧ ਪਰੰਪਰਾ)',
     summaryEn:
       'Commemoration of Bhai Mardana Ji, lifelong companion and Rababi of Sri Guru Nanak Dev Ji, whose three Saloks in Raag Bihagra appear on Ang 553 of Sri Guru Granth Sahib Ji.',
     summaryPa:
-      'ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਜੀਵਨ-ਸਾਥੀ ਅਤੇ ਪਹਿਲੇ ਰਬਾਬੀ ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤ ਦਿਵਸ — ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (ਅੰਗ ੫੫੩) ਵਿੱਚ ਤਿੰਨ ਸਲੋਕ ਦਰਜ ਹਨ।',
+      'ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਜੀਵਨ-ਸਾਥੀ ਅਤੇ ਪਹਿਲੇ ਰਬਾਬੀ ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ — ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ (ਅੰਗ ੫੫੩) ਵਿੱਚ ਤਿੰਨ ਸਲੋਕ ਦਰਜ ਹਨ।',
     historicalContextEn:
       'Accompanying Sri Guru Nanak Dev Ji across all four Udasis with the celestial Rabab, Bhai Mardana Ji is one of the four Gursikh Bani-kars in Sri Guru Granth Sahib Ji (Raag Bihagra Ki Vaar, Ang 553). Mahan Kosh and Janamsakhi chronicles record his passing on Maghar Vadhi 11 / 19 Maghar (Sambat 1591 / 1534 CE).',
     historicalContextPa:
@@ -152,6 +156,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-05',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Parkash Purab — Bhagat Sain Ji (SGGS Ang 695)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਸੈਣ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੬੯੫)',
@@ -159,6 +164,8 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     shortLabelPa: 'ਭਗਤ ਸੈਣ ਜੀ',
     tithiRuleEn: 'Maghar Vadhi 12 (20 Maghar, Sambat 2083 · Traditional)',
     tithiRulePa: 'ਮੱਘਰ ਵਦੀ ੧੨ (੨੦ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੩ · ਪਰੰਪਰਿਕ)',
+    puratanVariantNote: 'Observed traditionally on Maghar Vadhi 12; Mahan Kosh notes manuscript divergence regarding the exact birth year and date of Bhagat Sain Ji.',
+    puratanVariantNotePa: 'ਪਰੰਪਰਿਕ ਤੌਰ ’ਤੇ ਮੱਘਰ ਵਦੀ ੧੨ ਨੂੰ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ; ਮਹਾਨ ਕੋਸ਼ ਅਨੁਸਾਰ ਸਹੀ ਜਨਮ ਸਾਲ ਅਤੇ ਮਿਤੀ ਬਾਰੇ ਪੁਰਾਤਨ ਲਿਖਤਾਂ ਵਿੱਚ ਮਤਭੇਦ ਹਨ।',
     summaryEn:
       'Traditional Maghar Vadhi 12 commemoration of Bhagat Sain Ji, whose Shabad in Raag Dhanasri (Ang 695) is enshrined in Sri Guru Granth Sahib Ji and praised by Bhai Gurdas Ji in Vaar 10.',
     summaryPa:
@@ -195,6 +202,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-07',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Janam Divas — Bhai Sahib Singh Ji (Panj Pyare)',
     titlePa: 'ਜਨਮ ਦਿਵਸ — ਭਾਈ ਸਾਹਿਬ ਸਿੰਘ ਜੀ (ਪੰਜ ਪਿਆਰੇ)',
@@ -224,9 +232,10 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-10',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['guru-ghar'],
     titleEn: 'Joti Jot Remembrance — Mata Sundri Ji (Delhi Panthic Leadership)',
-    titlePa: 'ਜੋਤੀ ਜੋਤ ਯਾਦਗਾਰ — ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ (ਦਿੱਲੀ ਪੰਥਕ ਅਗਵਾਈ)',
+    titlePa: 'ਜੋਤੀ ਜੋਤਿ ਯਾਦਗਾਰ — ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ (ਦਿੱਲੀ ਪੰਥਕ ਅਗਵਾਈ)',
     shortLabelEn: 'Mata Sundri Ji',
     shortLabelPa: 'ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ',
     tithiRuleEn: 'Maghar Remembrance (25 Maghar, Sambat 2083 · Mahan Kosh Note)',
@@ -238,7 +247,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     historicalContextEn:
       'Mata Sundri Ji (wed to Sri Guru Gobind Singh Ji in 1684 CE) led the Panth through the most turbulent decades of the 18th century via her Hukamnamas from Haveli Mata Sundri, Delhi, and dispatched Bhai Mani Singh Ji to restore Maryada at Sri Harmandir Sahib. Historical note per Mahan Kosh: surviving chronicles record her passing in Sambat 1804 (1747 CE) without unanimity on the exact day of month.',
     historicalContextPa:
-      'ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ ਨੇ ੧੮ਵੀਂ ਸਦੀ ਦੇ ਕਠਿਨ ਦੌਰ ਵਿੱਚ ਦਿੱਲੀ ਤੋਂ ਹੁਕਮਨਾਮਿਆਂ ਰਾਹੀਂ ਪੰਥ ਦੀ ਅਗਵਾਈ ਕੀਤੀ ਅਤੇ ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ ਨੂੰ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੀ ਸੇਵਾ ਸੌਂਪੀ। ਮਹਾਨ ਕੋਸ਼ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤ ਸਮਾਉਣਾ ਸੰਮਤ ੧੮੦੪ (੧੭੪੭ ਈ.) ਵਿੱਚ ਹੋਇਆ, ਪਰ ਸਹੀ ਤਾਰੀਖ਼ ਪੁਰਾਤਨ ਲਿਖਤਾਂ ਵਿੱਚ ਵੱਖੋ-ਵੱਖਰੀ ਮਿਲਦੀ ਹੈ।',
+      'ਮਾਤਾ ਸੁੰਦਰੀ ਜੀ ਨੇ ੧੮ਵੀਂ ਸਦੀ ਦੇ ਕਠਿਨ ਦੌਰ ਵਿੱਚ ਦਿੱਲੀ ਤੋਂ ਹੁਕਮਨਾਮਿਆਂ ਰਾਹੀਂ ਪੰਥ ਦੀ ਅਗਵਾਈ ਕੀਤੀ ਅਤੇ ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ ਨੂੰ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੀ ਸੇਵਾ ਸੌਂਪੀ। ਮਹਾਨ ਕੋਸ਼ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਸਮਾਉਣਾ ਸੰਮਤ ੧੮੦੪ (੧੭੪੭ ਈ.) ਵਿੱਚ ਹੋਇਆ, ਪਰ ਸਹੀ ਤਾਰੀਖ਼ ਪੁਰਾਤਨ ਲਿਖਤਾਂ ਵਿੱਚ ਵੱਖੋ-ਵੱਖਰੀ ਮਿਲਦੀ ਹੈ।',
     citations: [
       {
         sourceEn: 'Mahan Kosh & Hukamnamas of Mata Sundri Ji',
@@ -253,6 +262,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-14',
     sambat: 2083,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Parkash Purab — Sahibzada Baba Fateh Singh Ji',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ',
@@ -260,12 +270,14 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     shortLabelPa: 'ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ ਜਨਮ',
     tithiRuleEn: '29 Maghar, Sambat 2083 (11 Phagun alternate tradition noted)',
     tithiRulePa: '੨੯ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੩ (੧੧ ਫੱਗਣ ਦੂਜੀ ਪਰੰਪਰਾ)',
+    puratanVariantNote: 'Bhatt Vahis & Guru Kian Sakhian record 29 Maghar (Sambat 1755 / 1698 CE OS); alternate sources note 11 Phagun, Sambat 1755 (1699 CE OS).',
+    puratanVariantNotePa: 'ਭੱਟ ਵਹੀਆਂ ਅਤੇ ਗੁਰੂ ਕੀਆਂ ਸਾਖੀਆਂ ਅਨੁਸਾਰ ੨੯ ਮੱਘਰ, ਸੰਮਤ ੧੭੫੫ (੧੬੯੮ ਈ. OS); ਕੁਝ ਗ੍ਰੰਥਾਂ ਵਿੱਚ ੧੧ ਫੱਗਣ, ਸੰਮਤ ੧੭੫੫ (੧੬੯੯ ਈ. OS) ਵੀ ਦਰਜ ਹੈ।',
     summaryEn:
       'Commemorating the birth of youngest Sahibzada Baba Fateh Singh Ji at Sri Anandpur Sahib (Sambat 1755 Bikrami), symbol of fearless Khalsa sovereignty.',
     summaryPa:
       'ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਦੇ ਸਭ ਤੋਂ ਛੋਟੇ ਸਪੁੱਤਰ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ, ਸੰਮਤ ੧੭੫੫)।',
     historicalContextEn:
-      'Born to Sri Guru Gobind Singh Ji and Mata Jito Ji at Sri Anandpur Sahib in Sambat 1755 (1699 CE), Baba Fateh Singh Ji was barely six years old when he proclaimed "Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh" inside Wazir Khan’s court and embraced Shaheedi on 13 Poh, Sambat 1761. Note: Bhatt Vahis record Maghar/Phagun Sambat 1755 across recensions.',
+      'Born to Sri Guru Gobind Singh Ji and Mata Jito Ji at Sri Anandpur Sahib in Maghar Sambat 1755 (1698 CE OS; 11 Phagun 1699 CE OS alternate), Baba Fateh Singh Ji was barely six years old when he proclaimed "Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh" inside Wazir Khan’s court and embraced Shaheedi on 13 Poh, Sambat 1761.',
     historicalContextPa:
       'ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਸੰਮਤ ੧੭੫੫ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ ਧਾਰਨ ਵਾਲੇ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ ਨੇ ੬ ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਸਰਹਿੰਦ ਵਿਖੇ ਅਦੁੱਤੀ ਸ਼ਹਾਦਤ ਦੇ ਕੇ ਖ਼ਾਲਸੇ ਦੀ ਚੜ੍ਹਦੀ ਕਲਾ ਕਾਇਮ ਰੱਖੀ।',
     citations: [
@@ -282,6 +294,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-14',
     sambat: 2083,
     category: 'shaheedi',
+    calendarType: 'lunar_tithi',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — Bhai Mati Das Ji, Bhai Sati Das Ji & Bhai Dayala Ji',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਭਾਈ ਮਤੀ ਦਾਸ ਜੀ, ਭਾਈ ਸਤੀ ਦਾਸ ਜੀ ਅਤੇ ਭਾਈ ਦਿਆਲਾ ਜੀ',
@@ -311,21 +324,22 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-20',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Joti Jot Divas — Mata Jito Ji (Sri Anandpur Sahib)',
-    titlePa: 'ਜੋਤੀ ਜੋਤ ਦਿਵਸ — ਮਾਤਾ ਜੀਤੋ ਜੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ)',
+    titlePa: 'ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ — ਮਾਤਾ ਜੀਤੋ ਜੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ)',
     shortLabelEn: 'Mata Jito Ji Joti Jot',
-    shortLabelPa: 'ਮਾਤਾ ਜੀਤੋ ਜੀ ਜੋਤੀ ਜੋਤ',
+    shortLabelPa: 'ਮਾਤਾ ਜੀਤੋ ਜੀ ਜੋਤੀ ਜੋਤਿ',
     tithiRuleEn: '5 Poh, Sambat 2083 (Poh Sudhi 5, Sambat 1757)',
     tithiRulePa: '੫ ਪੋਹ, ਸੰਮਤ ੨੦੮੩ (ਪੋਹ ਸੁਦੀ ੫, ਸੰਮਤ ੧੭੫੭)',
     summaryEn:
       'Passing of Mata Jito Ji (mother of Sahibzade Baba Jujhar Singh Ji, Baba Zorawar Singh Ji & Baba Fateh Singh Ji) at Sri Anandpur Sahib (Agampura).',
     summaryPa:
-      'ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ, ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ ਅਤੇ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ ਦੇ ਮਾਤਾ ਸ੍ਰੀ ਮਾਤਾ ਜੀਤੋ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤ ਦਿਵਸ (ਅਗੰਮਪੁਰਾ, ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ)।',
+      'ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ, ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ ਅਤੇ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ ਦੇ ਮਾਤਾ ਸ੍ਰੀ ਮਾਤਾ ਜੀਤੋ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ (ਅਗੰਮਪੁਰਾ, ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ)।',
     historicalContextEn:
       'Married to Sri Guru Gobind Singh Ji at Guru Ka Lahore in Sambat 1734, Mata Jito Ji raised the three younger Sahibzade at Sri Anandpur Sahib and merged into the Eternal Light on 5 Poh, Sambat 1757 (December 1700 CE) at Agampura (Gurdwara Mata Jito Ji).',
     historicalContextPa:
-      'ਗੁਰੂ ਕਾ ਲਾਹੌਰ ਵਿਖੇ ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਨਾਲ ਵਿਆਹੇ ਗਏ ਮਾਤਾ ਜੀਤੋ ਜੀ ੫ ਪੋਹ ਸੰਮਤ ੧੭੫੭ ਨੂੰ ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (ਅਗੰਮਪੁਰਾ) ਵਿਖੇ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।',
+      'ਗੁਰੂ ਕਾ ਲਾਹੌਰ ਵਿਖੇ ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਨਾਲ ਵਿਆਹੇ ਗਏ ਮਾਤਾ ਜੀਤੋ ਜੀ ੫ ਪੋਹ ਸੰਮਤ ੧੭੫੭ ਨੂੰ ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ (ਅਗੰਮਪੁਰਾ) ਵਿਖੇ ਜੋਤੀ ਜੋਤਿ ਸਮਾਏ।',
     citations: [
       {
         sourceEn: 'Bhatt Vahi & Guru Kian Sakhian',
@@ -340,6 +354,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-21',
     sambat: 2083,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar', 'gursikh'],
     titleEn: 'Shaheedi Hafta — Sri Anandpur Sahib Qila Chhodna (6–7 Poh)',
     titlePa: 'ਸ਼ਹੀਦੀ ਹਫ਼ਤਾ — ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਕਿਲ੍ਹਾ ਛੱਡਣਾ (੬–੭ ਪੋਹ)',
@@ -369,6 +384,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-22',
     sambat: 2083,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar', 'gursikh'],
     titleEn: 'Shaheedi Hafta — Sarsa Nadi Vichhora, Bhai Uday Singh Ji & Bhai Bachittar Singh Ji',
     titlePa: 'ਸ਼ਹੀਦੀ ਹਫ਼ਤਾ — ਸਰਸਾ ਨਦੀ ਵਿਛੋੜਾ, ਭਾਈ ਉਦੈ ਸਿੰਘ ਜੀ ਅਤੇ ਭਾਈ ਬਚਿੱਤਰ ਸਿੰਘ ਜੀ',
@@ -398,6 +414,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2026-12-23',
     sambat: 2083,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — Three Panj Pyare (Bhai Himmat Singh, Bhai Mohkam Singh & Bhai Sahib Singh Ji)',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਤਿੰਨ ਪੰਜ ਪਿਆਰੇ (ਭਾਈ ਹਿੰਮਤ ਸਿੰਘ, ਭਾਈ ਮੋਹਕਮ ਸਿੰਘ ਅਤੇ ਭਾਈ ਸਾਹਿਬ ਸਿੰਘ ਜੀ)',
@@ -424,16 +441,19 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
   },
   {
     id: '2083-bhagat-ramanand-ji',
-    date: '2027-01-29',
+    date: '2027-01-28',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Parkash Purab — Bhagat Ramanand Ji (SGGS Ang 1195)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੧੧੯੫)',
     shortLabelEn: 'Bhagat Ramanand Ji',
     shortLabelPa: 'ਭਗਤ ਰਾਮਾਨੰਦ ਜੀ',
-    tithiRuleEn: 'Magh Vadhi 7 (16 Magh, Sambat 2083 · Traditional)',
-    tithiRulePa: 'ਮਾਘ ਵਦੀ ੭ (੧੬ ਮਾਘ, ਸੰਮਤ ੨੦੮੩ · ਪਰੰਪਰਿਕ)',
+    tithiRuleEn: 'Magh Vadhi 7 (15 Magh, Sambat 2083 · Traditional)',
+    tithiRulePa: 'ਮਾਘ ਵਦੀ ੭ (੧੫ ਮਾਘ, ਸੰਮਤ ੨੦੮੩ · ਪਰੰਪਰਿਕ)',
+    puratanVariantNote: 'Observed traditionally on Magh Vadhi 7 (Sampardai & Mahan Kosh tradition); medieval manuscript recensions preserve differing birth years.',
+    puratanVariantNotePa: 'ਪਰੰਪਰਿਕ ਤੌਰ ’ਤੇ ਮਾਘ ਵਦੀ ੭ (ਮਹਾਨ ਕੋਸ਼ ਅਤੇ ਸੰਪਰਦਾਈ ਪਰੰਪਰਾ) ਅਨੁਸਾਰ; ਪੁਰਾਤਨ ਲਿਖਤਾਂ ਵਿੱਚ ਜਨਮ ਸਾਲ ਬਾਰੇ ਵੱਖੋ-ਵੱਖਰੇ ਹਵਾਲੇ ਮਿਲਦੇ ਹਨ।',
     summaryEn:
       'Traditional Magh Vadhi 7 observance of Bhagat Ramanand Ji, whose sublime Raag Basant Shabad ("Kat jaaeeai re ghar laago rang") graces Ang 1195 of Sri Guru Granth Sahib Ji.',
     summaryPa:
@@ -464,6 +484,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-02-03',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['guru-ghar'],
     titleEn: 'Janam Divas — Mata / Bibi Bhani Ji (Guru Amar Das Ji & Guru Ram Das Ji Parivar)',
     titlePa: 'ਜਨਮ ਦਿਵਸ — ਮਾਤਾ / ਬੀਬੀ ਭਾਨੀ ਜੀ (ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਅਤੇ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਪਰਿਵਾਰ)',
@@ -490,22 +511,23 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
   },
   {
     id: '2083-delhi-fateh-baba-baghel-singh-jassa-singh-ahluwalia',
-    date: '2027-03-12',
+    date: '2027-03-11',
     sambat: 2083,
     category: 'khalsa',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
     titleEn: 'Delhi Fateh Divas — Baba Baghel Singh Ji & Sultan-ul-Qaum Sardar Jassa Singh Ahluwalia',
     titlePa: 'ਦਿੱਲੀ ਫ਼ਤਹਿ ਦਿਵਸ — ਬਾਬਾ ਬਘੇਲ ਸਿੰਘ ਜੀ ਅਤੇ ਸੁਲਤਾਨ-ਉਲ-ਕੌਮ ਸਰਦਾਰ ਜੱਸਾ ਸਿੰਘ ਆਹਲੂਵਾਲੀਆ',
     shortLabelEn: 'Delhi Fateh (1783)',
     shortLabelPa: 'ਦਿੱਲੀ ਫ਼ਤਹਿ (੧੭੮੩)',
-    tithiRuleEn: '28 Phagun, Sambat 2083 (11 March 1783 / Sambat 1839)',
-    tithiRulePa: '੨੮ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੩ (੧੧ ਮਾਰਚ ੧੭੮੩ / ਸੰਮਤ ੧੮੩੯)',
+    tithiRuleEn: '11 March (27 Phagun, Sambat 2083) · 1783 CE (NS)',
+    tithiRulePa: '੧੧ ਮਾਰਚ (੨੭ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੩) · ੧੭੮੩ ਈ. (NS)',
     summaryEn:
       'Khalsa conquest of the Red Fort in Delhi (Sambat 1839) led by Baba Baghel Singh Ji, Sardar Jassa Singh Ahluwalia, and Sardar Jassa Singh Ramgarhia, establishing historic Delhi Gurdwaras.',
     summaryPa:
       'ਬਾਬਾ ਬਘੇਲ ਸਿੰਘ ਜੀ, ਸਰਦਾਰ ਜੱਸਾ ਸਿੰਘ ਆਹਲੂਵਾਲੀਆ ਅਤੇ ਸਰਦਾਰ ਜੱਸਾ ਸਿੰਘ ਰਾਮਗੜ੍ਹੀਆ ਦੀ ਅਗਵਾਈ ਵਿੱਚ ਦਿੱਲੀ ਲਾਲ ਕਿਲ੍ਹੇ ’ਤੇ ਖ਼ਾਲਸਾਈ ਨਿਸ਼ਾਨ ਝੁਲਾਉਣ ਅਤੇ ਇਤਿਹਾਸਕ ਗੁਰਦੁਆਰਿਆਂ ਦੀ ਸਥਾਪਨਾ ਦਾ ਦਿਹਾੜਾ।',
     historicalContextEn:
-      'On 28 Phagun, Sambat 1839 (11 March 1783 CE), 30,000 Dal Khalsa horsemen entered Delhi and hoisted the Nishan Sahib atop the Red Fort. Baba Baghel Singh Ji remained in Delhi to locate and construct Gurdwara Sis Ganj Sahib, Rakab Ganj Sahib, Bangla Sahib, Bala Sahib, Moti Bagh, Majnu Ka Tilla, and Mata Sundri Sahib.',
+      'On 11 March 1783 CE (NS) / 28 Phagun, Sambat 1839 Bikrami, 30,000 Dal Khalsa horsemen entered Delhi and hoisted the Nishan Sahib atop the Red Fort. Baba Baghel Singh Ji remained in Delhi to locate and construct Gurdwara Sis Ganj Sahib, Rakab Ganj Sahib, Bangla Sahib, Bala Sahib, Moti Bagh, Majnu Ka Tilla, and Mata Sundri Sahib.',
     historicalContextPa:
       '੨੮ ਫੱਗਣ ਸੰਮਤ ੧੮੩੯ ਨੂੰ ਦਲ ਖ਼ਾਲਸਾ ਨੇ ਦਿੱਲੀ ਲਾਲ ਕਿਲ੍ਹੇ ’ਤੇ ਖ਼ਾਲਸਾਈ ਝੰਡਾ ਝੁਲਾਇਆ ਅਤੇ ਬਾਬਾ ਬਘੇਲ ਸਿੰਘ ਜੀ ਨੇ ਸ੍ਰੀ ਸੀਸ ਗੰਜ ਸਾਹਿਬ, ਰਕਾਬ ਗੰਜ ਸਾਹਿਬ, ਬੰਗਲਾ ਸਾਹਿਬ ਸਮੇਤ ਦਿੱਲੀ ਦੇ ਇਤਿਹਾਸਕ ਗੁਰਦੁਆਰਿਆਂ ਦੀ ਸੇਵਾ ਕਰਵਾਈ।',
     citations: [
@@ -526,6 +548,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-03-15',
     sambat: 2084,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — Jathedar Akali Baba Phula Singh Ji (Battle of Naushehra)',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਜਥੇਦਾਰ ਅਕਾਲੀ ਬਾਬਾ ਫੂਲਾ ਸਿੰਘ ਜੀ (ਜੰਗ ਨੌਸ਼ਹਿਰਾ)',
@@ -555,6 +578,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-08',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Solar Parkash Date — Sri Guru Tegh Bahadur Sahib Ji (25 Chet · Guru Hargobind Sahib Parivar)',
     titlePa: 'ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਮਿਤੀ — ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ (੨੫ ਚੇਤ · ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਪਰਿਵਾਰ)',
@@ -562,12 +586,14 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     shortLabelPa: '੨੫ ਚੇਤ · ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ',
     tithiRuleEn: '25 Chet, Sambat 2084 (Solar Date · Lunar Vaisakh Vadhi 5 on 25 Apr)',
     tithiRulePa: '੨੫ ਚੇਤ, ਸੰਮਤ ੨੦੮੪ (ਸੂਰਜੀ ਮਿਤੀ · ਚੰਦਰ ਵੈਸਾਖ ਵਦੀ ੫ — ੨੫ ਅਪ੍ਰੈਲ)',
+    puratanVariantNote: 'This card marks the Puratan solar birth remembrance on 25 Chet (1678 Bikrami / 1621 CE OS). The primary lunar Parkash Purab (Vaisakh Vadhi 5) falls on 25 April 2027 in Sambat 2084.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੫ ਚੇਤ (੧੬੭੮ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਵੈਸਾਖ ਵਦੀ ੫ — ੨੫ ਅਪ੍ਰੈਲ ੨੦੨੭ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
     summaryEn:
       'Puratan solar Parkash date (25 Chet, Sambat 1678) of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (youngest Sahibzada of Sri Guru Hargobind Sahib Ji & Mata Nanaki Ji) at Guru Ke Mahal, Sri Amritsar Sahib.',
     summaryPa:
       'ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਅਤੇ ਮਾਤਾ ਨਾਨਕੀ ਜੀ ਦੇ ਸਪੁੱਤਰ ਨੌਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਦੀ ਪੁਰਾਤਨ ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਮਿਤੀ (੨੫ ਚੇਤ, ਸੰਮਤ ੧੬੭੮)।',
     historicalContextEn:
-      'Bhatt Vahis record the birth of Tyag Mal (Sri Guru Tegh Bahadur Sahib Ji) at Guru Ke Mahal, Sri Amritsar Sahib on Vaisakh Vadhi 5 / 25 Chet, Sambat 1678 (1621 CE). The primary lunar Gurpurab is also marked in Sambat 2084 on Vaisakh Vadhi 5 (25 April 2027).',
+      'Bhatt Vahis record the birth of Tyag Mal (Sri Guru Tegh Bahadur Sahib Ji) at Guru Ke Mahal, Sri Amritsar Sahib on Vaisakh Vadhi 5 / 25 Chet, Sambat 1678 (1621 CE OS). The primary lunar Gurpurab is also marked in Sambat 2084 on Vaisakh Vadhi 5 (25 April 2027).',
     historicalContextPa:
       'ਭੱਟ ਵਹੀਆਂ ਅਨੁਸਾਰ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਸਾਹਿਬ (ਗੁਰੂ ਕੇ ਮਹਿਲ) ਵਿਖੇ ਵੈਸਾਖ ਵਦੀ ੫ (੨੫ ਚੇਤ), ਸੰਮਤ ੧੬੭੮ ਨੂੰ ਹੋਇਆ। ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਚੰਦਰ ਤਿਥੀ ਵੈਸਾਖ ਵਦੀ ੫ — ੨੫ ਅਪ੍ਰੈਲ ੨੦੨੭ ਨੂੰ ਆਉਂਦੀ ਹੈ।',
     citations: [
@@ -584,19 +610,22 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-10',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
-    titleEn: 'Parkash Purab — Sri Guru Arjan Dev Ji (27 Chet · Guru Ram Das Ji Parivar)',
-    titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ (੨੭ ਚੇਤ · ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਪਰਿਵਾਰ)',
-    shortLabelEn: 'Parkash Guru Arjan Dev Ji',
-    shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ',
-    tithiRuleEn: '27 Chet, Sambat 2084 (Vaisakh Vadhi 7, Sambat 1620)',
-    tithiRulePa: '੨੭ ਚੇਤ, ਸੰਮਤ ੨੦੮੪ (ਵੈਸਾਖ ਵਦੀ ੭, ਸੰਮਤ ੧੬੨੦)',
+    titleEn: 'Solar Parkash Date — Sri Guru Arjan Dev Ji (27 Chet · Guru Ram Das Ji Parivar)',
+    titlePa: 'ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਮਿਤੀ — ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ (੨੭ ਚੇਤ · ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਪਰਿਵਾਰ)',
+    shortLabelEn: '27 Chet · Guru Arjan Dev Ji',
+    shortLabelPa: '੨੭ ਚੇਤ · ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ',
+    tithiRuleEn: '27 Chet, Sambat 2084 (Solar Date · Lunar Vaisakh Vadhi 7 on 28 Apr)',
+    tithiRulePa: '੨੭ ਚੇਤ, ਸੰਮਤ ੨੦੮੪ (ਸੂਰਜੀ ਮਿਤੀ · ਚੰਦਰ ਵੈਸਾਖ ਵਦੀ ੭ — ੨੮ ਅਪ੍ਰੈਲ)',
+    puratanVariantNote: 'This card marks the Puratan solar correspondence on 27 Chet (1620 Bikrami / 1563 CE OS). The primary lunar Parkash Purab (Vaisakh Vadhi 7) falls on 28 April 2027 (15 Vaisakh) in Sambat 2084.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੭ ਚੇਤ (੧੬੨੦ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਵੈਸਾਖ ਵਦੀ ੭ — ੨੮ ਅਪ੍ਰੈਲ ੨੦੨੭ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
     summaryEn:
-      'Parkash Purab of Fifth Patshah Sri Guru Arjan Dev Ji at Goindwal Sahib, youngest of Sri Guru Ram Das Ji and Bibi Bhani Ji’s three sons (alongside elder brothers Baba Prithi Chand and Baba Mahadev).',
+      'Puratan solar Parkash date (27 Chet) of Fifth Patshah Sri Guru Arjan Dev Ji at Goindwal Sahib, youngest of Sri Guru Ram Das Ji and Bibi Bhani Ji’s three sons (alongside elder brothers Baba Prithi Chand and Baba Mahadev).',
     summaryPa:
-      'ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਅਤੇ ਮਾਤਾ ਭਾਨੀ ਜੀ ਦੇ ਗ੍ਰਹਿ (ਬਾਬਾ ਪ੍ਰਿਥੀ ਚੰਦ ਅਤੇ ਬਾਬਾ ਮਹਾਂਦੇਵ ਜੀ ਦੇ ਛੋਟੇ ਭਰਾਤਾ) ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ।',
+      'ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਅਤੇ ਮਾਤਾ ਭਾਨੀ ਜੀ ਦੇ ਗ੍ਰਹਿ (ਬਾਬਾ ਪ੍ਰਿਥੀ ਚੰਦ ਅਤੇ ਬਾਬਾ ਮਹਾਂਦੇਵ ਜੀ ਦੇ ਛੋਟੇ ਭਰਾਤਾ) ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦੀ ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਮਿਤੀ (੨੭ ਚੇਤ)।',
     historicalContextEn:
-      'Born at Goindwal Sahib on Vaisakh Vadhi 7 / 27 Chet, Sambat 1620 (1563 CE), Sri Guru Arjan Dev Ji was the youngest of Sri Guru Ram Das Ji and Mata Bhani Ji’s three sons (Baba Prithi Chand, Baba Mahadev, and Guru Arjan Dev Ji). Blessed by maternal grandfather Sri Guru Amar Das Ji as "Dohita Bani Ka Bohitha," He compiled the Adi Sri Guru Granth Sahib Ji and built Sri Harmandir Sahib.',
+      'Born at Goindwal Sahib on Vaisakh Vadhi 7 / 27 Chet, Sambat 1620 (1563 CE OS), Sri Guru Arjan Dev Ji was the youngest of Sri Guru Ram Das Ji and Mata Bhani Ji’s three sons (Baba Prithi Chand, Baba Mahadev, and Guru Arjan Dev Ji). In Sambat 2084, lunar Vaisakh Vadhi 7 is observed on 28 April 2027 (15 Vaisakh).',
     historicalContextPa:
       'ਵੈਸਾਖ ਵਦੀ ੭ (੨੭ ਚੇਤ), ਸੰਮਤ ੧੬੨੦ ਨੂੰ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਅਤੇ ਬੀਬੀ ਭਾਨੀ ਜੀ ਦੇ ਗ੍ਰਹਿ ਪ੍ਰਕਾਸ਼ ਧਾਰਨ ਵਾਲੇ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ (ਬਾਬਾ ਪ੍ਰਿਥੀ ਚੰਦ ਅਤੇ ਬਾਬਾ ਮਹਾਂਦੇਵ ਜੀ ਦੇ ਛੋਟੇ ਭਰਾਤਾ) ਨੂੰ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਨੇ ‘ਦੋਹਿਤਾ ਬਾਣੀ ਕਾ ਬੋਹਿਥਾ’ ਦਾ ਵਰ ਦਿੱਤਾ।',
     citations: [
@@ -613,6 +642,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-10',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Parkash Purab — Sahibzada Baba Jujhar Singh Ji',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ',
@@ -642,6 +672,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-14',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Panj Pyare (Bhai Dharam Singh Ji) & Maharaja Ranjit Singh Ji Raj Tilak (1 Vaisakh)',
     titlePa: 'ਪੰਜ ਪਿਆਰੇ (ਭਾਈ ਧਰਮ ਸਿੰਘ ਜੀ) ਅਤੇ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਜੀ ਰਾਜ-ਤਿਲਕ (੧ ਵੈਸਾਖ)',
@@ -654,7 +685,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     summaryPa:
       '੧੬੯੯ ਦੀ ਵੈਸਾਖੀ ’ਤੇ ਸਾਜੇ ਪੰਜ ਪਿਆਰਿਆਂ (ਭਾਈ ਦਇਆ ਸਿੰਘ, ਭਾਈ ਧਰਮ ਸਿੰਘ, ਭਾਈ ਹਿੰਮਤ ਸਿੰਘ, ਭਾਈ ਮੋਹਕਮ ਸਿੰਘ ਅਤੇ ਭਾਈ ਸਾਹਿਬ ਸਿੰਘ ਜੀ) ਅਤੇ ੧ ਵੈਸਾਖ ਸੰਮਤ ੧੮੫੮ ਨੂੰ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਜੀ ਦੇ ਰਾਜ-ਤਿਲਕ ਦਾ ਦਿਹਾੜਾ।',
     historicalContextEn:
-      'On 1 Vaisakh, Sambat 1756 (1699 CE), Bhai Dharam Singh Ji of Hastinapur stood second to offer his head among the Panj Pyare (note per Mahan Kosh: exact birth date of Bhai Dharam Singh Ji is unrecorded in surviving chronicles; he accompanied Guru Gobind Singh Ji to Sri Hazur Sahib). On 1 Vaisakh, Sambat 1858 (12 April 1801 CE), Sahib Singh Bedi applied the Raj Tilak to Sher-e-Punjab Maharaja Ranjit Singh Ji in Lahore.',
+      'On 1 Vaisakh, Sambat 1756 (1699 CE OS), Bhai Dharam Singh Ji of Hastinapur stood second to offer his head among the Panj Pyare (note per Mahan Kosh: exact birth date of Bhai Dharam Singh Ji is unrecorded in surviving chronicles; he accompanied Guru Gobind Singh Ji to Sri Hazur Sahib). On 1 Vaisakh, Sambat 1858 (12 April 1801 CE NS), Sahib Singh Bedi applied the Raj Tilak to Sher-e-Punjab Maharaja Ranjit Singh Ji in Lahore.',
     historicalContextPa:
       '੧ ਵੈਸਾਖ ਸੰਮਤ ੧੭੫੬ ਨੂੰ ਹਸਤਿਨਾਪੁਰ ਦੇ ਭਾਈ ਧਰਮ ਸਿੰਘ ਜੀ ਨੇ ਪੰਜ ਪਿਆਰਿਆਂ ਵਿੱਚ ਦੂਜਾ ਸੀਸ ਭੇਟ ਕੀਤਾ (ਮਹਾਨ ਕੋਸ਼ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦੀ ਸਹੀ ਜਨਮ ਮਿਤੀ ਪੁਰਾਤਨ ਲਿਖਤਾਂ ਵਿੱਚ ਨਹੀਂ ਮਿਲਦੀ)। ੧ ਵੈਸਾਖ ਸੰਮਤ ੧੮੫੮ ਨੂੰ ਲਾਹੌਰ ਵਿਖੇ ਬਾਬਾ ਸਾਹਿਬ ਸਿੰਘ ਬੇਦੀ ਨੇ ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਜੀ ਨੂੰ ਰਾਜ-ਤਿਲਕ ਲਗਾਇਆ।',
     citations: [
@@ -671,9 +702,10 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-16',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['guru-ghar'],
     titleEn: 'Joti Jot — Baba Gurditta Ji & Sri Guru Hargobind Sahib Ji Parivar',
-    titlePa: 'ਜੋਤੀ ਜੋਤ — ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਪਰਿਵਾਰ',
+    titlePa: 'ਜੋਤੀ ਜੋਤਿ — ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਪਰਿਵਾਰ',
     shortLabelEn: 'Baba Gurditta Ji & Guru Ghar',
     shortLabelPa: 'ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਤੇ ਗੁਰੂ ਘਰ',
     tithiRuleEn: 'Chet Sudhi 10 (3 Vaisakh, Sambat 2084 · Kiratpur Sahib)',
@@ -681,17 +713,17 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     summaryEn:
       'Commemorating Baba Gurditta Ji (founder of Kiratpur Sahib & father of Sri Guru Har Rai Sahib Ji) alongside siblings Bibi Viro Ji, Baba Ani Rai Ji, Baba Suraj Mal Ji, Baba Atal Rai Ji, and Sri Guru Tegh Bahadur Sahib Ji.',
     summaryPa:
-      'ਕੀਰਤਪੁਰ ਸਾਹਿਬ ਦੇ ਬਾਨੀ ਅਤੇ ਗੁਰੂ ਹਰਿਰਾਇ ਸਾਹਿਬ ਜੀ ਦੇ ਪਿਤਾ ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤ ਦਿਵਸ — ਨਾਲ ਹੀ ਬੀਬੀ ਵੀਰੋ ਜੀ, ਬਾਬਾ ਅਣੀ ਰਾਇ ਜੀ, ਬਾਬਾ ਸੂਰਜ ਮੱਲ ਜੀ ਅਤੇ ਬਾਬਾ ਅਟੱਲ ਰਾਇ ਜੀ ਦੀ ਯਾਦਗਾਰ।',
+      'ਕੀਰਤਪੁਰ ਸਾਹਿਬ ਦੇ ਬਾਨੀ ਅਤੇ ਗੁਰੂ ਹਰਿਰਾਇ ਸਾਹਿਬ ਜੀ ਦੇ ਪਿਤਾ ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ — ਨਾਲ ਹੀ ਬੀਬੀ ਵੀਰੋ ਜੀ, ਬਾਬਾ ਅਣੀ ਰਾਇ ਜੀ, ਬਾਬਾ ਸੂਰਜ ਮੱਲ ਜੀ ਅਤੇ ਬਾਬਾ ਅਟੱਲ ਰਾਇ ਜੀ ਦੀ ਯਾਦਗਾਰ।',
     historicalContextEn:
       'Elder Sahibzada of Sixth Patshah Sri Guru Hargobind Sahib Ji and Mata Damodari Ji, Baba Gurditta Ji founded Sri Kiratpur Sahib and passed into Eternal Light on Chet Sudhi 10, Sambat 1695 (1638 CE). This observance also remembers Sri Guru Hargobind Sahib Ji’s entire Guru Ghar Parivar: Bibi Viro Ji (mother of the five hero sons of Bhangani), Baba Ani Rai Ji, Baba Suraj Mal Ji, Baba Atal Rai Ji, and Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji.',
     historicalContextPa:
-      'ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੇ ਵੱਡੇ ਸਪੁੱਤਰ ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਨੇ ਸ੍ਰੀ ਕੀਰਤਪੁਰ ਸਾਹਿਬ ਵਸਾਇਆ ਅਤੇ ਚੇਤ ਸੁਦੀ ੧੦, ਸੰਮਤ ੧੬੯੫ ਨੂੰ ਜੋਤੀ ਜੋਤ ਸਮਾਏ। ਇਸ ਦਿਹਾੜੇ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੇ ਸਮੁੱਚੇ ਪਰਿਵਾਰ (ਬੀਬੀ ਵੀਰੋ ਜੀ, ਬਾਬਾ ਅਣੀ ਰਾਇ ਜੀ, ਬਾਬਾ ਸੂਰਜ ਮੱਲ ਜੀ, ਬਾਬਾ ਅਟੱਲ ਰਾਇ ਜੀ ਅਤੇ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ) ਨੂੰ ਸਿਜਦਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
+      'ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੇ ਵੱਡੇ ਸਪੁੱਤਰ ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਨੇ ਸ੍ਰੀ ਕੀਰਤਪੁਰ ਸਾਹਿਬ ਵਸਾਇਆ ਅਤੇ ਚੇਤ ਸੁਦੀ ੧੦, ਸੰਮਤ ੧੬੯੫ ਨੂੰ ਜੋਤੀ ਜੋਤਿ ਸਮਾਏ। ਇਸ ਦਿਹਾੜੇ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੇ ਸਮੁੱਚੇ ਪਰਿਵਾਰ (ਬੀਬੀ ਵੀਰੋ ਜੀ, ਬਾਬਾ ਅਣੀ ਰਾਇ ਜੀ, ਬਾਬਾ ਸੂਰਜ ਮੱਲ ਜੀ, ਬਾਬਾ ਅਟੱਲ ਰਾਇ ਜੀ ਅਤੇ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ) ਨੂੰ ਸਿਜਦਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
     citations: [
       {
         sourceEn: 'Bhatt Vahi & Sri Gur Pratap Suraj Granth',
         sourcePa: 'ਭੱਟ ਵਹੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
         referenceEn: 'Raas 8 · Baba Gurditta Ji Joti Jot (Chet Sudhi 10, Sambat 1695)',
-        referencePa: 'ਰਾਸਿ ੮ · ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਜੋਤੀ ਜੋਤ (ਚੇਤ ਸੁਦੀ ੧੦, ਸੰਮਤ ੧੬੯੫)',
+        referencePa: 'ਰਾਸਿ ੮ · ਬਾਬਾ ਗੁਰਦਿੱਤਾ ਜੀ ਜੋਤੀ ਜੋਤਿ (ਚੇਤ ਸੁਦੀ ੧੦, ਸੰਮਤ ੧੬੯੫)',
       },
     ],
   },
@@ -700,6 +732,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-20',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Parkash Purab — Bhagat Pipa Ji (SGGS Ang 695)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਪੀਪਾ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੬੯੫)',
@@ -707,6 +740,8 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     shortLabelPa: 'ਭਗਤ ਪੀਪਾ ਜੀ',
     tithiRuleEn: 'Chet Puranmashi (7 Vaisakh, Sambat 2084 · Traditional)',
     tithiRulePa: 'ਚੇਤ ਪੂਰਨਮਾਸ਼ੀ (੭ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੪ · ਪਰੰਪਰਿਕ)',
+    puratanVariantNote: 'Observed traditionally on Chet Puranmashi (Mahan Kosh); manuscript chronicles record varying birth years around Sambat 1482.',
+    puratanVariantNotePa: 'ਪਰੰਪਰਿਕ ਤੌਰ ’ਤੇ ਚੇਤ ਪੂਰਨਮਾਸ਼ੀ (ਮਹਾਨ ਕੋਸ਼) ਨੂੰ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ; ਪੁਰਾਤਨ ਲਿਖਤਾਂ ਵਿੱਚ ਜਨਮ ਸਾਲ ਸੰਮਤ ੧੪੮੨ ਦੇ ਆਸ-ਪਾਸ ਵੱਖ-ਵੱਖ ਦਰਜ ਹੈ।',
     summaryEn:
       'Traditional Chet Puranmashi commemoration of Bhagat Pipa Ji (former ruler of Gagaraungarh who renounced royalty for Naam Simran), author of the profound Raag Dhanasri Shabad on SGGS Ang 695.',
     summaryPa:
@@ -737,6 +772,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-21',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Parkash Purab — Bhagat Dhanna Ji (SGGS Ang 487–488, 695)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਧੰਨਾ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੪੮੭–੪੮੮, ੬੯੫)',
@@ -774,6 +810,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-24',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Remembrance — Bhagat Jaidev Ji (SGGS Ang 526, 1106 · Mahan Kosh Note)',
     titlePa: 'ਯਾਦਗਾਰ — ਭਗਤ ਜੈਦੇਵ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੫੨੬, ੧੧੦੬ · ਮਹਾਨ ਕੋਸ਼ ਨੋਟ)',
@@ -817,13 +854,16 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-04-30',
     sambat: 2084,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — General Sardar Hari Singh Nalwa (Battle of Jamrud)',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਜਰਨੈਲ ਸਰਦਾਰ ਹਰੀ ਸਿੰਘ ਨਲੂਆ (ਜੰਗ ਜਮਰੌਦ)',
     shortLabelEn: 'Sardar Hari Singh Nalwa',
     shortLabelPa: 'ਸਰਦਾਰ ਹਰੀ ਸਿੰਘ ਨਲੂਆ',
-    tithiRuleEn: '17 Vaisakh, Sambat 2084 (30 April 1837 / Sambat 1894)',
-    tithiRulePa: '੧੭ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੪ (੩੦ ਅਪ੍ਰੈਲ ੧੮੩੭ / ਸੰਮਤ ੧੮੯੪)',
+    tithiRuleEn: '17 Vaisakh, Sambat 2084 (30 April 1837 CE NS / 18 Vaisakh, 1894 Bikrami)',
+    tithiRulePa: '੧੭ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੪ (੩੦ ਅਪ੍ਰੈਲ ੧੮੩੭ ਈ. NS / ੧੮ ਵੈਸਾਖ, ੧੮੯੪ ਬਿਕ੍ਰਮੀ)',
+    puratanVariantNote: 'Sikh Darbar chronicles record the Battle of Jamrud on 18 Vaisakh 1894 Bikrami (30 April 1837 CE NS); in modern astronomical years 30 April corresponds to 17 Vaisakh.',
+    puratanVariantNotePa: 'ਖ਼ਾਲਸਾ ਦਰਬਾਰ ਦੇ ਲੇਖਾਂ ਅਨੁਸਾਰ ਜੰਗ ਜਮਰੌਦ ੧੮ ਵੈਸਾਖ ੧੮੯੪ ਬਿਕ੍ਰਮੀ (੩੦ ਅਪ੍ਰੈਲ ੧੮੩੭ ਈ. NS) ਨੂੰ ਹੋਈ; ਆਧੁਨਿਕ ਸਾਲਾਂ ਵਿੱਚ ੩੦ ਅਪ੍ਰੈਲ ੧੭ ਵੈਸਾਖ ਨੂੰ ਆਉਂਦੀ ਹੈ।',
     summaryEn:
       'Martyrdom of Commander-in-Chief of the Khalsa Fauj, Sardar Hari Singh Nalwa, defending Fort Jamrud at the mouth of the Khyber Pass (Sambat 1894).',
     summaryPa:
@@ -846,6 +886,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-05-04',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Remembrance — Mata Bhag Kaur Ji (Mai Bhago Ji · Sri Muktsar Sahib & Hazur Sahib)',
     titlePa: 'ਯਾਦਗਾਰ — ਮਾਤਾ ਭਾਗ ਕੌਰ ਜੀ (ਮਾਈ ਭਾਗੋ ਜੀ · ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਅਤੇ ਹਜ਼ੂਰ ਸਾਹਿਬ)',
@@ -875,6 +916,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-05-07',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['guru-ghar'],
     titleEn: 'Guru Ghar Heritage — Mata Khivi Ji & Sri Guru Angad Dev Ji Parivar (Khadur Sahib)',
     titlePa: 'ਗੁਰੂ ਘਰ ਵਿਰਾਸਤ — ਮਾਤਾ ਖੀਵੀ ਜੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਪਰਿਵਾਰ (ਖਡੂਰ ਸਾਹਿਬ)',
@@ -912,6 +954,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-05-19',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['guru-ghar'],
     titleEn: 'Guru Ghar Heritage — Mata Mansa Devi Ji, Baba Mohan Ji, Baba Mohri Ji & Bibi Dani Ji',
     titlePa: 'ਗੁਰੂ ਘਰ ਵਿਰਾਸਤ — ਮਾਤਾ ਮਨਸਾ ਦੇਵੀ ਜੀ, ਬਾਬਾ ਮੋਹਨ ਜੀ, ਬਾਬਾ ਮੋਹਰੀ ਜੀ ਅਤੇ ਬੀਬੀ ਦਾਨੀ ਜੀ',
@@ -947,6 +990,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-06-19',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Parkash Purab — Shiromani Bhagat Kabir Ji (SGGS Ang 92–1377)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ਼੍ਰੋਮਣੀ ਭਗਤ ਕਬੀਰ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੯੨–੧੩੭੭)',
@@ -985,19 +1029,20 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-06-25',
     sambat: 2084,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — Baba Banda Singh Bahadur & 740 Khalsa Shaheeds (Mehrauli, Delhi)',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਬਾਬਾ ਬੰਦਾ ਸਿੰਘ ਬਹਾਦਰ ਅਤੇ ੭੪੦ ਖ਼ਾਲਸਾ ਸ਼ਹੀਦ (ਮਹਿਰੌਲੀ, ਦਿੱਲੀ)',
     shortLabelEn: 'Baba Banda Singh Bahadur',
     shortLabelPa: 'ਬਾਬਾ ਬੰਦਾ ਸਿੰਘ ਬਹਾਦਰ',
-    tithiRuleEn: '11 Harh, Sambat 2084 (Harh Vadhi 7 / 9 June 1716)',
-    tithiRulePa: '੧੧ ਹਾੜ੍ਹ, ਸੰਮਤ ੨੦੮੪ (ਹਾੜ੍ਹ ਵਦੀ ੭ / ੯ ਜੂਨ ੧੭੧੬)',
+    tithiRuleEn: '11 Harh, Sambat 2084 (Delhi, 1716 CE OS / Sambat 1773)',
+    tithiRulePa: '੧੧ ਹਾੜ੍ਹ, ਸੰਮਤ ੨੦੮੪ (ਦਿੱਲੀ, ੧੭੧੬ ਈ. OS / ਸੰਮਤ ੧੭੭੩)',
     summaryEn:
-      'Martyrdom of Baba Banda Singh Bahadur, his four-year-old son Baba Ajai Singh Ji, and companion Singhs at Mehrauli, Delhi (Sambat 1773) after establishing the first sovereign Khalsa Raj.',
+      'Martyrdom of Baba Banda Singh Bahadur, his four-year-old son Baba Ajai Singh Ji, and companion Singhs at Mehrauli, Delhi (Sambat 1773 / 1716 CE OS) after establishing the first sovereign Khalsa Raj.',
     summaryPa:
       'ਪਹਿਲੇ ਖ਼ਾਲਸਾ ਰਾਜ ਦੇ ਬਾਨੀ ਬਾਬਾ ਬੰਦਾ ਸਿੰਘ ਬਹਾਦਰ, ੪ ਸਾਲਾ ਸਪੁੱਤਰ ਬਾਬਾ ਅਜੈ ਸਿੰਘ ਜੀ ਅਤੇ ਸਾਥੀ ਸਿੰਘਾਂ ਦੀ ਮਹਿਰੌਲੀ ਦਿੱਲੀ (੧੧ ਹਾੜ੍ਹ, ਸੰਮਤ ੧੭੭੩) ਵਿਖੇ ਅਦੁੱਤੀ ਸ਼ਹਾਦਤ।',
     historicalContextEn:
-      'Blessed with Amrit and five arrows by Sri Guru Gobind Singh Ji at Sri Hazur Sahib, Baba Banda Singh Bahadur conquered Sirhind (Fatehgarh Sahib), abolished zamindari, and struck sovereign coins in the name of Guru Nanak–Guru Gobind Singh. Captured at Gurdas Nangal, he endured unbearable torture at Mehrauli on 11 Harh, Sambat 1773 (1716 CE) without flinching.',
+      'Blessed with Amrit and five arrows by Sri Guru Gobind Singh Ji at Sri Hazur Sahib, Baba Banda Singh Bahadur conquered Sirhind (Fatehgarh Sahib), abolished zamindari, and struck sovereign coins in the name of Guru Nanak–Guru Gobind Singh. Captured at Gurdas Nangal, he endured unbearable torture at Mehrauli on 11 Harh, Sambat 1773 (1716 CE OS) without flinching.',
     historicalContextPa:
       'ਸ੍ਰੀ ਹਜ਼ੂਰ ਸਾਹਿਬ ਵਿਖੇ ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਤੋਂ ਅੰਮ੍ਰਿਤ ਛਕ ਕੇ ਸਰਹਿੰਦ ਫ਼ਤਹਿ ਕਰਨ ਅਤੇ ਗੁਰੂ ਨਾਨਕ–ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਦੇ ਨਾਮ ’ਤੇ ਖ਼ਾਲਸਾਈ ਸਿੱਕੇ ਜਾਰੀ ਕਰਨ ਵਾਲੇ ਬਾਬਾ ਬੰਦਾ ਸਿੰਘ ਬਹਾਦਰ ਨੇ ੧੧ ਹਾੜ੍ਹ ਸੰਮਤ ੧੭੭੩ ਨੂੰ ਦਿੱਲੀ ਵਿਖੇ ਅਮਰ ਸ਼ਹਾਦਤ ਪ੍ਰਾਪਤ ਕੀਤੀ।',
     citations: [
@@ -1014,6 +1059,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-06-29',
     sambat: 2084,
     category: 'barsi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Barsi — Sher-e-Punjab Maharaja Ranjit Singh Ji (Sarkar-e-Khalsa)',
     titlePa: 'ਬਰਸੀ — ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਜੀ (ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ)',
@@ -1043,6 +1089,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-06-30',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Solar Parkash Date — Sri Guru Hargobind Sahib Ji & Mata Ganga Ji Heritage (16 Harh)',
     titlePa: 'ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਮਿਤੀ — ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਅਤੇ ਮਾਤਾ ਗੰਗਾ ਜੀ ਵਿਰਾਸਤ (੧੬ ਹਾੜ੍ਹ)',
@@ -1050,6 +1097,8 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     shortLabelPa: '੧੬ ਹਾੜ੍ਹ · ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਤੇ ਮਾਤਾ ਗੰਗਾ',
     tithiRuleEn: '16 Harh, Sambat 2084 (Solar Date · Lunar Harh Vadhi 6 on 25 Jun)',
     tithiRulePa: '੧੬ ਹਾੜ੍ਹ, ਸੰਮਤ ੨੦੮੪ (ਸੂਰਜੀ ਮਿਤੀ · ਚੰਦਰ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੨੫ ਜੂਨ)',
+    puratanVariantNote: 'This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS); the lunar Parkash Purab (Harh Vadhi 6) falls on 25 June 2027 in Sambat 2084.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੧੬ ਹਾੜ੍ਹ (੧੬੫੨ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੨੫ ਜੂਨ ੨੦੨੭ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
     summaryEn:
       'Puratan solar Parkash date (16 Harh) of Sixth Patshah Sri Guru Hargobind Sahib Ji at Wadali Guru, honoring Sri Guru Arjan Dev Ji and Mata Ganga Ji’s Guru Ghar.',
     summaryPa:
@@ -1080,6 +1129,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-07-09',
     sambat: 2084,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — Shaheed-e-Azam Bhai Mani Singh Ji (Band-Band Katwana)',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਸ਼ਹੀਦ-ਏ-ਆਜ਼ਮ ਭਾਈ ਮਨੀ ਸਿੰਘ ਜੀ (ਬੰਦ-ਬੰਦ ਕਟਵਾਉਣਾ)',
@@ -1109,6 +1159,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-07-17',
     sambat: 2084,
     category: 'shaheedi',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Shaheedi Divas — Shaheed Bhai Taru Singh Ji (Khopri Lahuani)',
     titlePa: 'ਸ਼ਹੀਦੀ ਦਿਵਸ — ਸ਼ਹੀਦ ਭਾਈ ਤਾਰੂ ਸਿੰਘ ਜੀ (ਖੋਪਰੀ ਲੁਹਾਉਣੀ)',
@@ -1138,6 +1189,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-08-08',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Solar Parkash Date — Sri Guru Harkrishan Sahib Ji (23 Sawan · Guru Har Rai Sahib Parivar)',
     titlePa: 'ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਮਿਤੀ — ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ (੨੩ ਸਾਵਣ · ਗੁਰੂ ਹਰਿਰਾਇ ਸਾਹਿਬ ਪਰਿਵਾਰ)',
@@ -1145,6 +1197,8 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     shortLabelPa: '੨੩ ਸਾਵਣ · ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ',
     tithiRuleEn: '23 Sawan, Sambat 2084 (Solar Date · Lunar Sawan Vadhi 9 on 28 Jul)',
     tithiRulePa: '੨੩ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੪ (ਸੂਰਜੀ ਮਿਤੀ · ਚੰਦਰ ਸਾਵਣ ਵਦੀ ੯ — ੨੮ ਜੁਲਾਈ)',
+    puratanVariantNote: 'This card marks the Puratan solar birth date on 23 Sawan (1713 Bikrami / 1656 CE OS); the lunar Parkash Purab (Sawan Vadhi 9) falls on 28 July 2027 in Sambat 2084.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੩ ਸਾਵਣ (੧੭੧੩ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਾਵਣ ਵਦੀ ੯ — ੨੮ ਜੁਲਾਈ ੨੦੨੭ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
     summaryEn:
       'Puratan solar Parkash date (23 Sawan, Sambat 1713) of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Kiratpur Sahib, honoring Guru Har Rai Sahib Ji’s Parivar (Mata Krishan Kaur Ji & historical note on elder brother Baba Ram Rai Ji).',
     summaryPa:
@@ -1167,6 +1221,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-08-18',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'All 11 Bhatt Sahibaan — Bhatt De Swayye (SGGS Ang 1389–1409)',
     titlePa: 'ਸਮੂਹ ੧੧ ਭੱਟ ਸਾਹਿਬਾਨ — ਭੱਟਾਂ ਦੇ ਸਵੱਈਏ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੧੩੮੯–੧੪੦੯)',
@@ -1210,6 +1265,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-08-26',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
     titleEn: 'Janam Divas — Bhai Daya Singh Ji (First of the Panj Pyare)',
     titlePa: 'ਜਨਮ ਦਿਵਸ — ਭਾਈ ਦਇਆ ਸਿੰਘ ਜੀ (ਪਹਿਲੇ ਪੰਜ ਪਿਆਰੇ)',
@@ -1224,7 +1280,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     historicalContextEn:
       'Born on 10 Bhadon, Sambat 1718 (1661 CE) in Lahore, Bhai Daya Ram was the first of the Panj Pyare to answer Sri Guru Gobind Singh Ji’s call on Vaisakhi 1699. He fought at Anandpur and Chamkaur, delivered the Zafarnama across India to Aurangzeb in Ahmednagar, authored the Rehatnama, and merged into Eternal Light at Sri Hazur Sahib in 1708 CE.',
     historicalContextPa:
-      '੧੦ ਭਾਦੋਂ ਸੰਮਤ ੧੭੧੮ ਨੂੰ ਲਾਹੌਰ ਵਿਖੇ ਜਨਮੇ ਭਾਈ ਦਇਆ ਸਿੰਘ ਜੀ ਨੇ ਵੈਸਾਖੀ ੧੬੯੯ ਨੂੰ ਪਹਿਲਾ ਸੀਸ ਭੇਟ ਕੀਤਾ, ਜ਼ਫ਼ਰਨਾਮਾ ਔਰੰਗਜ਼ੇਬ ਤੱਕ ਪਹੁੰਚਾਇਆ ਅਤੇ ਸ੍ਰੀ ਹਜ਼ੂਰ ਸਾਹਿਬ ਵਿਖੇ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।',
+      '੧੦ ਭਾਦੋਂ ਸੰਮਤ ੧੭੧੮ ਨੂੰ ਲਾਹੌਰ ਵਿਖੇ ਜਨਮੇ ਭਾਈ ਦਇਆ ਸਿੰਘ ਜੀ ਨੇ ਵੈਸਾਖੀ ੧੬੯੯ ਨੂੰ ਪਹਿਲਾ ਸੀਸ ਭੇਟ ਕੀਤਾ, ਜ਼ਫ਼ਰਨਾਮਾ ਔਰੰਗਜ਼ੇਬ ਤੱਕ ਪਹੁੰਚਾਇਆ ਅਤੇ ਸ੍ਰੀ ਹਜ਼ੂਰ ਸਾਹਿਬ ਵਿਖੇ ਜੋਤੀ ਜੋਤਿ ਸਮਾਏ।',
     citations: [
       {
         sourceEn: 'Bhatt Vahi & Mahan Kosh',
@@ -1239,6 +1295,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-09-01',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Bhagat Bani Commemoration — Bhagat Trilochan, Beni, Bhikhan, Sadhna, Parmanand & Surdas Ji',
     titlePa: 'ਭਗਤ ਬਾਣੀ ਯਾਦਗਾਰ — ਭਗਤ ਤ੍ਰਿਲੋਚਨ, ਬੇਣੀ, ਭੀਖਨ, ਸਧਨਾ, ਪਰਮਾਨੰਦ ਅਤੇ ਸੂਰਦਾਸ ਜੀ',
@@ -1282,6 +1339,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-09-01',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['bhagat-bhatt', 'gursikh'],
     titleEn: 'Gursikh Bani-kars — Bhai Satta Ji & Bhai Balwand Ji (Ramkali Ki Vaar, SGGS Ang 966)',
     titlePa: 'ਗੁਰਸਿੱਖ ਬਾਣੀਕਾਰ — ਭਾਈ ਸੱਤਾ ਜੀ ਅਤੇ ਭਾਈ ਬਲਵੰਡ ਜੀ (ਰਾਮਕਲੀ ਕੀ ਵਾਰ, ਅੰਗ ੯੬੬)',
@@ -1296,7 +1354,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     historicalContextEn:
       'Serving as Rababis from Sri Guru Angad Dev Ji through Sri Guru Arjan Dev Ji, Bhai Balwand Ji and Bhai Satta Ji composed the eight Pauris of Ramkali Ki Vaar (Ang 966–968), celebrating the spiritual succession from Guru Nanak Dev Ji to Guru Arjan Dev Ji and Mata Khivi Ji’s Langar. Historical note per Mahan Kosh: exact individual birth/passing dates are unrecorded in Puratan sources.',
     historicalContextPa:
-      'ਦੂਜੇ ਤੋਂ ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਤੱਕ ਰਬਾਬ ਕੀਰਤਨ ਦੀ ਸੇਵਾ ਕਰਨ ਵਾਲੇ ਭਾਈ ਸੱਤਾ ਜੀ ਅਤੇ ਭਾਈ ਬਲਵੰਡ ਜੀ ਦੀ ਰਾਮਕਲੀ ਕੀ ਵਾਰ (ਅੰਗ ੯੬੬–੯੬੮) ਵਿੱਚ ਗੁਰਗੱਦੀ ਦੀ ਏਕ ਜੋਤਿ ਦਾ ਅਦੁੱਤੀ ਵਰਣਨ ਹੈ। ਮਹਾਨ ਕੋਸ਼ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦੀਆਂ ਸਹੀ ਜਨਮ/ਜੋਤੀ ਜੋਤ ਤਾਰੀਖ਼ਾਂ ਅਪ੍ਰਾਪਤ ਹਨ।',
+      'ਦੂਜੇ ਤੋਂ ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਤੱਕ ਰਬਾਬ ਕੀਰਤਨ ਦੀ ਸੇਵਾ ਕਰਨ ਵਾਲੇ ਭਾਈ ਸੱਤਾ ਜੀ ਅਤੇ ਭਾਈ ਬਲਵੰਡ ਜੀ ਦੀ ਰਾਮਕਲੀ ਕੀ ਵਾਰ (ਅੰਗ ੯੬੬–੯੬੮) ਵਿੱਚ ਗੁਰਗੱਦੀ ਦੀ ਏਕ ਜੋਤਿ ਦਾ ਅਦੁੱਤੀ ਵਰਣਨ ਹੈ। ਮਹਾਨ ਕੋਸ਼ ਅਨੁਸਾਰ ਆਪ ਜੀ ਦੀਆਂ ਸਹੀ ਜਨਮ/ਜੋਤੀ ਜੋਤਿ ਤਾਰੀਖ਼ਾਂ ਅਪ੍ਰਾਪਤ ਹਨ।',
     citations: [
       {
         sourceEn: 'Sri Guru Granth Sahib Ji',
@@ -1319,21 +1377,22 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-09-05',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt', 'gursikh'],
     titleEn: 'Joti Jot Divas — Bhai Gurdas Ji (Scribe of Adi Bir & Author of 40 Vaaran)',
-    titlePa: 'ਜੋਤੀ ਜੋਤ ਦਿਵਸ — ਭਾਈ ਗੁਰਦਾਸ ਜੀ (ਆਦਿ ਬੀੜ ਦੇ ਲਿਖਾਰੀ ਅਤੇ ੪੦ ਵਾਰਾਂ ਦੇ ਰਚੇਤਾ)',
+    titlePa: 'ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ — ਭਾਈ ਗੁਰਦਾਸ ਜੀ (ਆਦਿ ਬੀੜ ਦੇ ਲਿਖਾਰੀ ਅਤੇ ੪੦ ਵਾਰਾਂ ਦੇ ਰਚੇਤਾ)',
     shortLabelEn: 'Bhai Gurdas Ji Joti Jot',
-    shortLabelPa: 'ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤ',
+    shortLabelPa: 'ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤਿ',
     tithiRuleEn: 'Bhadon Sudhi 5 (20 Bhadon, Sambat 2084 · Goindwal Sahib)',
     tithiRulePa: 'ਭਾਦੋਂ ਸੁਦੀ ੫ (੨੦ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੪ · ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ)',
     summaryEn:
       'Passing of Bhai Gurdas Ji at Goindwal Sahib (Bhadon Sudhi 5, Sambat 1693) in the presence of Sri Guru Hargobind Sahib Ji; revered scribe of the Adi Bir whose Vaaran were blessed as the "Key to Gurbani."',
     summaryPa:
-      'ਆਦਿ ਬੀੜ ਦੇ ਲਿਖਾਰੀ ਅਤੇ ਗੁਰਬਾਣੀ ਦੀ ਕੁੰਜੀ ਵਜੋਂ ਪ੍ਰਸਿੱਧ ਵਾਰਾਂ ਦੇ ਰਚੇਤਾ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤ ਦਿਵਸ (ਭਾਦੋਂ ਸੁਦੀ ੫, ਸੰਮਤ ੧੬੯੩, ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ)।',
+      'ਆਦਿ ਬੀੜ ਦੇ ਲਿਖਾਰੀ ਅਤੇ ਗੁਰਬਾਣੀ ਦੀ ਕੁੰਜੀ ਵਜੋਂ ਪ੍ਰਸਿੱਧ ਵਾਰਾਂ ਦੇ ਰਚੇਤਾ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਵਸ (ਭਾਦੋਂ ਸੁਦੀ ੫, ਸੰਮਤ ੧੬੯੩, ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ)।',
     historicalContextEn:
       'Nephew of Sri Guru Amar Das Ji, first Jathedar of Sri Akal Takht Sahib, and scribe of the original Kartarpur Bir dictated by Sri Guru Arjan Dev Ji, Bhai Gurdas Ji authored 40 Vaaran and 675 Kabitt Savaiye blessed as "Gurbani Di Kunji." He merged into the Eternal Light at Goindwal Sahib on Bhadon Sudhi 5, Sambat 1693 (1636 CE).',
     historicalContextPa:
-      'ਆਦਿ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਲਿਖਾਈ ਦੀ ਸੇਵਾ ਨਿਭਾਉਣ ਵਾਲੇ ਅਤੇ ੪੦ ਵਾਰਾਂ ਤੇ ੬੭੫ ਕਬਿੱਤ ਸਵੱਈਏ ਰਚਣ ਵਾਲੇ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਭਾਦੋਂ ਸੁਦੀ ੫, ਸੰਮਤ ੧੬੯੩ ਨੂੰ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਹਜ਼ੂਰੀ ਵਿੱਚ ਜੋਤੀ ਜੋਤ ਸਮਾਏ।',
+      'ਆਦਿ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਲਿਖਾਈ ਦੀ ਸੇਵਾ ਨਿਭਾਉਣ ਵਾਲੇ ਅਤੇ ੪੦ ਵਾਰਾਂ ਤੇ ੬੭੫ ਕਬਿੱਤ ਸਵੱਈਏ ਰਚਣ ਵਾਲੇ ਭਾਈ ਗੁਰਦਾਸ ਜੀ ਭਾਦੋਂ ਸੁਦੀ ੫, ਸੰਮਤ ੧੬੯੩ ਨੂੰ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਦੀ ਹਜ਼ੂਰੀ ਵਿੱਚ ਜੋਤੀ ਜੋਤਿ ਸਮਾਏ।',
     citations: [
       {
         sourceEn: 'Bhatt Vahi Multani Sindhi & Mahan Kosh',
@@ -1354,13 +1413,14 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-09-15',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt', 'guru-ghar'],
     titleEn: 'Gursikh Bani-kar — Baba Sundar Ji (Ramkali Sadd, SGGS Ang 923)',
     titlePa: 'ਗੁਰਸਿੱਖ ਬਾਣੀਕਾਰ — ਬਾਬਾ ਸੁੰਦਰ ਜੀ (ਰਾਮਕਲੀ ਸਦੁ, ਅੰਗ ੯੨੩)',
     shortLabelEn: 'Baba Sundar Ji (Ramkali Sadd)',
     shortLabelPa: 'ਬਾਬਾ ਸੁੰਦਰ ਜੀ (ਰਾਮਕਲੀ ਸਦੁ)',
     tithiRuleEn: 'Bhadon Puranmashi (30 Bhadon, Sambat 2084 · Guru Amar Das Ji Joti Jot)',
-    tithiRulePa: 'ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ (੩੦ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੪ · ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤ)',
+    tithiRulePa: 'ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ (੩੦ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੪ · ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤਿ)',
     summaryEn:
       'Commemorating Baba Sundar Ji (great-grandson of Sri Guru Amar Das Ji) on Bhadon Puranmashi, who authored the sacred Bani Ramkali Sadd (Ang 923) chronicling Guru Amar Das Ji’s Joti Jot and Gurgaddi to Guru Ram Das Ji.',
     summaryPa:
@@ -1368,7 +1428,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     historicalContextEn:
       'Baba Sundar Ji (son of Baba Anand Ji and great-grandson of Third Patshah) composed the six-stanza Ramkali Sadd (Ang 923–924), recording Sri Guru Amar Das Ji’s final spiritual instruction at Goindwal Sahib on Bhadon Puranmashi, Sambat 1631 (1574 CE): that upon departure, the Sangat should sing only Akal Purakh’s praises and Kirtan rather than worldly lamentation.',
     historicalContextPa:
-      'ਤੀਸਰੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦੇ ਪੜਪੋਤਰੇ ਬਾਬਾ ਸੁੰਦਰ ਜੀ ਨੇ ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ ਸੰਮਤ ੧੬੩੧ ਦੇ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦੇ ਜੋਤੀ ਜੋਤ ਪ੍ਰਸੰਗ ਨੂੰ ਰਾਮਕਲੀ ਸਦੁ (ਅੰਗ ੯੨੩–੯੨੪) ਵਿੱਚ ਅਮਰ ਕਰ ਦਿੱਤਾ।',
+      'ਤੀਸਰੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦੇ ਪੜਪੋਤਰੇ ਬਾਬਾ ਸੁੰਦਰ ਜੀ ਨੇ ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ ਸੰਮਤ ੧੬੩੧ ਦੇ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਦੇ ਜੋਤੀ ਜੋਤਿ ਪ੍ਰਸੰਗ ਨੂੰ ਰਾਮਕਲੀ ਸਦੁ (ਅੰਗ ੯੨੩–੯੨੪) ਵਿੱਚ ਅਮਰ ਕਰ ਦਿੱਤਾ।',
     citations: [
       {
         sourceEn: 'Sri Guru Granth Sahib Ji',
@@ -1391,6 +1451,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-09-20',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar', 'gursikh'],
     titleEn: 'Janam Divas — Baba Sri Chand Ji (4 Assu) & Bhai Kanhaiya Ji Remembrance',
     titlePa: 'ਜਨਮ ਦਿਵਸ — ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ (੪ ਅੱਸੂ) ਅਤੇ ਭਾਈ ਘਨ੍ਹੱਈਆ ਜੀ ਯਾਦਗਾਰ',
@@ -1405,7 +1466,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     historicalContextEn:
       'Born on Bhadon Sudhi 9 / 4 Assu, Sambat 1551 (1494 CE) at Sultanpur Lodhi to Sri Guru Nanak Dev Ji and Mata Sulakhni Ji, Baba Sri Chand Ji lived a long ascetic life and later paid reverent homage to Sri Guru Ram Das Ji and Sri Guru Hargobind Sahib Ji. Assu also honors Bhai Kanhaiya Ji (Sevapanthi founder, Joti Jot Assu 1775 Bikrami) whom Dashmesh Pita blessed with ointment and water to serve friend and foe alike.',
     historicalContextPa:
-      'ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿਖੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਅਤੇ ਮਾਤਾ ਸੁਲੱਖਣੀ ਜੀ ਦੇ ਗ੍ਰਹਿ ੪ ਅੱਸੂ (ਭਾਦੋਂ ਸੁਦੀ ੯), ਸੰਮਤ ੧੫੫੧ ਨੂੰ ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦਾ ਜਨਮ ਹੋਇਆ। ਅੱਸੂ ਮਹੀਨੇ ਵਿੱਚ ਹੀ ਸੇਵਾਪੰਥੀ ਮਹਾਂਪੁਰਖ ਭਾਈ ਘਨ੍ਹੱਈਆ ਜੀ (ਜੋਤੀ ਜੋਤ ਅੱਸੂ ਸੰਮਤ ੧੭੭੫) ਨੂੰ ਯਾਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
+      'ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿਖੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਅਤੇ ਮਾਤਾ ਸੁਲੱਖਣੀ ਜੀ ਦੇ ਗ੍ਰਹਿ ੪ ਅੱਸੂ (ਭਾਦੋਂ ਸੁਦੀ ੯), ਸੰਮਤ ੧੫੫੧ ਨੂੰ ਬਾਬਾ ਸ੍ਰੀ ਚੰਦ ਜੀ ਦਾ ਜਨਮ ਹੋਇਆ। ਅੱਸੂ ਮਹੀਨੇ ਵਿੱਚ ਹੀ ਸੇਵਾਪੰਥੀ ਮਹਾਂਪੁਰਖ ਭਾਈ ਘਨ੍ਹੱਈਆ ਜੀ (ਜੋਤੀ ਜੋਤਿ ਅੱਸੂ ਸੰਮਤ ੧੭੭੫) ਨੂੰ ਯਾਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
     citations: [
       {
         sourceEn: 'Mahan Kosh & Sri Gur Pratap Suraj Granth',
@@ -1420,13 +1481,14 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-09-25',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'commemorative_unrecorded',
     subGroups: ['guru-ghar'],
     titleEn: 'Guru Ghar Heritage — Bebe Nanaki Ji, Mata Sulakhni Ji & Baba Lakhmi Das Ji',
     titlePa: 'ਗੁਰੂ ਘਰ ਵਿਰਾਸਤ — ਬੇਬੇ ਨਾਨਕੀ ਜੀ, ਮਾਤਾ ਸੁਲੱਖਣੀ ਜੀ ਅਤੇ ਬਾਬਾ ਲਖਮੀ ਦਾਸ ਜੀ',
     shortLabelEn: 'Guru Nanak Dev Ji Parivar',
     shortLabelPa: 'ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਪਰਿਵਾਰ',
     tithiRuleEn: '9 Assu, Sambat 2084 (On Sri Guru Nanak Dev Ji Joti Jot)',
-    tithiRulePa: '੯ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੪ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤ ਦਿਹਾੜੇ ’ਤੇ)',
+    tithiRulePa: '੯ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੪ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤਿ ਦਿਹਾੜੇ ’ਤੇ)',
     summaryEn:
       'Honoring Sri Guru Nanak Dev Ji’s sacred family: elder sister Bebe Nanaki Ji (first to recognize Guru Nanak’s divinity), consort Mata Sulakhni Ji (Batala & Kartarpur Sahib), and younger Sahibzada Baba Lakhmi Das Ji.',
     summaryPa:
@@ -1434,7 +1496,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     historicalContextEn:
       'Commemorated alongside Sri Guru Nanak Dev Ji’s Joti Jot at Sri Kartarpur Sahib (Assu Vadhi 10): Bebe Nanaki Ji was the very first soul to recognize Guru Nanak’s divine mission and gifted the first Rabab to Bhai Mardana Ji; Mata Sulakhni Ji presided over the first Langar at Kartarpur Sahib; and Baba Lakhmi Das Ji (born Sambat 1553) carried forward the Bedi lineage.',
     historicalContextPa:
-      'ਸ੍ਰੀ ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਜੋਤੀ ਜੋਤ ਦਿਹਾੜੇ ’ਤੇ ਬੇਬੇ ਨਾਨਕੀ ਜੀ (ਜਿਨ੍ਹਾਂ ਨੇ ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਨੂੰ ਪਹਿਲੀ ਰਬਾਬ ਲੈ ਕੇ ਦਿੱਤੀ), ਮਾਤਾ ਸੁਲੱਖਣੀ ਜੀ ਅਤੇ ਛੋਟੇ ਸਪੁੱਤਰ ਬਾਬਾ ਲਖਮੀ ਦਾਸ ਜੀ ਦੀ ਪਾਵਨ ਸੇਵਾ ਨੂੰ ਯਾਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
+      'ਸ੍ਰੀ ਕਰਤਾਰਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇ ਜੋਤੀ ਜੋਤਿ ਦਿਹਾੜੇ ’ਤੇ ਬੇਬੇ ਨਾਨਕੀ ਜੀ (ਜਿਨ੍ਹਾਂ ਨੇ ਭਾਈ ਮਰਦਾਨਾ ਜੀ ਨੂੰ ਪਹਿਲੀ ਰਬਾਬ ਲੈ ਕੇ ਦਿੱਤੀ), ਮਾਤਾ ਸੁਲੱਖਣੀ ਜੀ ਅਤੇ ਛੋਟੇ ਸਪੁੱਤਰ ਬਾਬਾ ਲਖਮੀ ਦਾਸ ਜੀ ਦੀ ਪਾਵਨ ਸੇਵਾ ਨੂੰ ਯਾਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
     citations: [
       {
         sourceEn: 'Puratan Janamsakhi & Mahan Kosh',
@@ -1449,6 +1511,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-10-15',
     sambat: 2084,
     category: 'khalsa',
+    calendarType: 'solar_parvishta',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Aagman Purab — Baba Sheikh Farid Ji (SGGS Ang 488, 794, 1377–1384)',
     titlePa: 'ਆਗਮਨ ਪੁਰਬ — ਬਾਬਾ ਸ਼ੇਖ਼ ਫ਼ਰੀਦ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਅੰਗ ੪੮੮, ੭੯੪, ੧੩੭੭–੧੩੮੪)',
@@ -1486,6 +1549,7 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2027-11-04',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'solar_parvishta',
     subGroups: ['guru-ghar'],
     titleEn: 'Parkash Purab — Mata Sahib Kaur Ji (Mother of the Khalsa)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਮਾਤਾ ਸਾਹਿਬ ਕੌਰ ਜੀ (ਖ਼ਾਲਸੇ ਦੇ ਮਾਤਾ)',
@@ -1515,21 +1579,22 @@ export const EXPANDED_PANTHIC_EVENTS: readonly HistoricalEvent[] = [
     date: '2028-02-10',
     sambat: 2084,
     category: 'gurpurab',
+    calendarType: 'lunar_tithi',
     subGroups: ['bhagat-bhatt'],
     titleEn: 'Parkash Purab — Bhagat Ravidas Ji (SGGS 41 Shabads)',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਰਵਿਦਾਸ ਜੀ (ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ੪੧ ਸ਼ਬਦ)',
     shortLabelEn: 'Bhagat Ravidas Ji Parkash',
     shortLabelPa: 'ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਪ੍ਰਕਾਸ਼',
-    tithiRuleEn: 'Magh Puranmashi (28 Magh, Sambat 2084)',
-    tithiRulePa: 'ਮਾਘ ਪੂਰਨਮਾਸ਼ੀ (੨੮ ਮਾਘ, ਸੰਮਤ ੨੦੮੪)',
+    tithiRuleEn: 'Magh Puranmashi (27 Magh, Sambat 2084)',
+    tithiRulePa: 'ਮਾਘ ਪੂਰਨਮਾਸ਼ੀ (੨੭ ਮਾਘ, ਸੰਮਤ ੨੦੮੪)',
     summaryEn:
-      'Parkash Purab of Shiromani Bhagat Ravidas Ji on Magh Puranmashi (28 Magh, Sambat 2084), visionary of Begampura (SGGS Ang 345).',
+      'Parkash Purab of Shiromani Bhagat Ravidas Ji on Magh Puranmashi (27 Magh, Sambat 2084), visionary of Begampura (SGGS Ang 345).',
     summaryPa:
-      'ਬੇਗਮਪੁਰਾ ਸ਼ਹਿਰ ਦੇ ਦਰਸ਼ਕ ਸ਼੍ਰੋਮਣੀ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਮਾਘ ਪੂਰਨਮਾਸ਼ੀ, ੨੮ ਮਾਘ ਸੰਮਤ ੨੦੮੪ (ਅੰਗ ੩੪੫)।',
+      'ਬੇਗਮਪੁਰਾ ਸ਼ਹਿਰ ਦੇ ਦਰਸ਼ਕ ਸ਼੍ਰੋਮਣੀ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਮਾਘ ਪੂਰਨਮਾਸ਼ੀ, ੨੭ ਮਾਘ ਸੰਮਤ ੨੦੮੪ (ਅੰਗ ੩੪੫)।',
     historicalContextEn:
-      'Observed on Magh Puranmashi in Sambat 2084 (10 February 2028), celebrating Bhagat Ravidas Ji’s 41 Shabads across 16 Raags in Sri Guru Granth Sahib Ji.',
+      'Observed on Magh Puranmashi in Sambat 2084 (10 February 2028 / 27 Magh), celebrating Bhagat Ravidas Ji’s 41 Shabads across 16 Raags in Sri Guru Granth Sahib Ji.',
     historicalContextPa:
-      'ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਮਾਘ ਪੂਰਨਮਾਸ਼ੀ (੨੮ ਮਾਘ / ੧੦ ਫ਼ਰਵਰੀ ੨੦੨੮) ਨੂੰ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।',
+      'ਸੰਮਤ ੨੦੮੪ ਵਿੱਚ ਮਾਘ ਪੂਰਨਮਾਸ਼ੀ (੨੭ ਮਾਘ / ੧੦ ਫ਼ਰਵਰੀ ੨੦੨੮) ਨੂੰ ਭਗਤ ਰਵਿਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।',
     citations: [
       {
         sourceEn: 'Sri Guru Granth Sahib Ji',

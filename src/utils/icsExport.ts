@@ -245,10 +245,20 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
         const citationsLine = ev.citations
           .map((c) => `${c.sourceEn} (${c.referenceEn})`)
           .join(' | ');
+        const calRuleEn =
+          ev.calendarType === 'modern_gregorian'
+            ? 'Rule: Fixed Gregorian Date (New Style)'
+            : ev.calendarType === 'solar_parvishta'
+              ? 'Rule: Fixed Desi Solar Parvishta (Sankranti)'
+              : ev.calendarType === 'commemorative_unrecorded'
+                ? 'Rule: Exact Tithi Unrecorded in Puratan Sources — Commemorative Remembrance'
+                : 'Rule: Puratan Bikrami Lunar Tithi';
         descLines.push(
           '',
           `${ev.titleEn} / ${ev.titlePa}`,
-          `${ev.tithiRuleEn} · ${ev.summaryEn}`,
+          `${ev.tithiRuleEn} · ${calRuleEn}`,
+          ev.summaryEn,
+          ...(ev.puratanVariantNote ? [`Puratan Variant: ${ev.puratanVariantNote}`] : []),
           ...(citationsLine ? [`Sources: ${citationsLine}`] : []),
         );
       }
@@ -346,19 +356,51 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
     // 3. Gurpurabs, Shaheedi Divases, Khalsa/Sampardai events, and Barsis
     for (const ev of allScopeEvents) {
       const solar = getBikramiSolarDate(ev.date);
-      const lunar = getLunarInfoCached(ev.date);
-      const tithiDual = formatDualTime(lunar.tithiEndsAtUtc, 'Asia/Kolkata');
       const citationsLine = ev.citations
         .map((c) => (isPa ? `${c.sourcePa} (${c.referencePa})` : `${c.sourceEn} (${c.referenceEn})`))
         .join(' | ');
+
+      let ruleLineEn = '';
+      let ruleLinePa = '';
+      if (ev.calendarType === 'lunar_tithi') {
+        const lunar = getLunarInfoCached(ev.date);
+        const tithiDual = formatDualTime(lunar.tithiEndsAtUtc, 'Asia/Kolkata');
+        ruleLineEn = `Tithi ends (Sri Anandpur Sahib IST): ${tithiDual.amritsarTime}, ${tithiDual.amritsarDate}`;
+        ruleLinePa = `ਤਿਥੀ ਸਮਾਪਤੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ IST): ${tithiDual.amritsarTime}, ${tithiDual.amritsarDate}`;
+      } else if (ev.calendarType === 'solar_parvishta') {
+        ruleLineEn = 'Rule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)';
+        ruleLinePa = 'ਨਿਯਮ: ਨਿਸ਼ਚਿਤ ਦੇਸੀ ਸੂਰਜੀ ਪਰਵਿਸ਼ਟਾ (ਸੂਰਜ ਸਿਧਾਂਤ ਸੰਕ੍ਰਾਂਤੀ)';
+      } else if (ev.calendarType === 'modern_gregorian') {
+        ruleLineEn = 'Rule: Fixed Gregorian Historical Date (New Style)';
+        ruleLinePa = 'ਨਿਯਮ: ਨਿਸ਼ਚਿਤ ਗ੍ਰੈਗੋਰੀਅਨ ਇਤਿਹਾਸਕ ਮਿਤੀ (ਨਵਾਂ ਸਟਾਈਲ)';
+      } else {
+        ruleLineEn = 'Rule: Exact Tithi Unrecorded in Puratan Sources — Commemorative Remembrance';
+        ruleLinePa = 'ਨਿਯਮ: ਪੁਰਾਤਨ ਸਰੋਤਾਂ ਵਿੱਚ ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ — ਯਾਦਗਾਰੀ ਦਿਹਾੜਾ';
+      }
+
+      const descLines = isPa
+        ? [
+            `${toGurmukhiNumerals(solar.day)} ${solar.monthMeta.namePa} ${toGurmukhiNumerals(solar.sambat)} · ${ev.tithiRulePa}`,
+            ruleLinePa,
+            ev.summaryPa,
+            ...(ev.puratanVariantNotePa ? [`ਪੁਰਾਤਨ ਪਾਠਾਂਤਰ: ${ev.puratanVariantNotePa}`] : []),
+            ...(citationsLine ? [`ਹਵਾਲੇ: ${citationsLine}`] : []),
+            'https://calendar.tatkhalsa.in/',
+          ]
+        : [
+            `${solar.day} ${solar.monthMeta.nameEn} ${solar.sambat} · ${ev.tithiRuleEn}`,
+            ruleLineEn,
+            ev.summaryEn,
+            ...(ev.puratanVariantNote ? [`Puratan Variant: ${ev.puratanVariantNote}`] : []),
+            ...(citationsLine ? [`Sources: ${citationsLine}`] : []),
+            'https://calendar.tatkhalsa.in/',
+          ];
 
       records.push({
         uid: `event-${ev.id}`,
         date: ev.date,
         summary: isBi ? `${ev.titleEn} · ${ev.titlePa}` : isPa ? ev.titlePa : ev.titleEn,
-        description: isPa
-          ? `${toGurmukhiNumerals(solar.day)} ${solar.monthMeta.namePa} ${toGurmukhiNumerals(solar.sambat)} · ${ev.tithiRulePa}\nਤਿਥੀ ਸਮਾਪਤੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ IST): ${tithiDual.amritsarTime}, ${tithiDual.amritsarDate}\n${ev.summaryPa}\nਹਵਾਲੇ: ${citationsLine}\nhttps://calendar.tatkhalsa.in/`
-          : `${solar.day} ${solar.monthMeta.nameEn} ${solar.sambat} · ${ev.tithiRuleEn}\nTithi ends (Sri Anandpur Sahib IST): ${tithiDual.amritsarTime}, ${tithiDual.amritsarDate}\n${ev.summaryEn}\nSources: ${citationsLine}\nhttps://calendar.tatkhalsa.in/`,
+        description: descLines.join('\n'),
         categories: `${ev.category.toUpperCase()},Tat Khalsa Puratan Jantri`,
       });
     }

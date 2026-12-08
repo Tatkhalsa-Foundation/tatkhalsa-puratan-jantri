@@ -94,11 +94,22 @@ export interface ColophonCitation {
   pothiLabelPa?: string;
 }
 
+export type EventCalendarType =
+  | 'lunar_tithi'
+  | 'solar_parvishta'
+  | 'modern_gregorian'
+  | 'commemorative_unrecorded';
+
 export interface HistoricalEvent {
   id: string;
   date: string; // YYYY-MM-DD
   sambat: number;
   category: Exclude<EventCategory, 'sangrand' | 'lunar'>;
+  /**
+   * Strict chronological classification eliminating solar–lunar conflation and
+   * coincidental tithis on fixed-Gregorian or unrecorded-tithi commemorations.
+   */
+  calendarType: EventCalendarType;
   subGroups?: readonly HistoricalSubGroup[];
   titleEn: string;
   titlePa: string;
@@ -106,6 +117,8 @@ export interface HistoricalEvent {
   shortLabelPa: string;
   tithiRuleEn: string;
   tithiRulePa: string;
+  puratanVariantNote?: string;
+  puratanVariantNotePa?: string;
   summaryEn: string;
   summaryPa: string;
   historicalContextEn: string;
@@ -122,11 +135,14 @@ export interface DirectoryObservance {
   date: string; // YYYY-MM-DD
   sambat: number;
   category: DirectoryCategory;
+  calendarType: EventCalendarType;
   subGroups?: readonly HistoricalSubGroup[];
   titleEn: string;
   titlePa: string;
   ruleEn: string;
   rulePa: string;
+  puratanVariantNote?: string;
+  puratanVariantNotePa?: string;
   summaryEn: string;
   summaryPa: string;
   citationCount: number;

@@ -531,28 +531,28 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
         )}
       </div>
 
-      {/* Plain-Language Legend (Unboxed typography with clear helpers) */}
-      <div className="flex flex-wrap items-center content-start gap-x-3 sm:gap-x-4 gap-y-1.5 min-h-[60px] sm:min-h-[20px] text-xs text-[var(--text-muted)]">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-primary)]" aria-hidden="true" />
+      {/* Plain-Language Legend (Fixed 2-col mobile layout prevents font-load wrapping CLS) */}
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-1.5 min-h-[60px] sm:min-h-[20px] text-xs leading-4 text-[var(--text-muted)]">
+        <span className="col-span-2 sm:col-span-1 inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-primary)] shrink-0" aria-hidden="true" />
           <span>
             {isPa ? 'ਗੁਰਪੁਰਬ · ਸੰਗਰਾਂਦ (ਮਹੀਨੇ ਦਾ ਆਰੰਭ)' : 'Gurpurab · Sangrand (Month Start)'}
           </span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <MoonPhaseIcon elongationDeg={180} size={13} decorative />
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <MoonPhaseIcon elongationDeg={180} size={13} decorative className="shrink-0" />
           <span>{isPa ? 'ਪੂਰਨਮਾਸ਼ੀ (ਪੂਰਾ ਚੰਨ)' : 'Puranmashi (Full Moon)'}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <MoonPhaseIcon elongationDeg={0} size={13} decorative />
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <MoonPhaseIcon elongationDeg={0} size={13} decorative className="shrink-0" />
           <span>{isPa ? 'ਮੱਸਿਆ (ਅਮਾਵਸਿਆ)' : 'Masya (New Moon)'}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-shaheedi)]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-shaheedi)] shrink-0" aria-hidden="true" />
           <span>{isPa ? 'ਸ਼ਹੀਦੀ ਦਿਵਸ' : 'Shaheedi'}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-personal)]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span className="h-2.5 w-2.5 rounded-xs bg-[var(--accent-personal)] shrink-0" aria-hidden="true" />
           <span>{isPa ? 'ਮੇਰੀਆਂ ਦੇਸੀ ਤਾਰੀਖ਼ਾਂ' : 'My Desi Dates'}</span>
         </span>
       </div>
@@ -562,7 +562,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
         data-testid="calendar-grid-container"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="min-h-[430px] sm:min-h-[630px] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] touch-pan-y"
+        className="min-h-[430px] sm:min-h-[660px] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] touch-pan-y"
       >
         {/* Weekday Headers */}
         <div className="grid grid-cols-7 min-h-[37px] border-b border-[var(--border-subtle)] bg-[var(--grid-header-bg)] text-[var(--grid-header-text)]">
@@ -625,10 +625,9 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                 key={day.isoDate}
                 type="button"
                 onClick={() => onSelectDay(day)}
-                aria-label={cellAccessibleLabel}
                 aria-pressed={isSelected}
                 data-iso={day.isoDate}
-                className={`group relative flex flex-col justify-between text-left p-1.5 sm:p-2.5 min-h-[78px] sm:min-h-[118px] lg:min-h-[128px] transition-colors cursor-pointer focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent-primary)] ${
+                className={`group relative flex flex-col justify-between text-left p-1.5 sm:p-2.5 h-[78px] sm:h-[124px] lg:h-[132px] overflow-hidden transition-colors cursor-pointer focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--accent-primary)] ${
                   !day.inCurrentGridMonth
                     ? 'bg-[var(--bg-outside-cell)] text-[var(--text-outside)]'
                     : isToday
@@ -640,8 +639,10 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                   dimmedByFilter ? 'opacity-30' : ''
                 }`}
               >
+                <span className="sr-only">{cellAccessibleLabel}</span>
+
                 {/* Top Row: Primary Day Numeral + Secondary Date */}
-                <div className="flex items-start justify-between gap-1 w-full">
+                <div aria-hidden="true" className="flex items-start justify-between gap-1 w-full">
                   <div className="flex items-baseline gap-1">
                     <span
                       className={`font-mono-tabular text-base sm:text-lg font-semibold leading-none ${
@@ -687,7 +688,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                 </div>
 
                 {/* Middle Row: Lunar Tithi + Moon Icon */}
-                <div className="mt-1 flex items-center justify-between gap-1 w-full">
+                <div aria-hidden="true" className="mt-1 flex items-center justify-between gap-1 w-full min-h-[16px]">
                   <span
                     className={`font-gurmukhi text-[10px] sm:text-[11px] leading-tight truncate ${
                       day.lunar.isPuranmashi
@@ -720,7 +721,7 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                 </div>
 
                 {/* Bottom Row: Sangrand / Lunar / Historical Event / Personal Desi Date Markers */}
-                <div className="mt-1.5 space-y-1 w-full">
+                <div aria-hidden="true" className="mt-1 space-y-1 w-full min-h-[10px] sm:min-h-[22px]">
                   {day.solar.isSangrand && (
                     <div
                       title={

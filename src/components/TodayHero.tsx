@@ -16,25 +16,25 @@ const LiveClockRow: React.FC<{isPa: boolean}> = memo(({isPa}) => {
   const liveClock = useLiveClock();
   return (
     <div className="flex items-center gap-3.5 min-h-[44px] text-xs border-t border-[var(--border-subtle)] pt-2.5 sm:border-t-0 sm:pt-0">
-      <div className="min-w-[118px]">
-        <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+      <div className="min-w-[152px] shrink-0">
+        <span className="inline-flex items-center gap-1 text-[11px] leading-4 text-[var(--text-muted)] whitespace-nowrap">
           <Clock className="w-3 h-3 text-[var(--accent-primary-text)] shrink-0" aria-hidden="true" />
           <span>{isPa ? 'ਅਨੰਦਪੁਰ ਸਾਹਿਬ (IST)' : 'Sri Anandpur Sahib (IST)'}</span>
         </span>
         <p
           data-testid="live-clock-anandpur"
-          className="font-mono-tabular text-xs sm:text-sm font-semibold text-[var(--text-heading)]"
+          className="font-mono-tabular text-xs sm:text-sm leading-5 font-semibold text-[var(--text-heading)] whitespace-nowrap"
         >
           {liveClock.anandpurTime}
         </p>
       </div>
-      <div className="border-l border-[var(--border-subtle)] pl-3.5 min-w-[112px]">
-        <span className="block text-[11px] text-[var(--text-muted)] truncate max-w-[140px]">
+      <div className="border-l border-[var(--border-subtle)] pl-3.5 min-w-[116px]">
+        <span className="block text-[11px] leading-4 text-[var(--text-muted)] truncate max-w-[140px]">
           {isPa ? 'ਸਥਾਨਕ ਸਮਾਂ' : liveClock.localTimeZoneLabel}
         </span>
         <p
           data-testid="live-clock-local"
-          className="font-mono-tabular text-xs sm:text-sm font-semibold text-[var(--text-primary)]"
+          className="font-mono-tabular text-xs sm:text-sm leading-5 font-semibold text-[var(--text-primary)] whitespace-nowrap"
         >
           {liveClock.localTime}
         </p>
@@ -143,22 +143,24 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
     <section
       aria-labelledby="ajj-da-din-heading"
       data-testid="today-hero-card"
-      className="no-print min-h-[320px] sm:min-h-[152px] border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] rounded-2xl p-4 sm:p-5 lg:p-6"
+      className="no-print min-h-[328px] sm:min-h-[160px] border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] rounded-2xl p-4 sm:p-5 lg:p-6"
     >
       {/* Compact Primary Row: Today's Desi Date + Lunar Tithi + Live Clocks + 2 Clean Action Buttons */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Left: Desi Date, Lunar Tithi, Gregorian Date & Any Today Observance */}
         <div className="flex items-start gap-3.5 min-w-0">
-          <MoonPhaseIcon
-            elongationDeg={today.lunar.elongationDeg}
-            size={48}
-            className="shrink-0 mt-0.5"
-            title={
-              isPa
-                ? `${today.lunar.lunarMonthPa} ${today.lunar.pakshPa} ${toGurmukhiNumerals(today.lunar.pakshDay)}`
-                : `${today.lunar.lunarMonthEn} ${today.lunar.paksh} ${today.lunar.pakshDay} (${illuminationPct}% illuminated)`
-            }
-          />
+          <div className="w-12 h-12 aspect-square shrink-0 mt-0.5">
+            <MoonPhaseIcon
+              elongationDeg={today.lunar.elongationDeg}
+              size={48}
+              className="w-full h-full aspect-square"
+              title={
+                isPa
+                  ? `${today.lunar.lunarMonthPa} ${today.lunar.pakshPa} ${toGurmukhiNumerals(today.lunar.pakshDay)}`
+                  : `${today.lunar.lunarMonthEn} ${today.lunar.paksh} ${today.lunar.pakshDay} (${illuminationPct}% illuminated)`
+              }
+            />
+          </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-muted)]">
               <span className="font-semibold text-[var(--accent-primary-text)]">
@@ -232,7 +234,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
 
       {/* Today's Observances (only shown when today has a Purab, Sangrand, Puranmashi, Masya, or Personal Desi Date) */}
       {hasTodayObservance && (
-        <div className="mt-3 pt-2.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
+        <div className="mt-3 pt-2.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-4 gap-y-1 min-h-[32px] text-xs sm:text-sm">
           {observanceTags.map((tag, idx) => (
             <span key={idx} className={`font-semibold ${tag.tone}`}>
               {isPa ? tag.pa : isBi ? `${tag.en} · ${tag.pa}` : tag.en}
@@ -243,7 +245,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
               key={ev.id}
               type="button"
               onClick={() => onJumpToDate(today.isoDate)}
-              className="inline-flex items-center gap-1 text-left font-semibold text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1 min-h-[28px] py-0.5 text-left font-semibold text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <span>
                 {isPa ? ev.titlePa : isBi ? `${ev.titleEn} · ${ev.titlePa}` : ev.titleEn}
@@ -255,7 +257,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
               key={pd.id}
               type="button"
               onClick={() => onJumpToDate(today.isoDate)}
-              className="inline-flex items-center gap-1 text-left font-semibold text-[var(--accent-personal)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1 min-h-[28px] py-0.5 text-left font-semibold text-[var(--accent-personal)] hover:underline underline-offset-4 cursor-pointer"
             >
               <span>
                 {pd.title} ({getPersonalDateKindLabel(pd.kind, isPa)})
@@ -293,7 +295,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
         <button
           type="button"
           onClick={() => onJumpToDate(today.isoDate)}
-          className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center min-h-[36px] text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
         >
           {isPa ? 'ਅੱਜ ਦਾ ਵਿਸਥਾਰ →' : 'Inspect Colophon →'}
         </button>

@@ -15,7 +15,7 @@ import React, {memo, useEffect, useMemo, useState} from 'react';
 import {BARAH_MAHA_PAURIS} from '../data/barahMahaData';
 import {resolveCitationReader} from '../data/citationSourcesData';
 import {POTHI_BARAH_MAHA_URL} from '../data/sambatData';
-import type {LanguageMode, PersonalDesiDate} from '../data/types';
+import type {EventCalendarType, LanguageMode, PersonalDesiDate} from '../data/types';
 import {useLiveClock} from '../hooks/useLiveClock';
 import {
   formatDualTime,
@@ -50,6 +50,19 @@ const DrawerLiveClockStrip: React.FC<{isPa: boolean}> = memo(({isPa}) => {
     </div>
   );
 });
+
+function getCalendarTypeLabel(calType: EventCalendarType, isPa: boolean): string {
+  switch (calType) {
+    case 'lunar_tithi':
+      return isPa ? 'ਚੰਦਰ ਤਿਥੀ' : 'Lunar Tithi';
+    case 'solar_parvishta':
+      return isPa ? 'ਸੂਰਜੀ ਪਰਵਿਸ਼ਟਾ' : 'Solar Parvishta';
+    case 'modern_gregorian':
+      return isPa ? 'ਨਿਸ਼ਚਿਤ ਗ੍ਰੈਗੋਰੀਅਨ' : 'Fixed Gregorian (NS)';
+    case 'commemorative_unrecorded':
+      return isPa ? 'ਤਿਥੀ ਅਣਲਿਖਤ — ਯਾਦਗਾਰੀ' : 'Unrecorded Tithi — Commemorative';
+  }
+}
 
 interface EventColophonDrawerProps {
   dateIso: string | null;
@@ -368,35 +381,43 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
               {day.events.map((ev) => (
                 <article key={ev.id} className="space-y-4">
                   <div>
-                    <p
-                      className={`text-xs font-semibold ${
-                        ev.category === 'shaheedi'
-                          ? 'text-[var(--accent-shaheedi)]'
-                          : ev.category === 'khalsa'
-                            ? 'text-[var(--text-heading)]'
-                            : ev.category === 'barsi'
-                              ? 'text-[var(--accent-barsi)]'
-                              : 'text-[var(--accent-primary-text)]'
-                      }`}
-                    >
-                      {ev.category === 'gurpurab'
-                        ? isPa
-                          ? 'ਗੁਰਪੁਰਬ'
-                          : 'Gurpurab'
-                        : ev.category === 'shaheedi'
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p
+                        className={`text-xs font-semibold ${
+                          ev.category === 'shaheedi'
+                            ? 'text-[var(--accent-shaheedi)]'
+                            : ev.category === 'khalsa'
+                              ? 'text-[var(--text-heading)]'
+                              : ev.category === 'barsi'
+                                ? 'text-[var(--accent-barsi)]'
+                                : 'text-[var(--accent-primary-text)]'
+                        }`}
+                      >
+                        {ev.category === 'gurpurab'
                           ? isPa
-                            ? 'ਸ਼ਹੀਦੀ ਦਿਵਸ'
-                            : 'Shaheedi Divas'
-                          : ev.category === 'barsi'
+                            ? 'ਗੁਰਪੁਰਬ'
+                            : 'Gurpurab'
+                          : ev.category === 'shaheedi'
                             ? isPa
-                              ? 'ਬਰਸੀ / ਮਹਾਂਪੁਰਖ'
-                              : 'Barsi / Mahapurakh'
-                            : isPa
-                              ? 'ਖ਼ਾਲਸਾ / ਗ੍ਰੰਥ ਹਵਾਲਾ'
-                              : 'Khalsa & Manuscript Colophon'}
-                      <span aria-hidden="true"> · </span>
-                      {isPa ? ev.tithiRulePa : ev.tithiRuleEn}
-                    </p>
+                              ? 'ਸ਼ਹੀਦੀ ਦਿਵਸ'
+                              : 'Shaheedi Divas'
+                            : ev.category === 'barsi'
+                              ? isPa
+                                ? 'ਬਰਸੀ / ਮਹਾਂਪੁਰਖ'
+                                : 'Barsi / Mahapurakh'
+                              : isPa
+                                ? 'ਖ਼ਾਲਸਾ / ਗ੍ਰੰਥ ਹਵਾਲਾ'
+                                : 'Khalsa & Manuscript Colophon'}
+                        <span aria-hidden="true"> · </span>
+                        {isPa ? ev.tithiRulePa : ev.tithiRuleEn}
+                      </p>
+                      <span
+                        data-testid={`calendar-type-badge-${ev.id}`}
+                        className="inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                      >
+                        {getCalendarTypeLabel(ev.calendarType, isPa)}
+                      </span>
+                    </div>
                     <h3 className="mt-1 font-display text-xl sm:text-2xl font-semibold text-[var(--text-heading)] leading-snug">
                       {isPa ? ev.titlePa : ev.titleEn}
                     </h3>
@@ -407,6 +428,17 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
                     )}
                   </div>
 
+                  {ev.calendarType === 'commemorative_unrecorded' && (
+                    <div
+                      data-testid={`commemorative-notice-${ev.id}`}
+                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] leading-relaxed"
+                    >
+                      {isPa
+                        ? 'ਨੋਟ: ਪੁਰਾਤਨ ਇਤਿਹਾਸਕ ਸਰੋਤਾਂ ਵਿੱਚ ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ ਹੈ; ਇਹ ਦਿਨ ਪੰਥਕ ਯਾਦਗਾਰੀ ਦਿਹਾੜੇ ਵਜੋਂ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।'
+                        : 'Archival Note: Exact historical tithi or solar date is unrecorded in surviving Puratan sources; observed as a Panthic commemorative remembrance.'}
+                    </div>
+                  )}
+
                   <p className="text-sm sm:text-[15px] text-[var(--text-primary)] leading-[1.75]">
                     {isPa ? ev.historicalContextPa : ev.historicalContextEn}
                   </p>
@@ -414,6 +446,39 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
                     <p className="font-gurmukhi text-sm text-[var(--text-secondary)] leading-[1.8]">
                       {ev.historicalContextPa}
                     </p>
+                  )}
+
+                  {(ev.puratanVariantNote || ev.puratanVariantNotePa) && (
+                    <div
+                      data-testid={`puratan-variant-callout-${ev.id}`}
+                      className="rounded-r-md border-l-2 border-[var(--accent-gold)] bg-[var(--bg-surface-soft)] px-3.5 py-2.5 text-xs space-y-1"
+                    >
+                      <p className="font-semibold text-[var(--text-heading)]">
+                        {isPa
+                          ? 'ਪੁਰਾਤਨ ਇਤਿਹਾਸਕ ਪਾਠਾਂਤਰ'
+                          : isBi
+                            ? 'Puratan Chronicle Variants · ਪੁਰਾਤਨ ਪਾਠਾਂਤਰ'
+                            : 'Puratan Chronicle Variants'}
+                      </p>
+                      {isPa ? (
+                        <p className="font-gurmukhi text-[var(--text-primary)] leading-relaxed">
+                          {ev.puratanVariantNotePa ?? ev.puratanVariantNote}
+                        </p>
+                      ) : (
+                        <>
+                          {ev.puratanVariantNote && (
+                            <p className="text-[var(--text-primary)] leading-relaxed">
+                              {ev.puratanVariantNote}
+                            </p>
+                          )}
+                          {isBi && ev.puratanVariantNotePa && (
+                            <p className="font-gurmukhi text-[var(--text-secondary)] leading-relaxed">
+                              {ev.puratanVariantNotePa}
+                            </p>
+                          )}
+                        </>
+                      )}
+                    </div>
                   )}
 
                   {/* Primary Scriptural & Colophon Citations (Interactive Reader + Exact Page Links) */}

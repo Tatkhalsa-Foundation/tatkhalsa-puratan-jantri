@@ -18,6 +18,12 @@ interface ParitySpec {
   category?: HistoricalEvent['category'];
   /** Optional override for subGroups. */
   subGroups?: HistoricalEvent['subGroups'];
+  /** Optional override for calendarType when harmonizing across years. */
+  calendarType?: HistoricalEvent['calendarType'];
+  /** Optional override for puratanVariantNote in English. */
+  puratanVariantNote?: string;
+  /** Optional override for puratanVariantNote in Punjabi. */
+  puratanVariantNotePa?: string;
 }
 
 const GURMUKHI_DIGITS = ['੦', '੧', '੨', '੩', '੪', '੫', '੬', '੭', '੮', '੯'] as const;
@@ -76,6 +82,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2025-04-07',
     tithiRuleEn: '25 Chet, Sambat 2082 (Solar Date · Lunar Vaisakh Vadhi 5 on 18 Apr)',
     tithiRulePa: '੨੫ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ (ਸੂਰਜੀ ਤਾਰੀਖ਼ · ਚੰਦਰ ਵੈਸਾਖ ਵਦੀ ੫ — ੧੮ ਅਪ੍ਰੈਲ)',
+    calendarType: 'solar_parvishta',
+    puratanVariantNote: 'This card marks the Puratan solar birth remembrance on 25 Chet (1678 Bikrami / 1621 CE OS). In Sambat 2082, the lunar Parkash Purab (Vaisakh Vadhi 5) falls on 18 April 2025.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੫ ਚੇਤ (੧੬੭੮ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਵੈਸਾਖ ਵਦੀ ੫ — ੧੮ ਅਪ੍ਰੈਲ ੨੦੨੫ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
   },
   {
     templateId: '2084-panj-pyare-bhai-dharam-singh-maharaja-ranjit-singh',
@@ -84,6 +93,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2025-04-14',
     tithiRuleEn: '1 Vaisakh, Sambat 2082 (Vaisakhi — Sambat 1756 & 1858)',
     tithiRulePa: '੧ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨ (ਵੈਸਾਖੀ — ਸੰਮਤ ੧੭੫੬ ਅਤੇ ੧੮੫੮)',
+    calendarType: 'solar_parvishta',
   },
   {
     templateId: '2084-bhagat-jaidev-ji',
@@ -91,7 +101,8 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     sambat: 2082,
     date: '2025-04-24',
     tithiRuleEn: 'Vaisakh Commemoration (11 Vaisakh, Sambat 2082 · Exact date unrecorded)',
-    tithiRulePa: 'ਵੈਸਾਖ ਯਾਦਗਾਰ (੧੧ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨)',
+    tithiRulePa: 'ਵੈਸਾਖ ਯਾਦਗਾਰ (੧੧ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨ · ਸਹੀ ਤਾਰੀਖ਼ ਅਪ੍ਰਾਪਤ)',
+    calendarType: 'commemorative_unrecorded',
   },
   {
     templateId: '2084-guru-angad-dev-parivar-mata-khivi-ji',
@@ -100,6 +111,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2025-04-28',
     tithiRuleEn: '15 Vaisakh, Sambat 2082 (On Guru Angad Dev Ji Parkash)',
     tithiRulePa: '੧੫ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
+    calendarType: 'commemorative_unrecorded',
   },
   {
     templateId: '2084-guru-amar-das-parivar-mata-mansa-devi-ji',
@@ -108,6 +120,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2025-05-11',
     tithiRuleEn: '28 Vaisakh, Sambat 2082 (On Guru Amar Das Ji Parkash)',
     tithiRulePa: '੨੮ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨ (ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
+    calendarType: 'commemorative_unrecorded',
   },
   {
     templateId: '2084-solar-parkash-guru-hargobind-mata-ganga-ji',
@@ -116,6 +129,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2025-06-30',
     tithiRuleEn: '16 Harh, Sambat 2082 (Solar Date · Lunar Harh Vadhi 6 on 17 Jun)',
     tithiRulePa: '੧੬ ਹਾੜ੍ਹ, ਸੰਮਤ ੨੦੮੨ (ਸੂਰਜੀ ਤਾਰੀਖ਼ · ਚੰਦਰ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੧੭ ਜੂਨ)',
+    calendarType: 'solar_parvishta',
+    puratanVariantNote: 'This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS); in Sambat 2082 the lunar Parkash Purab (Harh Vadhi 6) falls on 17 June 2025.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੧੬ ਹਾੜ੍ਹ (੧੬੫੨ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੧੭ ਜੂਨ ੨੦੨੫ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
   },
   {
     templateId: '2084-solar-parkash-guru-harkrishan-guru-har-rai-parivar',
@@ -124,6 +140,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2025-08-07',
     tithiRuleEn: '23 Sawan, Sambat 2082 (Solar Date · Lunar Sawan Vadhi 9 on 19 Jul)',
     tithiRulePa: '੨੩ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੨ (ਸੂਰਜੀ ਤਾਰੀਖ਼ · ਚੰਦਰ ਸਾਵਣ ਵਦੀ ੯ — ੧੯ ਜੁਲਾਈ)',
+    calendarType: 'solar_parvishta',
+    puratanVariantNote: 'This card marks the Puratan solar birth date on 23 Sawan (1713 Bikrami / 1656 CE OS); in Sambat 2082 the lunar Parkash Purab (Sawan Vadhi 9) falls on 19 July 2025.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੩ ਸਾਵਣ (੧੭੧੩ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਾਵਣ ਵਦੀ ੯ — ੧੯ ਜੁਲਾਈ ੨੦੨੫ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
   },
   {
     templateId: '2084-bhagat-bani-trilochan-beni-bhikhan-sadhna-parmanand-surdas',
@@ -155,7 +174,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     sambat: 2082,
     date: '2025-09-07',
     tithiRuleEn: 'Bhadon Puranmashi (22 Bhadon, Sambat 2082 · Guru Amar Das Ji Joti Jot)',
-    tithiRulePa: 'ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ (੨੨ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੨ · ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤ)',
+    tithiRulePa: 'ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ (੨੨ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੨ · ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤਿ)',
   },
   {
     templateId: '2084-guru-nanak-parivar-bebe-nanaki-mata-sulakhni-baba-lakhmi-das',
@@ -163,7 +182,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     sambat: 2082,
     date: '2025-09-16',
     tithiRuleEn: '31 Bhadon, Sambat 2082 (On Sri Guru Nanak Dev Ji Joti Jot)',
-    tithiRulePa: '੩੧ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੨ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤ ਦਿਹਾੜੇ)',
+    tithiRulePa: '੩੧ ਭਾਦੋਂ, ਸੰਮਤ ੨੦੮੨ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤਿ ਦਿਹਾੜੇ)',
   },
   {
     templateId: '2084-janam-baba-sri-chand-ji-bhai-kanhaiya-ji',
@@ -177,18 +196,20 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-saka-sri-panja-sahib',
     id: '2082-saka-sri-panja-sahib',
     sambat: 2082,
-    date: '2025-10-11',
-    tithiRuleEn: 'Katak Vadhi 5 (25 Assu, Sambat 2082)',
-    tithiRulePa: 'ਕੱਤਕ ਵਦੀ ੫ (੨੫ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੨)',
+    date: '2025-10-30',
+    tithiRuleEn: '30 October (14 Katak, Sambat 2082) · Saka 1922 CE (NS)',
+    tithiRulePa: '੩੦ ਅਕਤੂਬਰ (੧੪ ਕੱਤਕ, ਸੰਮਤ ੨੦੮੨) · ਸਾਕਾ ੧੯੨੨ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
     templateId: '2083-shaheedi-bhai-beant-singh-ji',
     id: '2082-shaheedi-bhai-beant-singh-ji',
     sambat: 2082,
-    date: '2025-10-12',
-    tithiRuleEn: 'Katak Vadhi 6 (26 Assu, Sambat 2082)',
-    tithiRulePa: 'ਕੱਤਕ ਵਦੀ ੬ (੨੬ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੨)',
+    date: '2025-10-31',
+    tithiRuleEn: '31 October (15 Katak, Sambat 2082) · 1984 CE (NS)',
+    tithiRulePa: '੩੧ ਅਕਤੂਬਰ (੧੫ ਕੱਤਕ, ਸੰਮਤ ੨੦੮੨) · ੧੯੮੪ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -243,9 +264,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-janam-dr-bhai-vir-singh-ji',
     id: '2082-janam-dr-bhai-vir-singh-ji',
     sambat: 2082,
-    date: '2025-11-16',
-    tithiRuleEn: 'Maghar Vadhi 12 (1 Maghar, Sambat 2082)',
-    tithiRulePa: 'ਮੱਘਰ ਵਦੀ ੧੨ (੧ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੨)',
+    date: '2025-12-05',
+    tithiRuleEn: '5 December (20 Maghar, Sambat 2082) · 1872 CE (NS)',
+    tithiRulePa: '੫ ਦਸੰਬਰ (੨੦ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੨) · ੧੮੭੨ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -341,9 +363,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-shaheedi-jathedar-gurdev-singh-kaunke',
     id: '2082-shaheedi-jathedar-gurdev-singh-kaunke',
     sambat: 2082,
-    date: '2025-12-13',
-    tithiRuleEn: 'Poh Vadhi 9 (28 Maghar, Sambat 2082)',
-    tithiRulePa: 'ਪੋਹ ਵਦੀ ੯ (੨੮ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੨)',
+    date: '2026-01-01',
+    tithiRuleEn: '1 January (17 Poh, Sambat 2082) · 1993 CE (NS)',
+    tithiRulePa: '੧ ਜਨਵਰੀ (੧੭ ਪੋਹ, ਸੰਮਤ ੨੦੮੨) · ੧੯੯੩ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -366,9 +389,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-shaheedi-bhai-satwant-singh-kehar-singh',
     id: '2082-shaheedi-bhai-satwant-singh-kehar-singh',
     sambat: 2082,
-    date: '2025-12-18',
-    tithiRuleEn: 'Poh Vadhi 14 (3 Poh, Sambat 2082)',
-    tithiRulePa: 'ਪੋਹ ਵਦੀ ੧੪ (੩ ਪੋਹ, ਸੰਮਤ ੨੦੮੨)',
+    date: '2026-01-06',
+    tithiRuleEn: '6 January (22 Poh, Sambat 2082) · 1989 CE (NS)',
+    tithiRulePa: '੬ ਜਨਵਰੀ (੨੨ ਪੋਹ, ਸੰਮਤ ੨੦੮੨) · ੧੯੮੯ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -439,9 +463,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-barsi-sant-attar-singh-mastuana',
     id: '2082-barsi-sant-attar-singh-mastuana',
     sambat: 2082,
-    date: '2026-01-13',
-    tithiRuleEn: 'Magh Vadhi 10 (29 Poh, Sambat 2082)',
-    tithiRulePa: 'ਮਾਘ ਵਦੀ ੧੦ (੨੯ ਪੋਹ, ਸੰਮਤ ੨੦੮੨)',
+    date: '2026-02-01',
+    tithiRuleEn: '19 Magh, Sambat 2082 (Mastuana Sahib, 1927 CE NS)',
+    tithiRulePa: '੧੯ ਮਾਘ, ਸੰਮਤ ੨੦੮੨ (ਮਸਤੂਆਣਾ ਸਾਹਿਬ, ੧੯੨੭ ਈ. NS)',
+    calendarType: 'solar_parvishta',
   },
   {
     templateId: '2083-janam-bibi-bhani-ji',
@@ -534,6 +559,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2026-06-30',
     tithiRuleEn: '16 Harh, Sambat 2083 (Solar Date · Lunar Harh Vadhi 6 on 6 Jul)',
     tithiRulePa: '੧੬ ਹਾੜ੍ਹ, ਸੰਮਤ ੨੦੮੩ (ਸੂਰਜੀ ਤਾਰੀਖ਼ · ਚੰਦਰ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੬ ਜੁਲਾਈ)',
+    calendarType: 'solar_parvishta',
+    puratanVariantNote: 'This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS); in Sambat 2083 (Adhik Jeth year), lunar Harh Vadhi 6 falls on 6 July 2026.',
+    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੧੬ ਹਾੜ੍ਹ (੧੬੫੨ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਚੰਦਰ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੬ ਜੁਲਾਈ ੨੦੨੬ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
   },
   {
     templateId: '2084-janam-bhai-daya-singh-ji-panj-pyare',
@@ -573,7 +601,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     sambat: 2083,
     date: '2026-09-26',
     tithiRuleEn: 'Bhadon Puranmashi (10 Assu, Sambat 2083 · Guru Amar Das Ji Joti Jot)',
-    tithiRulePa: 'ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ (੧੦ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੩ · ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤ)',
+    tithiRulePa: 'ਭਾਦੋਂ ਪੂਰਨਮਾਸ਼ੀ (੧੦ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੩ · ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਜੋਤੀ ਜੋਤਿ)',
   },
   {
     templateId: '2084-guru-nanak-parivar-bebe-nanaki-mata-sulakhni-baba-lakhmi-das',
@@ -581,7 +609,7 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     sambat: 2083,
     date: '2026-10-05',
     tithiRuleEn: '19 Assu, Sambat 2083 (On Sri Guru Nanak Dev Ji Joti Jot)',
-    tithiRulePa: '੧੯ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੩ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤ ਦਿਹਾੜੇ)',
+    tithiRulePa: '੧੯ ਅੱਸੂ, ਸੰਮਤ ੨੦੮੩ (ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਜੋਤੀ ਜੋਤਿ ਦਿਹਾੜੇ)',
   },
 
   // =========================================================================
@@ -608,18 +636,20 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-saka-sri-panja-sahib',
     id: '2084-saka-sri-panja-sahib',
     sambat: 2084,
-    date: '2027-10-20',
-    tithiRuleEn: 'Katak Vadhi 5 (3 Katak, Sambat 2084)',
-    tithiRulePa: 'ਕੱਤਕ ਵਦੀ ੫ (੩ ਕੱਤਕ, ਸੰਮਤ ੨੦੮੪)',
+    date: '2027-10-30',
+    tithiRuleEn: '30 October (13 Katak, Sambat 2084) · Saka 1922 CE (NS)',
+    tithiRulePa: '੩੦ ਅਕਤੂਬਰ (੧੩ ਕੱਤਕ, ਸੰਮਤ ੨੦੮੪) · ਸਾਕਾ ੧੯੨੨ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
     templateId: '2083-shaheedi-bhai-beant-singh-ji',
     id: '2084-shaheedi-bhai-beant-singh-ji',
     sambat: 2084,
-    date: '2027-10-21',
-    tithiRuleEn: 'Katak Vadhi 6 (4 Katak, Sambat 2084)',
-    tithiRulePa: 'ਕੱਤਕ ਵਦੀ ੬ (੪ ਕੱਤਕ, ਸੰਮਤ ੨੦੮੪)',
+    date: '2027-10-31',
+    tithiRuleEn: '31 October (14 Katak, Sambat 2084) · 1984 CE (NS)',
+    tithiRulePa: '੩੧ ਅਕਤੂਬਰ (੧੪ ਕੱਤਕ, ਸੰਮਤ ੨੦੮੪) · ੧੯੮੪ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -693,9 +723,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-janam-dr-bhai-vir-singh-ji',
     id: '2084-janam-dr-bhai-vir-singh-ji',
     sambat: 2084,
-    date: '2027-11-25',
-    tithiRuleEn: 'Maghar Vadhi 12 (9 Maghar, Sambat 2084)',
-    tithiRulePa: 'ਮੱਘਰ ਵਦੀ ੧੨ (੯ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੪)',
+    date: '2027-12-05',
+    tithiRuleEn: '5 December (19 Maghar, Sambat 2084) · 1872 CE (NS)',
+    tithiRulePa: '੫ ਦਸੰਬਰ (੧੯ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੪) · ੧੮੭੨ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -815,9 +846,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-shaheedi-jathedar-gurdev-singh-kaunke',
     id: '2084-shaheedi-jathedar-gurdev-singh-kaunke',
     sambat: 2084,
-    date: '2027-12-21',
-    tithiRuleEn: 'Poh Vadhi 9 (6 Poh, Sambat 2084)',
-    tithiRulePa: 'ਪੋਹ ਵਦੀ ੯ (੬ ਪੋਹ, ਸੰਮਤ ੨੦੮੪)',
+    date: '2028-01-01',
+    tithiRuleEn: '1 January (17 Poh, Sambat 2084) · 1993 CE (NS)',
+    tithiRulePa: '੧ ਜਨਵਰੀ (੧੭ ਪੋਹ, ਸੰਮਤ ੨੦੮੪) · ੧੯੯੩ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -848,9 +880,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-shaheedi-bhai-satwant-singh-kehar-singh',
     id: '2084-shaheedi-bhai-satwant-singh-kehar-singh',
     sambat: 2084,
-    date: '2027-12-26',
-    tithiRuleEn: 'Poh Vadhi 14 (11 Poh, Sambat 2084)',
-    tithiRulePa: 'ਪੋਹ ਵਦੀ ੧੪ (੧੧ ਪੋਹ, ਸੰਮਤ ੨੦੮੪)',
+    date: '2028-01-06',
+    tithiRuleEn: '6 January (22 Poh, Sambat 2084) · 1989 CE (NS)',
+    tithiRulePa: '੬ ਜਨਵਰੀ (੨੨ ਪੋਹ, ਸੰਮਤ ੨੦੮੪) · ੧੯੮੯ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -897,9 +930,10 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-barsi-sant-attar-singh-mastuana',
     id: '2084-barsi-sant-attar-singh-mastuana',
     sambat: 2084,
-    date: '2028-01-21',
-    tithiRuleEn: 'Magh Vadhi 10 (7 Magh, Sambat 2084)',
-    tithiRulePa: 'ਮਾਘ ਵਦੀ ੧੦ (੭ ਮਾਘ, ਸੰਮਤ ੨੦੮੪)',
+    date: '2028-02-02',
+    tithiRuleEn: '19 Magh, Sambat 2084 (Mastuana Sahib, 1927 CE NS)',
+    tithiRulePa: '੧੯ ਮਾਘ, ਸੰਮਤ ੨੦੮੪ (ਮਸਤੂਆਣਾ ਸਾਹਿਬ, ੧੯੨੭ ਈ. NS)',
+    calendarType: 'solar_parvishta',
   },
   {
     templateId: '2083-janam-bibi-bhani-ji',
@@ -914,8 +948,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     id: '2084-janam-baba-deep-singh-ji',
     sambat: 2084,
     date: '2028-01-28',
-    tithiRuleEn: '14 Magh, Sambat 2084 (Pahuwind, 1738 Bikrami)',
+    tithiRuleEn: '14 Magh, Sambat 2084 (Pahuwind, 1738 Bikrami / 1682 CE OS)',
     tithiRulePa: '੧੪ ਮਾਘ, ਸੰਮਤ ੨੦੮੪ (ਪਹੂਵਿੰਡ, ੧੭੩੮ ਬਿਕ੍ਰਮੀ)',
+    calendarType: 'solar_parvishta',
     subGroups: ['gursikh'],
   },
   {
@@ -948,8 +983,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     id: '2084-saka-sri-nankana-sahib',
     sambat: 2084,
     date: '2028-02-21',
-    tithiRuleEn: '9 Phagun, Sambat 2084 (21 Feb 1921)',
-    tithiRulePa: '੯ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੪ (੨੧ ਫ਼ਰਵਰੀ ੧੯੨੧)',
+    tithiRuleEn: '21 February (9 Phagun, Sambat 2084) · Saka 1921 CE (NS)',
+    tithiRulePa: '੨੧ ਫ਼ਰਵਰੀ (੯ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੪) · ਸਾਕਾ ੧੯੨੧ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
     subGroups: ['gursikh'],
   },
   {
@@ -957,8 +993,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     id: '2084-delhi-fateh-baba-baghel-singh-jassa-singh-ahluwalia',
     sambat: 2084,
     date: '2028-03-11',
-    tithiRuleEn: '28 Phagun, Sambat 2084 (11 March 1783 / Sambat 1839)',
-    tithiRulePa: '੨੮ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੪ (੧੧ ਮਾਰਚ ੧੭੮੩ / ਸੰਮਤ ੧੮੩੯)',
+    tithiRuleEn: '11 March (28 Phagun, Sambat 2084) · 1783 CE (NS)',
+    tithiRulePa: '੧੧ ਮਾਰਚ (੨੮ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੪) · ੧੭੮੩ ਈ. (NS)',
+    calendarType: 'modern_gregorian',
   },
 ];
 
@@ -1005,6 +1042,9 @@ export function buildParityBackfillEvents(
       sambat: spec.sambat,
       category: spec.category ?? template.category,
       subGroups: spec.subGroups ?? template.subGroups,
+      calendarType: spec.calendarType ?? template.calendarType,
+      puratanVariantNote: spec.puratanVariantNote ?? template.puratanVariantNote,
+      puratanVariantNotePa: spec.puratanVariantNotePa ?? template.puratanVariantNotePa,
       tithiRuleEn: spec.tithiRuleEn,
       tithiRulePa: spec.tithiRulePa,
       summaryEn: monthHint ? summaryEn : summaryEn,

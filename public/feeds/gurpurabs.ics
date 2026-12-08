@@ -1,0 +1,2098 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tatkhalsa Foundation//Tat Khalsa Puratan Jantri//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tat Khalsa Puratan Jantri (Sambat 2082–2084)
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:sangrand-2082-chet-2025-03-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250314
+DTEND;VALUE=DATE:20250315
+SUMMARY:Chet Sangrand · 1 Chet\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 133). Sankranti (Sri Anandpur Sahib IST): 12:24 PM\, 14 Mar. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-03-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250314
+DTEND;VALUE=DATE:20250315
+SUMMARY:Phagun Puranmashi (1 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Sudhi 15 (Puranmashi). Solar Date: 1 Chet\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 12:26 PM\, 14 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-03-29@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250329
+DTEND;VALUE=DATE:20250330
+SUMMARY:Chet Masya (16 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Chet Vadhi 15 (Masya). Solar Date: 16 Chet\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 04:29 PM\, 29 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-angad-dev-gurgaddi-guru-amar-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250401
+DTEND;VALUE=DATE:20250402
+SUMMARY:Joti Jot Sri Guru Angad Dev Ji & Gurgaddi Sri Guru Amar Das Ji
+DESCRIPTION:19 Chet 2082 · Chet Sudhi 4 (19 Chet\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 02:34 AM\, 2 Apr\nJoti Jot of Second Patshah Sri Guru Angad Dev Ji and Gurgaddi Tilak of Third Patshah Sri Guru Amar Das Ji at Sri Khadur Sahib (Chet Sudhi 4\, 1609 Bikrami / 1552 CE OS).\nSources: Sri Gur Pratap Suraj Granth & Mehma Prakash (Chet Sudhi 4\, Sambat 1609 Bikrami (1552 CE OS) · Khadur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-hargobind-gurgaddi-guru-har-rai@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250402
+DTEND;VALUE=DATE:20250403
+SUMMARY:Joti Jot Sri Guru Hargobind Sahib Ji & Gurgaddi Sri Guru Har Rai Ji
+DESCRIPTION:20 Chet 2082 · Chet Sudhi 5 (20 Chet\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 11:52 PM\, 2 Apr\nJoti Jot of Sixth Patshah Sri Guru Hargobind Sahib Ji and Gurgaddi of Seventh Patshah Sri Guru Har Rai Sahib Ji at Sri Kiratpur Sahib (Chet Sudhi 5\, 1701 Bikrami / 1644 CE OS).\nPuratan Variant: Observed on Puratan lunar Chet Sudhi 5 (1701 Bikrami / 1644 CE OS) at Sri Kiratpur Sahib\; alternate chronicle traditions record Chet Sudhi 6 or Chet Sudhi 10 (6 Chet).\nSources: Bhatt Vahi Talaunda & Gurbilas Patshahi 6 (Chet Sudhi 5\, Sambat 1701 Bikrami (1644 CE OS) · Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-solar-parkash-guru-tegh-bahadur-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250407
+DTEND;VALUE=DATE:20250408
+SUMMARY:Solar Parkash Date — Sri Guru Tegh Bahadur Sahib Ji (25 Chet · Guru Hargobind Sahib Parivar)
+DESCRIPTION:25 Chet 2082 · 25 Chet\, Sambat 2082 (Solar Date · Lunar Vaisakh Vadhi 5 on 18 Apr)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (25 Chet\, Sambat 1678) of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (youngest Sahibzada of Sri Guru Hargobind Sahib Ji & Mata Nanaki Ji) at Guru Ke Mahal\, Sri Amritsar Sahib.\nPuratan Variant: This card marks the Puratan solar birth remembrance on 25 Chet (1678 Bikrami / 1621 CE OS). In Sambat 2082\, the lunar Parkash Purab (Vaisakh Vadhi 5) falls on 18 April 2025.\nSources: Bhatt Vahi Talauda (Vaisakh Vadhi 5 / 25 Chet\, Sambat 1678 · Guru Ke Mahal\, Amritsar)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-arjan-dev-sahibzada-jujhar@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250409
+DTEND;VALUE=DATE:20250410
+SUMMARY:Parkash — Sri Guru Arjan Dev Ji (27 Chet) & Sahibzada Baba Jujhar Singh Ji
+DESCRIPTION:27 Chet 2082 · 27 Chet\, Sambat 2082 (Solar Date · Lunar Vaisakh Vadhi 7 on 20 Apr)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nSolar Parkash commemoration of Fifth Patshah Sri Guru Arjan Dev Ji (27 Chet 1620 Bikrami / 1563 CE OS) and Sahibzada Baba Jujhar Singh Ji (1748 Bikrami / 1691 CE OS).\nPuratan Variant: Primary lunar Parkash Purab of Sri Guru Arjan Dev Ji falls on Vaisakh Vadhi 7 (20 April 2025)\; 27 Chet marks the solar Bikrami remembrance alongside Sahibzada Baba Jujhar Singh Ji.\nSources: Sri Gur Pratap Suraj Granth (Raas 2\, Ansu 26 · Parkash of Sri Guru Arjan Dev Ji at Goindwal Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-harkrishan-gurgaddi-guru-tegh-bahadur@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250411
+DTEND;VALUE=DATE:20250412
+SUMMARY:Joti Jot Sri Guru Harkrishan Sahib Ji & Gurgaddi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:29 Chet 2082 · Chet Sudhi 14 (29 Chet\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 03:24 AM\, 12 Apr\nJoti Jot of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Delhi ("Baba Bakale") and Gurgaddi of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (Chet Sudhi 14\, 1721 Bikrami / 1664 CE OS).\nSources: Bhatt Vahi Talauda & Sri Gur Pratap Suraj Granth (Chet Sudhi 14\, Sambat 1721 Bikrami (1664 CE OS) · Delhi & Baba Bakala Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-04-12@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250412
+DTEND;VALUE=DATE:20250413
+SUMMARY:Chet Puranmashi (30 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Chet Sudhi 15 (Puranmashi). Solar Date: 30 Chet\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 05:54 AM\, 13 Apr\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-vaisakh-2025-04-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250414
+DTEND;VALUE=DATE:20250415
+SUMMARY:Vaisakh Sangrand · 1 Vaisakh\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 133). Sankranti (Sri Anandpur Sahib IST): 08:46 PM\, 13 Apr. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-tegh-bahadur@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250418
+DTEND;VALUE=DATE:20250419
+SUMMARY:Parkash Purab — Sri Guru Tegh Bahadur Sahib Ji
+DESCRIPTION:5 Vaisakh 2082 · Vaisakh Vadhi 5 (5 Vaisakh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 05:10 PM\, 18 Apr\nPuratan lunar Parkash Purab of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (Vaisakh Vadhi 5\, 1678 Bikrami / 1621 CE OS at Guru Ke Mahal\, Sri Amritsar Sahib).\nPuratan Variant: Observed primarily on Puratan lunar Vaisakh Vadhi 5 (1678 Bikrami / 1621 CE OS)\; traditional solar remembrance also occurs on 25 Chet.\nSources: Bhatt Vahi Talauda (Pargana Jind) (Vaisakh Vadhi 5\, Sambat 1678 Bikrami · Guru Ke Mahal\, Amritsar)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-arjan-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250420
+DTEND;VALUE=DATE:20250421
+SUMMARY:Parkash Purab — Sri Guru Arjan Dev Ji (Goindwal Sahib)
+DESCRIPTION:7 Vaisakh 2082 · Vaisakh Vadhi 7 (7 Vaisakh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 07:03 PM\, 20 Apr\nPuratan lunar Parkash Purab of Fifth Patshah Sri Guru Arjan Dev Ji (Vaisakh Vadhi 7\, 1620 Bikrami / 1563 CE OS at Sri Goindwal Sahib).\nPuratan Variant: Observed on Puratan lunar Vaisakh Vadhi 7 (1620 Bikrami / 1563 CE OS)\; solar 27 Chet tradition is also marked separately.\nSources: Sri Gur Pratap Suraj Granth (Raas 2\, Ansu 26 · Vaisakh Vadhi 7\, Sambat 1620 Bikrami at Goindwal Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-04-27@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250427
+DTEND;VALUE=DATE:20250428
+SUMMARY:Vaisakh Masya (14 Vaisakh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Vaisakh Vadhi 15 (Masya). Solar Date: 14 Vaisakh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 01:03 AM\, 28 Apr\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-angad-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250428
+DTEND;VALUE=DATE:20250429
+SUMMARY:Parkash Purab — Sri Guru Angad Dev Ji & Mata Khivi Ji Parivar
+DESCRIPTION:15 Vaisakh 2082 · Vaisakh Sudhi 1 (15 Vaisakh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 09:13 PM\, 28 Apr\nParkash Purab of Second Patshah Sri Guru Angad Dev Ji (Matte Di Sarai\, 1561 Bikrami) and commemoration of Mata Khivi Ji\, Baba Dasu\, Baba Datu\, Bibi Amro & Bibi Anokhi Ji.\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 967 · Balwand Khivi Nek Jan)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-amar-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250511
+DTEND;VALUE=DATE:20250512
+SUMMARY:Parkash Purab — Sri Guru Amar Das Ji & Mata Mansa Devi Parivar
+DESCRIPTION:28 Vaisakh 2082 · Vaisakh Sudhi 14 (28 Vaisakh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 08:04 PM\, 11 May\nParkash Purab of Third Patshah Sri Guru Amar Das Ji (Basarke Gillan\, 1536 Bikrami)\, with remembrance of Mata Mansa Devi Ji\, Baba Mohan\, Baba Mohri\, Bibi Dani & Bibi Bhani Ji.\nSources: Sri Guru Granth Sahib Ji (Raag Ramkali — Anand Sahib) (Ang 917 · Anand Bhaia Meri Maye)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-05-12@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250512
+DTEND;VALUE=DATE:20250513
+SUMMARY:Vaisakh Puranmashi (29 Vaisakh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Vaisakh Sudhi 15 (Puranmashi). Solar Date: 29 Vaisakh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 10:28 PM\, 12 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-jeth-2025-05-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250515
+DTEND;VALUE=DATE:20250516
+SUMMARY:Jeth Sangrand · 1 Jeth\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 11:55 PM\, 14 May. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-05-27@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250527
+DTEND;VALUE=DATE:20250528
+SUMMARY:Jeth Masya (13 Jeth)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Vadhi 15 (Masya). Solar Date: 13 Jeth\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 08:34 AM\, 27 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-gurgaddi-guru-hargobind-sahib@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250527
+DTEND;VALUE=DATE:20250528
+SUMMARY:Gurgaddi Divas — Sri Guru Hargobind Sahib Ji (Miri-Piri Tilak)
+DESCRIPTION:13 Jeth 2082 · Jeth Sudhi 1 (Kshaya Tithi · 13 Jeth\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 08:34 AM\, 27 May\nBestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Sudhi 1 / 28 Jeth\, 1663 Bikrami / 1606 CE OS).\nSources: Gurbilas Patshahi 6 & Sri Gur Pratap Suraj Granth (Jeth Sudhi 1 (28 Jeth)\, Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-06-11@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250611
+DTEND;VALUE=DATE:20250612
+SUMMARY:Jeth Puranmashi (28 Jeth)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Sudhi 15 (Puranmashi). Solar Date: 28 Jeth\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 01:15 PM\, 11 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-harh-2025-06-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250615
+DTEND;VALUE=DATE:20250616
+SUMMARY:Harh Sangrand · 1 Harh\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 12:00 AM\, 15 Jun. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-hargobind@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250617
+DTEND;VALUE=DATE:20250618
+SUMMARY:Parkash Purab — Sri Guru Hargobind Sahib Ji (Miri-Piri Patshah)
+DESCRIPTION:3 Harh 2082 · Harh Vadhi 6 (3 Harh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 02:49 PM\, 17 Jun\nPuratan lunar Parkash Purab of Sixth Patshah Sri Guru Hargobind Sahib Ji (Harh Vadhi 6\, 1652 Bikrami at Guru Ki Wadali) with Mata Ganga Ji heritage.\nSources: Gurbilas Patshahi 6 (Adhyai 2 · Parkash of Sri Guru Hargobind Sahib Ji at Wadali)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-06-25@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250625
+DTEND;VALUE=DATE:20250626
+SUMMARY:Harh Masya (11 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Vadhi 15 (Masya). Solar Date: 11 Harh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 04:03 PM\, 25 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-solar-parkash-guru-hargobind-mata-ganga-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250630
+DTEND;VALUE=DATE:20250701
+SUMMARY:Solar Parkash Date — Sri Guru Hargobind Sahib Ji & Mata Ganga Ji Heritage (16 Harh)
+DESCRIPTION:16 Harh 2082 · 16 Harh\, Sambat 2082 (Solar Date · Lunar Harh Vadhi 6 on 17 Jun)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (16 Harh) of Sixth Patshah Sri Guru Hargobind Sahib Ji at Wadali Guru\, honoring Sri Guru Arjan Dev Ji and Mata Ganga Ji’s Guru Ghar.\nPuratan Variant: This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS)\; in Sambat 2082 the lunar Parkash Purab (Harh Vadhi 6) falls on 17 June 2025.\nSources: Sri Guru Granth Sahib Ji (Ang 396 · Raag Asa Mahalla 5 (Birth of Sri Guru Hargobind Sahib Ji))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-07-10@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250710
+DTEND;VALUE=DATE:20250711
+SUMMARY:Harh Puranmashi (26 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Sudhi 15 (Puranmashi). Solar Date: 26 Harh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 02:08 AM\, 11 Jul\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-sawan-2025-07-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250716
+DTEND;VALUE=DATE:20250717
+SUMMARY:Sawan Sangrand · 1 Sawan\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 10:51 AM\, 16 Jul. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-harkrishan@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250719
+DTEND;VALUE=DATE:20250720
+SUMMARY:Parkash Purab — Sri Guru Harkrishan Sahib Ji (Bala Pritam)
+DESCRIPTION:4 Sawan 2082 · Sawan Vadhi 9 (4 Sawan\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 02:44 PM\, 19 Jul\nPuratan lunar Parkash Purab of Eighth Patshah Sri Guru Harkrishan Sahib Ji (Sawan Vadhi 9\, 1713 Bikrami at Sri Kiratpur Sahib).\nSources: Sri Gur Pratap Suraj Granth (Raas 10\, Ansu 22 · Parkash of Sri Guru Harkrishan Sahib Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-07-24@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250724
+DTEND;VALUE=DATE:20250725
+SUMMARY:Sawan Masya (9 Sawan)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Sawan Vadhi 15 (Masya). Solar Date: 9 Sawan\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 12:42 AM\, 25 Jul\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-solar-parkash-guru-harkrishan-guru-har-rai-parivar@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250807
+DTEND;VALUE=DATE:20250808
+SUMMARY:Solar Parkash Date — Sri Guru Harkrishan Sahib Ji (23 Sawan · Guru Har Rai Sahib Parivar)
+DESCRIPTION:23 Sawan 2082 · 23 Sawan\, Sambat 2082 (Solar Date · Lunar Sawan Vadhi 9 on 19 Jul)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (23 Sawan\, Sambat 1713) of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Kiratpur Sahib\, honoring Guru Har Rai Sahib Ji’s Parivar (Mata Krishan Kaur Ji & historical note on elder brother Baba Ram Rai Ji).\nPuratan Variant: This card marks the Puratan solar birth date on 23 Sawan (1713 Bikrami / 1656 CE OS)\; in Sambat 2082 the lunar Parkash Purab (Sawan Vadhi 9) falls on 19 July 2025.\nSources: Bhatt Vahi & Sri Gur Pratap Suraj Granth (Raas 10 · Kiratpur Sahib Parivar (Sawan Vadhi 9 / 23 Sawan\, 1713))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-08-09@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250809
+DTEND;VALUE=DATE:20250810
+SUMMARY:Sawan Puranmashi (25 Sawan)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Sawan Sudhi 15 (Puranmashi). Solar Date: 25 Sawan\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 01:26 PM\, 9 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-bhadon-2025-08-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250817
+DTEND;VALUE=DATE:20250818
+SUMMARY:Bhadon Sangrand · 1 Bhadon\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 07:18 PM\, 16 Aug. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-08-23@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250823
+DTEND;VALUE=DATE:20250824
+SUMMARY:Bhadon Masya (7 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Bhadon Vadhi 15 (Masya). Solar Date: 7 Bhadon\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 11:37 AM\, 23 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-pehla-parkash-sggs@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250824
+DTEND;VALUE=DATE:20250825
+SUMMARY:Pehla Parkash Purab — Sri Guru Granth Sahib Ji (Sri Harmandir Sahib\, 1604)
+DESCRIPTION:8 Bhadon 2082 · Bhadon Sudhi 1 (8 Bhadon\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 11:50 AM\, 24 Aug\n421st anniversary of the First Installation of Adi Sri Guru Granth Sahib Ji at Sachkhand Sri Harmandir Sahib with Baba Budha Ji as First Granthi\, plus Bhagat & Satta-Balwand Bani.\nSources: Sri Guru Granth Sahib Ji (First Hukamnama — Raag Suhi Mahalla 5) (Ang 783 · Santa Ke Karaj Aap Khaloya)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-ram-das-gurgaddi-guru-arjan-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250826
+DTEND;VALUE=DATE:20250827
+SUMMARY:Joti Jot Sri Guru Ram Das Ji & Gurgaddi Sri Guru Arjan Dev Ji
+DESCRIPTION:10 Bhadon 2082 · Bhadon Sudhi 3 (10 Bhadon\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 01:56 PM\, 26 Aug\nJoti Jot of Fourth Patshah Sri Guru Ram Das Sahib Ji and Gurgaddi of Fifth Patshah Sri Guru Arjan Dev Ji at Sri Goindwal Sahib (Bhadon Sudhi 3\, 1638 Bikrami / 1581 CE OS).\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 966 · Bhadon Sudhi 3\, Sambat 1638 Bikrami (1581 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-09-07@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250907
+DTEND;VALUE=DATE:20250908
+SUMMARY:Bhadon Puranmashi (22 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Bhadon Sudhi 15 (Puranmashi). Solar Date: 22 Bhadon\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 11:40 PM\, 7 Sept\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-amar-das-gurgaddi-guru-ram-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250907
+DTEND;VALUE=DATE:20250908
+SUMMARY:Joti Jot Sri Guru Amar Das Ji & Gurgaddi Sri Guru Ram Das Ji
+DESCRIPTION:22 Bhadon 2082 · Bhadon Puranmashi (22 Bhadon\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 11:40 PM\, 7 Sept\nJoti Jot of Third Patshah Sri Guru Amar Das Ji and Gurgaddi of Fourth Patshah Sri Guru Ram Das Ji at Goindwal Sahib (Bhadon Puranmashi\, 1631 Bikrami / 1574 CE OS).\nSources: Sri Guru Granth Sahib Ji (Ramkali Sadd — Baba Sundar Ji) (Ang 923 · Bhadon Puranmashi\, Sambat 1631 Bikrami (1574 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-gurgaddi-guru-angad-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250912
+DTEND;VALUE=DATE:20250913
+SUMMARY:Gurgaddi Divas — Sri Guru Angad Dev Ji (Kartarpur Sahib)
+DESCRIPTION:27 Bhadon 2082 · Assu Vadhi 5 (27 Bhadon\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 10:00 AM\, 12 Sept\nBestowal of Gurgaddi upon Second Patshah Sri Guru Angad Dev Ji (Bhai Lehna Ji) by Sri Guru Nanak Dev Ji at Sri Kartarpur Sahib (Assu Vadhi 5\, 1596 Bikrami / 1539 CE OS).\nPuratan Variant: Observed on Assu Vadhi 5 (1596 Bikrami / 1539 CE OS) at Sri Kartarpur Sahib prior to Guru Nanak Dev Ji’s Joti Jot\; alternate chronicle traditions also note Harh Sudhi 10.\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 966 · Gurmukh Lehna Thapia · Assu Vadhi 5\, Sambat 1596 Bikrami)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-nanak-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250916
+DTEND;VALUE=DATE:20250917
+SUMMARY:Joti Jot — Sri Guru Nanak Dev Ji & Guru Nanak Parivar
+DESCRIPTION:31 Bhadon 2082 · Assu Vadhi 10 (31 Bhadon\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 12:23 AM\, 17 Sept\nPuratan Joti Jot commemoration of First Patshah Sri Guru Nanak Dev Ji at Sri Kartarpur Sahib (Assu Vadhi 10\, 1596 Bikrami / 1539 CE OS)\, honoring Bebe Nanaki\, Mata Sulakhni & Baba Lakhmi Das Ji.\nPuratan Variant: Puratan Janamsakhi\, Mehma Prakash\, and Kartarpur Sahib maryada observe Assu Vadhi 10 (1596 Bikrami / 1539 CE OS)\; some later chronicles record Assu Sudhi 10.\nSources: Puratan Janamsakhi & Mehma Prakash (Assu Vadhi 10\, Sambat 1596 Bikrami · Sri Kartarpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-assu-2025-09-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250917
+DTEND;VALUE=DATE:20250918
+SUMMARY:Assu Sangrand · 1 Assu\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 07:20 PM\, 16 Sept. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-09-21@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20250921
+DTEND;VALUE=DATE:20250922
+SUMMARY:Assu Masya (5 Assu)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Assu Vadhi 15 (Masya). Solar Date: 5 Assu\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 01:25 AM\, 22 Sept\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-10-07@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251007
+DTEND;VALUE=DATE:20251008
+SUMMARY:Assu Puranmashi (21 Assu)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Assu Sudhi 15 (Puranmashi). Solar Date: 21 Assu\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 09:19 AM\, 7 Oct\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-ram-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251008
+DTEND;VALUE=DATE:20251009
+SUMMARY:Parkash Purab — Sri Guru Ram Das Sahib Ji
+DESCRIPTION:22 Assu 2082 · Katak Vadhi 2 (22 Assu\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 02:24 AM\, 9 Oct\nPuratan lunar Parkash Purab of Fourth Patshah Sri Guru Ram Das Sahib Ji\, founder of Sri Amritsar Sahib (Katak Vadhi 2\, 1591 Bikrami).\nSources: Sri Guru Granth Sahib Ji (Swaiye Mahalle Chauthe Ke) (Ang 1398 · Dhan Dhan Ram Das Gur)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-har-rai-gurgaddi-guru-harkrishan@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251015
+DTEND;VALUE=DATE:20251016
+SUMMARY:Joti Jot Sri Guru Har Rai Sahib Ji & Gurgaddi Sri Guru Harkrishan Ji
+DESCRIPTION:29 Assu 2082 · Katak Vadhi 9 (29 Assu\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 10:35 AM\, 15 Oct\nJoti Jot of Seventh Patshah Sri Guru Har Rai Sahib Ji and Gurgaddi of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Sri Kiratpur Sahib (Katak Vadhi 9\, 1718 Bikrami / 1661 CE OS).\nSources: Bhatt Vahi Talaunda & Sri Gur Pratap Suraj Granth (Katak Vadhi 9\, Sambat 1718 Bikrami (1661 CE OS) · Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-katak-2025-10-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251017
+DTEND;VALUE=DATE:20251018
+SUMMARY:Katak Sangrand · 1 Katak\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 07:25 AM\, 17 Oct. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-10-21@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251021
+DTEND;VALUE=DATE:20251022
+SUMMARY:Katak Masya (5 Katak)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Katak Vadhi 15 (Masya). Solar Date: 5 Katak\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 05:56 PM\, 21 Oct\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-gurgaddi-sggs-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251025
+DTEND;VALUE=DATE:20251026
+SUMMARY:Gurgaddi Divas — Sri Guru Granth Sahib Ji (Takhat Sri Hazur Sahib\, 1708)
+DESCRIPTION:9 Katak 2082 · Katak Sudhi 4 (9 Katak\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 03:49 AM\, 26 Oct\n317th anniversary of Eternal Guruship bestowed upon Sri Guru Granth Sahib Ji by Sri Guru Gobind Singh Ji at Nanded (Katak Sudhi 4\, 1765 Bikrami).\nPuratan Variant: Bhatt Vahi Talauda explicitly dates the Gurgaddi Tilak to Katak Sudhi 4\, Sambat 1765 (1708 CE OS)\; some chronicles group the Gurgaddi and Joti Jot sequence across Katak Sudhi 2–5.\nSources: Bhatt Vahi Talauda (Pargana Jind) (Katak Sudhi 4\, Sambat 1765 Bikrami · Nanded\, Godavari)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-joti-jot-guru-gobind-singh@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251026
+DTEND;VALUE=DATE:20251027
+SUMMARY:Joti Jot — Sri Guru Gobind Singh Sahib Ji (Sri Hazur Sahib)
+DESCRIPTION:10 Katak 2082 · Katak Sudhi 5 (10 Katak\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 06:06 AM\, 27 Oct\nJoti Jot commemoration of Tenth Patshah Sri Guru Gobind Singh Sahib Ji at Takhat Sachkhand Sri Hazur Sahib\, Nanded (Katak Sudhi 5\, 1765 Bikrami / 1708 CE OS).\nSources: Sri Gur Sobha (Kavi Sainapati) (Chapter 18 · Katak Sudhi 5\, Sambat 1765 Bikrami)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-mata-sahib-kaur-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251103
+DTEND;VALUE=DATE:20251104
+SUMMARY:Parkash Purab — Mata Sahib Kaur Ji (Mother of the Khalsa)
+DESCRIPTION:18 Katak 2082 · 18 Katak\, Sambat 2082\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nParkash Purab of Mata Sahib Kaur Ji (Rohtas\, 18 Katak\, Sambat 1738)\, revered eternally as the spiritual Mother of the Khalsa Panth.\nSources: Bhatt Vahi & Hukamnamas of Mata Sahib Kaur Ji (18 Katak\, Sambat 1738 · Rohtas & Delhi Hukamnama Archive)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-11-05@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251105
+DTEND;VALUE=DATE:20251106
+SUMMARY:Katak Puranmashi (20 Katak)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Katak Sudhi 15 (Puranmashi). Solar Date: 20 Katak\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 06:51 PM\, 5 Nov\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-nanak-dev-556@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251105
+DTEND;VALUE=DATE:20251106
+SUMMARY:556th Parkash Purab — Sri Guru Nanak Dev Ji
+DESCRIPTION:20 Katak 2082 · Katak Puranmashi (20 Katak\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 06:51 PM\, 5 Nov\n556th Puratan Katak Puranmashi Parkash Purab of First Patshah Sri Guru Nanak Dev Ji (Wednesday\, 5 November 2025 / 20 Katak\, Sambat 2082).\nPuratan Variant: Observed universally on Katak Puranmashi (Bhai Bala Janamsakhi\, Sri Nanak Prakash\, Sri Nankana Sahib & Sri Harmandir Sahib)\; Puratan Janamsakhi & Mehma Prakash record Vaisakh Sudhi 3 (1526 Bikrami / 1469 CE OS).\nSources: Bhai Gurdas Ji Vaaran (Vaar 1\, Pauri 27 · Satgur Nanak Pragatia Miti Dhund Jag Chanan Hoa) | Sri Nanak Prakash (Mahakavi Bhai Santokh Singh Ji) (Purbaradh\, Adhyai 2 · Katak Puranmashi Parkash at Talwandi Rai Bhoe)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-maghar-2025-11-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251116
+DTEND;VALUE=DATE:20251117
+SUMMARY:Maghar Sangrand · 1 Maghar\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 07:20 AM\, 16 Nov. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-11-20@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251120
+DTEND;VALUE=DATE:20251121
+SUMMARY:Maghar Masya (5 Maghar)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Maghar Vadhi 15 (Masya). Solar Date: 5 Maghar\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 12:18 PM\, 20 Nov\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-gurgaddi-guru-gobind-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251123
+DTEND;VALUE=DATE:20251124
+SUMMARY:Gurgaddi Divas — Sri Guru Gobind Singh Ji
+DESCRIPTION:8 Maghar 2082 · Maghar Sudhi 3 (8 Maghar\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 07:26 PM\, 23 Nov\nBestowal of Gurgaddi upon the Tenth Patshah Sri Guru Gobind Singh Ji at Chak Nanaki (Sri Anandpur Sahib) following the departure of Sri Guru Tegh Bahadur Ji for Delhi (1732 Bikrami).\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 12\, Ansu 49–55 · Gurgaddi Tilak at Sri Anandpur Sahib (1732 Bikrami)) | Sri Dasam Granth Sahib Ji (Bachitar Natak) (Adhyay 5\, Chhand 16 · Ascension to the Sovereign Guruship)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-janam-sahibzada-baba-zorawar-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251130
+DTEND;VALUE=DATE:20251201
+SUMMARY:Parkash Purab — Sahibzada Baba Zorawar Singh Ji
+DESCRIPTION:15 Maghar 2082 · 15 Maghar\, Sambat 2082\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nBirth anniversary of third Sahibzada Baba Zorawar Singh Ji at Sri Anandpur Sahib (Sambat 1753 Bikrami).\nSources: Bhatt Vahi Talauda & Guru Kian Sakhian (Maghar\, Sambat 1753 · Sri Anandpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-janam-baba-atal-sahib-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251203
+DTEND;VALUE=DATE:20251204
+SUMMARY:Janam Divas — Baba Atal Rai Sahib Ji
+DESCRIPTION:18 Maghar 2082 · Maghar Sudhi 13 (18 Maghar\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 12:27 PM\, 3 Dec\nBirth commemoration of Baba Atal Rai Ji (1676 Bikrami)\, luminous son of Sri Guru Hargobind Sahib Ji and Mata Nanaki Ji\, honored by the nine-story Gurdwara Baba Atal Sahib.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 6\, Ansu 38–42 · Janam & Spiritual Glory of Baba Atal Rai Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2025-12-04@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251204
+DTEND;VALUE=DATE:20251205
+SUMMARY:Maghar Puranmashi (19 Maghar)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Maghar Sudhi 15 (Puranmashi). Solar Date: 19 Maghar\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 04:45 AM\, 5 Dec\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-janam-sahibzada-baba-fateh-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251214
+DTEND;VALUE=DATE:20251215
+SUMMARY:Parkash Purab — Sahibzada Baba Fateh Singh Ji
+DESCRIPTION:29 Maghar 2082 · 29 Maghar\, Sambat 2082 (11 Phagun alternate tradition noted)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nCommemorating the birth of youngest Sahibzada Baba Fateh Singh Ji at Sri Anandpur Sahib (Sambat 1755 Bikrami)\, symbol of fearless Khalsa sovereignty.\nPuratan Variant: Bhatt Vahis & Guru Kian Sakhian record 29 Maghar (Sambat 1755 / 1698 CE OS)\; alternate sources note 11 Phagun\, Sambat 1755 (1699 CE OS).\nSources: Bhatt Vahi Multani Sindhi & Guru Kian Sakhian (Sambat 1755 · Sri Anandpur Sahib Birth Record)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-poh-2025-12-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251216
+DTEND;VALUE=DATE:20251217
+SUMMARY:Poh Sangrand · 1 Poh\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 10:03 PM\, 15 Dec. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2025-12-19@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251219
+DTEND;VALUE=DATE:20251220
+SUMMARY:Poh Masya (4 Poh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Poh Vadhi 15 (Masya). Solar Date: 4 Poh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 07:14 AM\, 20 Dec\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-gobind-singh@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20251227
+DTEND;VALUE=DATE:20251228
+SUMMARY:Parkash Purab — Sri Guru Gobind Singh Sahib Ji (Takhat Sri Patna Sahib)
+DESCRIPTION:12 Poh 2082 · Poh Sudhi 7 (12 Poh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 01:11 PM\, 27 Dec\nPuratan Poh Sudhi Saptami Parkash Purab of Tenth Patshah Sri Guru Gobind Singh Sahib Ji (Saturday\, 27 December 2025 / 12 Poh\, Sambat 2082).\nSources: Sri Dasam Granth Sahib Ji (Bachitar Natak) (Adhyai 7 · Tahin Prakash Hamara Bhayo\, Patna Shehar Bikhai Bhav Layo)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-01-03@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260103
+DTEND;VALUE=DATE:20260104
+SUMMARY:Poh Puranmashi (19 Poh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Poh Sudhi 15 (Puranmashi). Solar Date: 19 Poh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 03:34 PM\, 3 Jan\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-magh-2026-01-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260114
+DTEND;VALUE=DATE:20260115
+SUMMARY:Magh Sangrand · 1 Magh\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 08:48 AM\, 14 Jan. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-01-18@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260118
+DTEND;VALUE=DATE:20260119
+SUMMARY:Magh Masya (5 Magh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Magh Vadhi 15 (Masya). Solar Date: 5 Magh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 01:23 AM\, 19 Jan\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2082-parkash-guru-har-rai@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260131
+DTEND;VALUE=DATE:20260201
+SUMMARY:Parkash Purab — Sri Guru Har Rai Sahib Ji
+DESCRIPTION:18 Magh 2082 · Magh Sudhi 13 (18 Magh\, Sambat 2082)\nTithi ends (Sri Anandpur Sahib IST): 08:27 AM\, 31 Jan\nPuratan lunar Parkash Purab of Seventh Patshah Sri Guru Har Rai Sahib Ji (Magh Sudhi 13\, 1686 Bikrami at Sri Kiratpur Sahib).\nSources: Sri Gur Pratap Suraj Granth (Raas 9\, Ansu 1 · Parkash at Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-02-01@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+SUMMARY:Magh Puranmashi (19 Magh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Magh Sudhi 15 (Puranmashi). Solar Date: 19 Magh\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 03:40 AM\, 2 Feb\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2082-phagun-2026-02-13@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260213
+DTEND;VALUE=DATE:20260214
+SUMMARY:Phagun Sangrand · 1 Phagun\, Sambat 2082
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 136). Sankranti (Sri Anandpur Sahib IST): 09:44 PM\, 12 Feb. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-02-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260217
+DTEND;VALUE=DATE:20260218
+SUMMARY:Phagun Masya (5 Phagun)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Vadhi 15 (Masya). Solar Date: 5 Phagun\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 05:33 PM\, 17 Feb\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-03-03@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:Phagun Puranmashi (19 Phagun)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Sudhi 15 (Puranmashi). Solar Date: 19 Phagun\, Sambat 2082. Tithi ends (Sri Anandpur Sahib IST): 05:09 PM\, 3 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-chet-2026-03-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260315
+SUMMARY:Chet Sangrand · 1 Chet\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 133). Sankranti (Sri Anandpur Sahib IST): 06:31 PM\, 14 Mar. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-03-19@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260319
+DTEND;VALUE=DATE:20260320
+SUMMARY:Chet Masya (6 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Chet Vadhi 15 (Masya). Solar Date: 6 Chet\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 06:55 AM\, 19 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-angad-dev-gurgaddi-guru-amar-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260322
+DTEND;VALUE=DATE:20260323
+SUMMARY:Joti Jot Sri Guru Angad Dev Ji & Gurgaddi Sri Guru Amar Das Ji
+DESCRIPTION:9 Chet 2083 · Chet Sudhi 4 (9 Chet\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 09:18 PM\, 22 Mar\nJoti Jot of Second Patshah Sri Guru Angad Dev Ji and Gurgaddi Tilak of Third Patshah Sri Guru Amar Das Ji at Sri Khadur Sahib (Chet Sudhi 4\, 1609 Bikrami / 1552 CE OS).\nSources: Sri Gur Pratap Suraj Granth & Mehma Prakash (Chet Sudhi 4\, Sambat 1609 Bikrami (1552 CE OS) · Khadur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-hargobind-gurgaddi-guru-har-rai@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260323
+DTEND;VALUE=DATE:20260324
+SUMMARY:Joti Jot Sri Guru Hargobind Sahib Ji & Gurgaddi Sri Guru Har Rai Ji
+DESCRIPTION:10 Chet 2083 · Chet Sudhi 5 (10 Chet\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 06:40 PM\, 23 Mar\nJoti Jot of Sixth Patshah Sri Guru Hargobind Sahib Ji and Gurgaddi of Seventh Patshah Sri Guru Har Rai Sahib Ji at Sri Kiratpur Sahib (Chet Sudhi 5\, 1701 Bikrami / 1644 CE OS).\nPuratan Variant: Observed on Puratan lunar Chet Sudhi 5 (1701 Bikrami / 1644 CE OS) at Sri Kiratpur Sahib\; alternate chronicle traditions record Chet Sudhi 6 or Chet Sudhi 10 (6 Chet).\nSources: Bhatt Vahi Talaunda & Gurbilas Patshahi 6 (Chet Sudhi 5\, Sambat 1701 Bikrami (1644 CE OS) · Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-harkrishan-gurgaddi-guru-tegh-bahadur@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260401
+DTEND;VALUE=DATE:20260402
+SUMMARY:Joti Jot Sri Guru Harkrishan Sahib Ji & Gurgaddi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:19 Chet 2083 · Chet Sudhi 14 (19 Chet\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 07:08 AM\, 1 Apr\nJoti Jot of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Delhi ("Baba Bakale") and Gurgaddi of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (Chet Sudhi 14\, 1721 Bikrami / 1664 CE OS).\nSources: Bhatt Vahi Talauda & Sri Gur Pratap Suraj Granth (Chet Sudhi 14\, Sambat 1721 Bikrami (1664 CE OS) · Delhi & Baba Bakala Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-04-02@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260402
+DTEND;VALUE=DATE:20260403
+SUMMARY:Chet Puranmashi (20 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Chet Sudhi 15 (Puranmashi). Solar Date: 20 Chet\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 07:44 AM\, 2 Apr\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-tegh-bahadur@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260407
+DTEND;VALUE=DATE:20260408
+SUMMARY:Parkash Purab — Sri Guru Tegh Bahadur Sahib Ji
+DESCRIPTION:25 Chet 2083 · Vaisakh Vadhi 5 · 25 Chet\, Sambat 2083 (Lunar & Solar Alignment)\nTithi ends (Sri Anandpur Sahib IST): 04:37 PM\, 7 Apr\nParkash Purab of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji — a rare Sambat 2083 alignment where lunar Vaisakh Vadhi 5 and solar 25 Chet coincide.\nPuratan Variant: In Sambat 2083\, lunar Vaisakh Vadhi 5 and solar 25 Chet align on the exact same day (7 April 2026).\nSources: Bhatt Vahi Talauda (Pargana Jind) (Vaisakh Vadhi 5\, Sambat 1678 Bikrami · Guru Ke Mahal\, Amritsar)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-arjan-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260410
+SUMMARY:Parkash Purab — Sri Guru Arjan Dev Ji & Sahibzada Baba Jujhar Singh Ji
+DESCRIPTION:27 Chet 2083 · Vaisakh Vadhi 7 · 27 Chet\, Sambat 2083 (Lunar & Solar Alignment)\nTithi ends (Sri Anandpur Sahib IST): 09:22 PM\, 9 Apr\nParkash Purab of Fifth Patshah Sri Guru Arjan Dev Ji (exact alignment of Vaisakh Vadhi 7 & 27 Chet) and Sahibzada Baba Jujhar Singh Ji.\nPuratan Variant: In Sambat 2083\, lunar Vaisakh Vadhi 7 (1620 Bikrami / 1563 CE OS) and solar 27 Chet coincide on 9 April 2026.\nSources: Sri Gur Pratap Suraj Granth (Raas 2\, Ansu 26 · Parkash of Sri Guru Arjan Dev Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-janam-sahibzada-baba-jujhar-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260410
+SUMMARY:Parkash Purab — Sahibzada Baba Jujhar Singh Ji
+DESCRIPTION:27 Chet 2083 · 27 Chet\, Sambat 2083 (Chet / Vaisakh Sambat 1748)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nBirth anniversary of second Sahibzada Baba Jujhar Singh Ji at Sri Anandpur Sahib (Sambat 1748 Bikrami)\, who fought beside Baba Ajit Singh Ji at Sri Chamkaur Sahib.\nSources: Bhatt Vahi Talauda & Guru Kian Sakhian (Sambat 1748 · Sri Anandpur Sahib Birth Record)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-vaisakh-2026-04-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260414
+DTEND;VALUE=DATE:20260415
+SUMMARY:Vaisakh Sangrand · 1 Vaisakh\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 133). Sankranti (Sri Anandpur Sahib IST): 02:52 AM\, 14 Apr. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-04-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+SUMMARY:Vaisakh Masya (4 Vaisakh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Vaisakh Vadhi 15 (Masya). Solar Date: 4 Vaisakh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 05:24 PM\, 17 Apr\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-angad-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+SUMMARY:Parkash Purab — Sri Guru Angad Dev Ji & Mata Khivi Ji Parivar
+DESCRIPTION:5 Vaisakh 2083 · Vaisakh Sudhi 1 (5 Vaisakh\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 02:13 PM\, 18 Apr\nPuratan lunar Parkash Purab of Second Patshah Sri Guru Angad Dev Ji (Vaisakh Sudhi 1\, 1561 Bikrami) and Mata Khivi Ji heritage.\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 967 · Balwand Khivi Nek Jan)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-amar-das-nalwa@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260430
+DTEND;VALUE=DATE:20260501
+SUMMARY:Parkash Purab — Sri Guru Amar Das Ji & Shaheedi Sardar Hari Singh Nalwa
+DESCRIPTION:17 Vaisakh 2083 · Vaisakh Sudhi 14 (17 Vaisakh\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 09:15 PM\, 30 Apr\nPuratan lunar Parkash Purab of Third Patshah Sri Guru Amar Das Ji (Vaisakh Sudhi 14) and Shaheedi remembrance of Sardar Hari Singh Nalwa (17 Vaisakh).\nSources: Sri Guru Granth Sahib Ji (Raag Ramkali — Anand Sahib) (Ang 917 · Anand Bhaia Meri Maye)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-05-01@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Vaisakh Puranmashi (18 Vaisakh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Vaisakh Sudhi 15 (Puranmashi). Solar Date: 18 Vaisakh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 10:55 PM\, 1 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-jeth-2026-05-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260516
+SUMMARY:Jeth Sangrand · 1 Jeth\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 11:37 PM\, 14 May. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-05-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260517
+SUMMARY:Jeth Masya (2 Jeth)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Vadhi 15 (Masya). Solar Date: 2 Jeth\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 01:33 AM\, 17 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-05-31@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+SUMMARY:Jeth Puranmashi (17 Jeth)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Sudhi 15 (Puranmashi). Solar Date: 17 Jeth\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 02:17 PM\, 31 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-harh-2026-06-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Harh Sangrand · 1 Harh\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 06:07 AM\, 15 Jun. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-06-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Jeth Masya (1 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Vadhi 15 (Masya). Solar Date: 1 Harh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 08:26 AM\, 15 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-gurgaddi-guru-hargobind-sahib@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Gurgaddi Divas — Sri Guru Hargobind Sahib Ji (Miri-Piri Tilak)
+DESCRIPTION:1 Harh 2083 · Shuddh Jeth Sudhi 1 (Kshaya Tithi · 1 Harh\, Sambat 2083 · Adhik Jeth Year)\nTithi ends (Sri Anandpur Sahib IST): 08:26 AM\, 15 Jun\nBestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Sudhi 1 / 28 Jeth\, 1663 Bikrami / 1606 CE OS).\nSources: Gurbilas Patshahi 6 & Sri Gur Pratap Suraj Granth (Jeth Sudhi 1 (28 Jeth)\, Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-06-29@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260629
+DTEND;VALUE=DATE:20260630
+SUMMARY:Jeth Puranmashi (15 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Sudhi 15 (Puranmashi). Solar Date: 15 Harh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 05:28 AM\, 30 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-solar-parkash-guru-hargobind-mata-ganga-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:Solar Parkash Date — Sri Guru Hargobind Sahib Ji & Mata Ganga Ji Heritage (16 Harh)
+DESCRIPTION:16 Harh 2083 · 16 Harh\, Sambat 2083 (Solar Date · Lunar Harh Vadhi 6 on 6 Jul)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (16 Harh) of Sixth Patshah Sri Guru Hargobind Sahib Ji at Wadali Guru\, honoring Sri Guru Arjan Dev Ji and Mata Ganga Ji’s Guru Ghar.\nPuratan Variant: This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS)\; in Sambat 2083 (Adhik Jeth year)\, lunar Harh Vadhi 6 falls on 6 July 2026.\nSources: Sri Guru Granth Sahib Ji (Ang 396 · Raag Asa Mahalla 5 (Birth of Sri Guru Hargobind Sahib Ji))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-hargobind@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260706
+DTEND;VALUE=DATE:20260707
+SUMMARY:Parkash Purab — Sri Guru Hargobind Sahib Ji (Miri-Piri Patshah)
+DESCRIPTION:22 Harh 2083 · Harh Vadhi 6 (22 Harh\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 01:49 PM\, 6 Jul\nPuratan lunar Parkash Purab of Sixth Patshah Sri Guru Hargobind Sahib Ji (Harh Vadhi 6\, Sambat 2083).\nPuratan Variant: Observed on Puratan lunar Harh Vadhi 6 (1652 Bikrami / 1595 CE OS)\; traditional solar remembrance on 16 Harh is also noted.\nSources: Gurbilas Patshahi 6 (Adhyai 2 · Parkash of Sri Guru Hargobind Sahib Ji at Wadali)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-07-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:Harh Masya (30 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Vadhi 15 (Masya). Solar Date: 30 Harh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 03:15 PM\, 14 Jul\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-sawan-2026-07-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260716
+DTEND;VALUE=DATE:20260717
+SUMMARY:Sawan Sangrand · 1 Sawan\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 04:58 PM\, 16 Jul. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-07-29@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260729
+DTEND;VALUE=DATE:20260730
+SUMMARY:Harh Puranmashi (14 Sawan)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Sudhi 15 (Puranmashi). Solar Date: 14 Sawan\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 08:07 PM\, 29 Jul\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-harkrishan@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260807
+DTEND;VALUE=DATE:20260808
+SUMMARY:Parkash Purab — Sri Guru Harkrishan Sahib Ji (Bala Pritam)
+DESCRIPTION:23 Sawan 2083 · Sawan Vadhi 9 · 23 Sawan\, Sambat 2083 (Lunar & Solar Alignment)\nTithi ends (Sri Anandpur Sahib IST): 04:39 PM\, 7 Aug\nParkash Purab of Eighth Patshah Sri Guru Harkrishan Sahib Ji — exact alignment of lunar Sawan Vadhi 9 and solar 23 Sawan in Sambat 2083.\nPuratan Variant: In Sambat 2083\, lunar Sawan Vadhi 9 (1713 Bikrami / 1656 CE OS) and solar 23 Sawan coincide on 7 August 2026.\nSources: Sri Gur Pratap Suraj Granth (Raas 10\, Ansu 22 · Parkash of Sri Guru Harkrishan Sahib Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-08-12@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260812
+DTEND;VALUE=DATE:20260813
+SUMMARY:Sawan Masya (28 Sawan)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Sawan Vadhi 15 (Masya). Solar Date: 28 Sawan\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 11:08 PM\, 12 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-bhadon-2026-08-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260817
+DTEND;VALUE=DATE:20260818
+SUMMARY:Bhadon Sangrand · 1 Bhadon\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 01:25 AM\, 17 Aug. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-08-28@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Sawan Puranmashi (12 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Sawan Sudhi 15 (Puranmashi). Solar Date: 12 Bhadon\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 09:50 AM\, 28 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-09-11@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:Bhadon Masya (26 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Bhadon Vadhi 15 (Masya). Solar Date: 26 Bhadon\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 08:58 AM\, 11 Sept\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-pehla-parkash-sggs@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:Pehla Parkash Purab — Sri Guru Granth Sahib Ji (422nd Anniversary)
+DESCRIPTION:27 Bhadon 2083 · Bhadon Sudhi 1 (27 Bhadon\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 07:48 AM\, 12 Sept\n422nd anniversary of the First Installation of Adi Sri Guru Granth Sahib Ji at Sachkhand Sri Harmandir Sahib on Bhadon Sudhi 1.\nSources: Sri Guru Granth Sahib Ji (First Hukamnama — Raag Suhi Mahalla 5) (Ang 783 · Santa Ke Karaj Aap Khaloya)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-ram-das-gurgaddi-guru-arjan-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260914
+DTEND;VALUE=DATE:20260915
+SUMMARY:Joti Jot Sri Guru Ram Das Ji & Gurgaddi Sri Guru Arjan Dev Ji
+DESCRIPTION:29 Bhadon 2083 · Bhadon Sudhi 3 (29 Bhadon\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 07:08 AM\, 14 Sept\nJoti Jot of Fourth Patshah Sri Guru Ram Das Sahib Ji and Gurgaddi of Fifth Patshah Sri Guru Arjan Dev Ji at Sri Goindwal Sahib (Bhadon Sudhi 3\, 1638 Bikrami / 1581 CE OS).\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 966 · Bhadon Sudhi 3\, Sambat 1638 Bikrami (1581 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-assu-2026-09-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260917
+DTEND;VALUE=DATE:20260918
+SUMMARY:Assu Sangrand · 1 Assu\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 01:27 AM\, 17 Sept. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-09-26@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+SUMMARY:Bhadon Puranmashi (10 Assu)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Bhadon Sudhi 15 (Puranmashi). Solar Date: 10 Assu\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 10:20 PM\, 26 Sept\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-amar-das-gurgaddi-guru-ram-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+SUMMARY:Joti Jot Sri Guru Amar Das Ji & Gurgaddi Sri Guru Ram Das Ji
+DESCRIPTION:10 Assu 2083 · Bhadon Puranmashi (10 Assu\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 10:20 PM\, 26 Sept\nJoti Jot of Third Patshah Sri Guru Amar Das Ji and Gurgaddi of Fourth Patshah Sri Guru Ram Das Ji at Goindwal Sahib (Bhadon Puranmashi\, 1631 Bikrami / 1574 CE OS).\nSources: Sri Guru Granth Sahib Ji (Ramkali Sadd — Baba Sundar Ji) (Ang 923 · Bhadon Puranmashi\, Sambat 1631 Bikrami (1574 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-gurgaddi-guru-angad-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+SUMMARY:Gurgaddi Divas — Sri Guru Angad Dev Ji (Kartarpur Sahib)
+DESCRIPTION:15 Assu 2083 · Assu Vadhi 5 (15 Assu\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 12:37 PM\, 1 Oct\nBestowal of Gurgaddi upon Second Patshah Sri Guru Angad Dev Ji (Bhai Lehna Ji) by Sri Guru Nanak Dev Ji at Sri Kartarpur Sahib (Assu Vadhi 5\, 1596 Bikrami / 1539 CE OS).\nPuratan Variant: Observed on Assu Vadhi 5 (1596 Bikrami / 1539 CE OS) at Sri Kartarpur Sahib prior to Guru Nanak Dev Ji’s Joti Jot\; alternate chronicle traditions also note Harh Sudhi 10.\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 966 · Gurmukh Lehna Thapia · Assu Vadhi 5\, Sambat 1596 Bikrami)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-nanak-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261006
+SUMMARY:Joti Jot — Sri Guru Nanak Dev Ji & Guru Nanak Parivar
+DESCRIPTION:19 Assu 2083 · Assu Vadhi 10 (19 Assu\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 02:09 AM\, 6 Oct\nPuratan Joti Jot commemoration of First Patshah Sri Guru Nanak Dev Ji at Sri Kartarpur Sahib (Assu Vadhi 10\, 1596 Bikrami / 1539 CE OS).\nPuratan Variant: Puratan Janamsakhi\, Mehma Prakash\, and Kartarpur Sahib maryada observe Assu Vadhi 10 (1596 Bikrami / 1539 CE OS)\; some later chronicles record Assu Sudhi 10.\nSources: Puratan Janamsakhi & Mehma Prakash (Assu Vadhi 10\, Sambat 1596 Bikrami · Sri Kartarpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-10-10@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Assu Masya (24 Assu)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Assu Vadhi 15 (Masya). Solar Date: 24 Assu\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 09:21 PM\, 10 Oct\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-katak-2026-10-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Katak Sangrand · 1 Katak\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 01:32 PM\, 17 Oct. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-10-26@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261026
+DTEND;VALUE=DATE:20261027
+SUMMARY:Assu Puranmashi (10 Katak)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Assu Sudhi 15 (Puranmashi). Solar Date: 10 Katak\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 09:43 AM\, 26 Oct\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-ram-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261028
+SUMMARY:Parkash Purab — Sri Guru Ram Das Sahib Ji
+DESCRIPTION:11 Katak 2083 · Katak Vadhi 2 (Kshaya Tithi · 11 Katak\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 07:03 AM\, 27 Oct\nPuratan lunar Parkash Purab of Fourth Patshah Sri Guru Ram Das Sahib Ji\, founder of Sri Amritsar Sahib (Katak Vadhi 2\, 1591 Bikrami / 1534 CE OS).\nSources: Sri Guru Granth Sahib Ji (Swaiye Mahalle Chauthe Ke) (Ang 1398 · Dhan Dhan Ram Das Gur)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-har-rai-gurgaddi-guru-harkrishan@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:Joti Jot Sri Guru Har Rai Sahib Ji & Gurgaddi Sri Guru Harkrishan Ji
+DESCRIPTION:18 Katak 2083 · Katak Vadhi 9 (18 Katak\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 11:56 AM\, 3 Nov\nJoti Jot of Seventh Patshah Sri Guru Har Rai Sahib Ji and Gurgaddi of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Sri Kiratpur Sahib (Katak Vadhi 9\, 1718 Bikrami / 1661 CE OS).\nSources: Bhatt Vahi Talaunda & Sri Gur Pratap Suraj Granth (Katak Vadhi 9\, Sambat 1718 Bikrami (1661 CE OS) · Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-mata-sahib-kaur-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:Parkash Purab — Mata Sahib Kaur Ji (Mother of the Khalsa)
+DESCRIPTION:18 Katak 2083 · 18 Katak\, Sambat 2083\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nParkash Purab of Mata Sahib Kaur Ji (Rohtas\, 18 Katak\, Sambat 1738)\, revered eternally as the spiritual Mother of the Khalsa Panth.\nSources: Bhatt Vahi & Hukamnamas of Mata Sahib Kaur Ji (18 Katak\, Sambat 1738 · Rohtas & Delhi Hukamnama Archive)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-11-09@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:Katak Masya (24 Katak)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Katak Vadhi 15 (Masya). Solar Date: 24 Katak\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 12:33 PM\, 9 Nov\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-gurgaddi-sggs@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:Gurgaddi Divas — Sri Guru Granth Sahib Ji
+DESCRIPTION:28 Katak 2083 · Katak Sudhi 4 (Chauth)\nTithi ends (Sri Anandpur Sahib IST): 08:44 PM\, 13 Nov\nSri Guru Gobind Singh Ji bestowed eternal Guruship upon Sri Guru Granth Sahib Ji at Sri Hazur Sahib\, Nanded (1765 Bikrami).\nPuratan Variant: Bhatt Vahi Talauda explicitly dates the Gurgaddi Tilak to Katak Sudhi 4\, Sambat 1765 (1708 CE OS)\; some chronicles group the Gurgaddi and Joti Jot sequence across Katak Sudhi 2–5.\nSources: Bhatt Vahi Talauda (Pargana Jind) (Entry for Katak Sudhi 4\, Sambat 1765 Bikrami · Testimony of Narbud Singh Bhatt) | Rehatnama Bhai Prahlad Singh & Panth Prakash (Aagya Bhaee Akaal Kee — Eternal Guruship Colophon)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-joti-jot-guru-gobind-singh@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:Joti Jot Divas — Sri Guru Gobind Singh Ji
+DESCRIPTION:29 Katak 2083 · Katak Sudhi 5 (Panchmi)\nTithi ends (Sri Anandpur Sahib IST): 11:25 PM\, 14 Nov\nTenth Patshah merged into the Eternal Light at Sachkhand Sri Hazur Sahib\, Nanded on Katak Sudhi 5\, Sambat 1765 (1708 CE OS).\nSources: Sri Gur Sobha (Kavi Sainapati) (Adhyay 18 · Samat 1765 Katak Sudhi Panchmi Colophon) | Sri Gur Pratap Suraj Granth (Ayan 2\, Ansu 44 · Sachkhand Payana)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-maghar-2026-11-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:Maghar Sangrand · 1 Maghar\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 01:18 PM\, 16 Nov. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-janam-bhagat-namdev-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:Janam Divas — Shiromani Bhagat Namdev Ji
+DESCRIPTION:5 Maghar 2083 · Katak Sudhi 11 (Kshaya Tithi · 5 Maghar\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 07:17 AM\, 20 Nov\nBirth commemoration of Bhagat Namdev Ji (1270 CE)\, whose 61 luminous hymns are enshrined in Sri Guru Granth Sahib Ji.\nSources: Sri Guru Granth Sahib Ji (Ang 1164 · Raag Bhairao Bani Bhagat Namdev Ji) | Bhai Gurdas Ji — Vaaran (Vaar 10\, Pauri 1–9 · Devotion of Bhagat Namdev Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-11-24@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:Katak Puranmashi (9 Maghar)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Katak Sudhi 15 (Puranmashi). Solar Date: 9 Maghar\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 08:25 PM\, 24 Nov\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-nanak-dev-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:557th Parkash Purab — Sri Guru Nanak Dev Ji
+DESCRIPTION:9 Maghar 2083 · Katak Puranmashi (9 Maghar\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 08:25 PM\, 24 Nov\nSacred 557th Parkash Purab of Jagat Guru Sri Guru Nanak Dev Ji\, observed across the Panth on Katak Puranmashi (9 Maghar\, Sambat 2083).\nPuratan Variant: Observed universally on Katak Puranmashi (Bhai Bala Janamsakhi\, Sri Nanak Prakash\, Sri Nankana Sahib & Sri Harmandir Sahib)\; Puratan Janamsakhi & Mehma Prakash record Vaisakh Sudhi 3 (1526 Bikrami / 1469 CE OS).\nSources: Bhai Gurdas Ji — Vaaran (Vaar 1\, Pauri 27 · Advent of Satguru Nanak) | Sri Gur Pratap Suraj Granth (Nanak Prakash) (Purbaradh\, Adhyay 1 · Katak Puranmashi Tradition at Nankana Sahib) | Sri Guru Granth Sahib Ji (Ang 1389 · Swaiye Mahalle Pehle Ke (Bhatt Kal))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-janam-sahibzada-baba-zorawar-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Parkash Purab — Sahibzada Baba Zorawar Singh Ji
+DESCRIPTION:15 Maghar 2083 · 15 Maghar\, Sambat 2083\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nBirth anniversary of third Sahibzada Baba Zorawar Singh Ji at Sri Anandpur Sahib (Sambat 1753 Bikrami).\nSources: Bhatt Vahi Talauda & Guru Kian Sakhian (Maghar\, Sambat 1753 · Sri Anandpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2026-12-08@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Maghar Masya (23 Maghar)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Maghar Vadhi 15 (Masya). Solar Date: 23 Maghar\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 06:23 AM\, 9 Dec\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-gurgaddi-guru-gobind-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Gurgaddi Divas — Sri Guru Gobind Singh Ji
+DESCRIPTION:27 Maghar 2083 · Maghar Sudhi 3 (27 Maghar\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 02:08 PM\, 12 Dec\nBestowal of Gurgaddi upon the Tenth Patshah Sri Guru Gobind Singh Ji at Chak Nanaki (Sri Anandpur Sahib) following the departure of Sri Guru Tegh Bahadur Ji for Delhi (1732 Bikrami).\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 12\, Ansu 49–55 · Gurgaddi Tilak at Sri Anandpur Sahib (1732 Bikrami)) | Sri Dasam Granth Sahib Ji (Bachitar Natak) (Adhyay 5\, Chhand 16 · Ascension to the Sovereign Guruship)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-janam-sahibzada-baba-fateh-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Parkash Purab — Sahibzada Baba Fateh Singh Ji
+DESCRIPTION:29 Maghar 2083 · 29 Maghar\, Sambat 2083 (11 Phagun alternate tradition noted)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nCommemorating the birth of youngest Sahibzada Baba Fateh Singh Ji at Sri Anandpur Sahib (Sambat 1755 Bikrami)\, symbol of fearless Khalsa sovereignty.\nPuratan Variant: Bhatt Vahis & Guru Kian Sakhian record 29 Maghar (Sambat 1755 / 1698 CE OS)\; alternate sources note 11 Phagun\, Sambat 1755 (1699 CE OS).\nSources: Bhatt Vahi Multani Sindhi & Guru Kian Sakhian (Sambat 1755 · Sri Anandpur Sahib Birth Record)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-poh-2026-12-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Poh Sangrand · 1 Poh\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 03:54 AM\, 16 Dec. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-janam-baba-atal-sahib-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Janam Divas — Baba Atal Rai Sahib Ji
+DESCRIPTION:7 Poh 2083 · Maghar Sudhi 13 (7 Poh\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 02:25 PM\, 22 Dec\nBirth commemoration of Baba Atal Rai Ji (1676 Bikrami)\, luminous son of Sri Guru Hargobind Sahib Ji and Mata Nanaki Ji\, honored by the nine-story Gurdwara Baba Atal Sahib.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 6\, Ansu 38–42 · Janam & Spiritual Glory of Baba Atal Rai Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-12-23@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Maghar Puranmashi (8 Poh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Maghar Sudhi 15 (Puranmashi). Solar Date: 8 Poh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 07:00 AM\, 24 Dec\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-01-07@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Poh Masya (23 Poh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Poh Vadhi 15 (Masya). Solar Date: 23 Poh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 01:56 AM\, 8 Jan\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-magh-2027-01-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Magh Sangrand · 1 Magh\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 02:38 PM\, 14 Jan. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-gobind-singh@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Parkash Purab — Sri Guru Gobind Singh Ji
+DESCRIPTION:2 Magh 2083 · Poh Sudhi 7 (2 Magh\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 02:15 PM\, 15 Jan\nSacred Parkash Purab of Dashmesh Pita Sri Guru Gobind Singh Ji at Takht Sri Patna Sahib (Poh Sudhi 7\, 1723 Bikrami).\nSources: Sri Dasam Granth Sahib Ji (Bachitar Natak) (Adhyay 7 · Tahi Parkash Hamara Bhayo\, Patna Shehar Bikhai Bhav Layo) | Hukamnamas of Sri Guru Tegh Bahadur Ji & Bhatt Vahis (Patna Sangat Hukamnamas · Poh Sudhi Saptami 1723 Bikrami)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-01-22@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Poh Puranmashi (9 Magh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Poh Sudhi 15 (Puranmashi). Solar Date: 9 Magh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 05:48 PM\, 22 Jan\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-02-06@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Magh Masya (24 Magh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Magh Vadhi 15 (Masya). Solar Date: 24 Magh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 09:27 PM\, 6 Feb\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-janam-sahibzada-baba-ajit-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Parkash Purab — Sahibzada Baba Ajit Singh Ji
+DESCRIPTION:29 Magh 2083 · Magh Sudhi 5 (29 Magh\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 03:20 AM\, 12 Feb\nBirth commemoration of Eldest Sahibzada Baba Ajit Singh Ji (1743 Bikrami / 1687 CE) at Paonta Sahib\, unconquerable warrior of Garhi Chamkaur.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Rut 2\, Ansu 29 · Paonta Sahib Parkash of Sahibzada Baba Ajit Singh Ji) | Bhatt Vahi Talaunda (Magh 1743 Bikrami · Birth Record of Eldest Sahibzada)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2083-phagun-2027-02-13@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Phagun Sangrand · 1 Phagun\, Sambat 2083
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 136). Sankranti (Sri Anandpur Sahib IST): 03:39 AM\, 13 Feb. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2083-parkash-guru-har-rai@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Parkash Purab — Sri Guru Har Rai Sahib Ji
+DESCRIPTION:7 Phagun 2083 · Magh Sudhi 13 (7 Phagun\, Sambat 2083)\nTithi ends (Sri Anandpur Sahib IST): 11:15 AM\, 19 Feb\nParkash Purab of the Seventh Patshah\, embodiment of compassion\, ecological stewardship\, and Gurbani fidelity (Kiratpur Sahib\, 1686 Bikrami).\nSources: Sri Gur Pratap Suraj Granth (Raas 9\, Ansu 1 · Kiratpur Sahib Parkash & Dawaakhana Tradition)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-02-20@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Magh Puranmashi (8 Phagun)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Magh Sudhi 15 (Puranmashi). Solar Date: 8 Phagun\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 04:54 AM\, 21 Feb\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-03-08@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Phagun Masya (24 Phagun)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Vadhi 15 (Masya). Solar Date: 24 Phagun\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 03:01 PM\, 8 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-chet-2027-03-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Chet Sangrand · 1 Chet\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 133). Sankranti (Sri Anandpur Sahib IST): 12:30 AM\, 15 Mar. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-03-22@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Phagun Puranmashi (8 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Sudhi 15 (Puranmashi). Solar Date: 8 Chet\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 04:15 PM\, 22 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-04-06@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Chet Masya (23 Chet)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Chet Vadhi 15 (Masya). Solar Date: 23 Chet\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 05:22 AM\, 7 Apr\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-solar-parkash-guru-tegh-bahadur-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:Solar Parkash Date — Sri Guru Tegh Bahadur Sahib Ji (25 Chet · Guru Hargobind Sahib Parivar)
+DESCRIPTION:25 Chet 2084 · 25 Chet\, Sambat 2084 (Solar Date · Lunar Vaisakh Vadhi 5 on 25 Apr)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (25 Chet\, Sambat 1678) of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (youngest Sahibzada of Sri Guru Hargobind Sahib Ji & Mata Nanaki Ji) at Guru Ke Mahal\, Sri Amritsar Sahib.\nPuratan Variant: This card marks the Puratan solar birth remembrance on 25 Chet (1678 Bikrami / 1621 CE OS). The primary lunar Parkash Purab (Vaisakh Vadhi 5) falls on 25 April 2027 in Sambat 2084.\nSources: Bhatt Vahi Talauda (Vaisakh Vadhi 5 / 25 Chet\, Sambat 1678 · Guru Ke Mahal\, Amritsar)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-angad-dev-gurgaddi-guru-amar-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Joti Jot Sri Guru Angad Dev Ji & Gurgaddi Sri Guru Amar Das Ji
+DESCRIPTION:27 Chet 2084 · Chet Sudhi 4 (27 Chet\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 11:41 PM\, 10 Apr\nJoti Jot of Second Patshah Sri Guru Angad Dev Ji and Gurgaddi Tilak of Third Patshah Sri Guru Amar Das Ji at Sri Khadur Sahib (Chet Sudhi 4\, 1609 Bikrami / 1552 CE OS).\nSources: Sri Gur Pratap Suraj Granth & Mehma Prakash (Chet Sudhi 4\, Sambat 1609 Bikrami (1552 CE OS) · Khadur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-arjan-dev-ji-guru-ram-das-parivar@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Solar Parkash Date — Sri Guru Arjan Dev Ji (27 Chet · Guru Ram Das Ji Parivar)
+DESCRIPTION:27 Chet 2084 · 27 Chet\, Sambat 2084 (Solar Date · Lunar Vaisakh Vadhi 7 on 28 Apr)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (27 Chet) of Fifth Patshah Sri Guru Arjan Dev Ji at Goindwal Sahib\, youngest of Sri Guru Ram Das Ji and Bibi Bhani Ji’s three sons (alongside elder brothers Baba Prithi Chand and Baba Mahadev).\nPuratan Variant: This card marks the Puratan solar correspondence on 27 Chet (1620 Bikrami / 1563 CE OS). The primary lunar Parkash Purab (Vaisakh Vadhi 7) falls on 28 April 2027 (15 Vaisakh) in Sambat 2084.\nSources: Sri Gur Pratap Suraj Granth & Mahan Kosh (Raas 2 · Birth of Sri Guru Arjan Dev Ji (Vaisakh Vadhi 7\, 1620))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-janam-sahibzada-baba-jujhar-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Parkash Purab — Sahibzada Baba Jujhar Singh Ji
+DESCRIPTION:27 Chet 2084 · 27 Chet\, Sambat 2084 (Chet / Vaisakh Sambat 1748)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nBirth anniversary of second Sahibzada Baba Jujhar Singh Ji at Sri Anandpur Sahib (Sambat 1748 Bikrami)\, who fought beside Baba Ajit Singh Ji at Sri Chamkaur Sahib.\nSources: Bhatt Vahi Talauda & Guru Kian Sakhian (Sambat 1748 · Sri Anandpur Sahib Birth Record)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-hargobind-gurgaddi-guru-har-rai@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Joti Jot Sri Guru Hargobind Sahib Ji & Gurgaddi Sri Guru Har Rai Ji
+DESCRIPTION:28 Chet 2084 · Chet Sudhi 5 (28 Chet\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 09:41 PM\, 11 Apr\nJoti Jot of Sixth Patshah Sri Guru Hargobind Sahib Ji and Gurgaddi of Seventh Patshah Sri Guru Har Rai Sahib Ji at Sri Kiratpur Sahib (Chet Sudhi 5\, 1701 Bikrami / 1644 CE OS).\nPuratan Variant: Observed on Puratan lunar Chet Sudhi 5 (1701 Bikrami / 1644 CE OS) at Sri Kiratpur Sahib\; alternate chronicle traditions record Chet Sudhi 6 or Chet Sudhi 10 (6 Chet).\nSources: Bhatt Vahi Talaunda & Gurbilas Patshahi 6 (Chet Sudhi 5\, Sambat 1701 Bikrami (1644 CE OS) · Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-vaisakh-2027-04-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Vaisakh Sangrand · 1 Vaisakh\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 133). Sankranti (Sri Anandpur Sahib IST): 09:00 AM\, 14 Apr. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-harkrishan-gurgaddi-guru-tegh-bahadur@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Joti Jot Sri Guru Harkrishan Sahib Ji & Gurgaddi Sri Guru Tegh Bahadur Ji
+DESCRIPTION:6 Vaisakh 2084 · Chet Sudhi 14 (Kshaya Tithi · 6 Vaisakh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 06:10 AM\, 19 Apr\nJoti Jot of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Delhi ("Baba Bakale") and Gurgaddi of Ninth Patshah Sri Guru Tegh Bahadur Sahib Ji (Chet Sudhi 14\, 1721 Bikrami / 1664 CE OS).\nSources: Bhatt Vahi Talauda & Sri Gur Pratap Suraj Granth (Chet Sudhi 14\, Sambat 1721 Bikrami (1664 CE OS) · Delhi & Baba Bakala Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-04-20@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Chet Puranmashi (7 Vaisakh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Chet Sudhi 15 (Puranmashi). Solar Date: 7 Vaisakh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 03:58 AM\, 21 Apr\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-tegh-bahadur@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Parkash Purab — Sri Guru Tegh Bahadur Ji
+DESCRIPTION:12 Vaisakh 2084 · Vaisakh Vadhi 5 (12 Vaisakh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 07:39 AM\, 26 Apr\nParkash Purab of the Ninth Patshah at Guru Ke Mahal\, Sri Amritsar Sahib (Vaisakh Vadhi 5\, 1678 Bikrami).\nPuratan Variant: Observed on Puratan lunar Vaisakh Vadhi 5 (1678 Bikrami / 1621 CE OS)\; the solar birth correspondence on 25 Chet falls on 8 April 2027 in Sambat 2084.\nSources: Bhatt Vahi Purbi Dakhani (Vaisakh Vadhi 5\, Sambat 1678 · Birth Record at Chak Ramdaspur (Amritsar))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-arjan-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Parkash Purab — Sri Guru Arjan Dev Ji
+DESCRIPTION:15 Vaisakh 2084 · Vaisakh Vadhi 7 (15 Vaisakh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 12:33 PM\, 28 Apr\nPuratan lunar Parkash Purab of Fifth Patshah Sri Guru Arjan Dev Ji at Goindwal Sahib (Vaisakh Vadhi 7\, 1620 Bikrami / 1563 CE OS).\nPuratan Variant: Observed on Puratan lunar Vaisakh Vadhi 7 (1620 Bikrami / 1563 CE OS)\; the solar correspondence on 27 Chet falls on 10 April 2027 in Sambat 2084.\nSources: Sri Gur Pratap Suraj Granth & Mahan Kosh (Raas 2\, Ansu 26 · Vaisakh Vadhi 7\, Sambat 1620 Bikrami (1563 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-05-06@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Vaisakh Masya (23 Vaisakh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Vaisakh Vadhi 15 (Masya). Solar Date: 23 Vaisakh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 04:30 PM\, 6 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-angad-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Parkash Purab — Sri Guru Angad Dev Ji
+DESCRIPTION:24 Vaisakh 2084 · Vaisakh Sudhi 1 (24 Vaisakh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 02:16 PM\, 7 May\nParkash Purab of Second Patshah Sri Guru Angad Dev Ji\, consolidator of Gurmukhi script and Khadur Sahib.\nSources: Sri Guru Granth Sahib Ji (Ang 966 · Ramkali Ki Vaar Rai Balwand Tatha Satta Doom)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-jeth-2027-05-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Jeth Sangrand · 1 Jeth\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 05:52 AM\, 15 May. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-amar-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Parkash Purab — Sri Guru Amar Das Ji
+DESCRIPTION:5 Jeth 2084 · Vaisakh Sudhi 14 (5 Jeth\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 04:05 PM\, 19 May\nParkash Purab of Third Patshah Sri Guru Amar Das Ji\, founder of Sri Goindwal Sahib\, Manji system\, and author of Anand Sahib.\nSources: Sri Guru Granth Sahib Ji (Ang 917 · Raag Ramkali Mahalla 3 Anand Sahib) | Mehma Prakash (Sarup Das Bhalla) (Sakhi Sri Guru Amar Das Ji · Vaisakh Sudhi 14 Colophon)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-05-20@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Vaisakh Puranmashi (6 Jeth)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Vaisakh Sudhi 15 (Puranmashi). Solar Date: 6 Jeth\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 04:30 PM\, 20 May\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-06-04@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:Jeth Masya (21 Jeth)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Vadhi 15 (Masya). Solar Date: 21 Jeth\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 01:11 AM\, 5 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-gurgaddi-guru-hargobind-sahib@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:Gurgaddi Divas — Sri Guru Hargobind Sahib Ji (Miri-Piri Tilak)
+DESCRIPTION:22 Jeth 2084 · Jeth Sudhi 1 (22 Jeth\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 10:00 PM\, 5 Jun\nBestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Sudhi 1 / 28 Jeth\, 1663 Bikrami / 1606 CE OS).\nSources: Gurbilas Patshahi 6 & Sri Gur Pratap Suraj Granth (Jeth Sudhi 1 (28 Jeth)\, Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-harh-2027-06-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Harh Sangrand · 1 Harh\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 12:28 PM\, 15 Jun. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-06-19@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Jeth Puranmashi (5 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Sudhi 15 (Puranmashi). Solar Date: 5 Harh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 06:16 AM\, 19 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-bhagat-kabir-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Parkash Purab — Shiromani Bhagat Kabir Ji (SGGS Ang 92–1377)
+DESCRIPTION:5 Harh 2084 · Jeth Puranmashi (5 Harh\, Sambat 2084 · 15 Harh solar note)\nTithi ends (Sri Anandpur Sahib IST): 06:16 AM\, 19 Jun\nParkash Purab of Bhagat Kabir Ji of Kashi (Banaras)\, whose 226 Shabads and 243 Saloks (SGGS Ang 1364–1377 & across 17 Raags) form the largest Bhagat Bani corpus in Sri Guru Granth Sahib Ji.\nSources: Sri Guru Granth Sahib Ji (Ang 1349 & 1364–1377 · Raag Prabhati & Salok Bhagat Kabir Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-hargobind@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:Parkash Purab — Sri Guru Hargobind Sahib Ji
+DESCRIPTION:11 Harh 2084 · Harh Vadhi 6 (11 Harh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 08:19 PM\, 25 Jun\nParkash Purab of Sixth Patshah\, Master of Miri-Piri and founder of Sri Akal Takht Sahib (Guru Ki Wadali\, 1652 Bikrami).\nPuratan Variant: Observed on Puratan lunar Harh Vadhi 6 (1652 Bikrami / 1595 CE OS)\; the solar remembrance on 16 Harh falls on 30 June 2027 in Sambat 2084.\nSources: Sri Guru Granth Sahib Ji (Ang 396 · Raag Aasa Mahalla 5 (Satgur Saache Diya Bhej)) | Gurbilas Patshahi 6 (Adhyay 1 · Wadali Parkash & Miri-Piri)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-solar-parkash-guru-hargobind-mata-ganga-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Solar Parkash Date — Sri Guru Hargobind Sahib Ji & Mata Ganga Ji Heritage (16 Harh)
+DESCRIPTION:16 Harh 2084 · 16 Harh\, Sambat 2084 (Solar Date · Lunar Harh Vadhi 6 on 25 Jun)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (16 Harh) of Sixth Patshah Sri Guru Hargobind Sahib Ji at Wadali Guru\, honoring Sri Guru Arjan Dev Ji and Mata Ganga Ji’s Guru Ghar.\nPuratan Variant: This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS)\; the lunar Parkash Purab (Harh Vadhi 6) falls on 25 June 2027 in Sambat 2084.\nSources: Sri Guru Granth Sahib Ji (Ang 396 · Raag Asa Mahalla 5 (Birth of Sri Guru Hargobind Sahib Ji))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-07-04@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Harh Masya (20 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Vadhi 15 (Masya). Solar Date: 20 Harh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 08:33 AM\, 4 Jul\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-sawan-2027-07-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Sawan Sangrand · 1 Sawan\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 11:20 PM\, 16 Jul. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-07-18@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Harh Puranmashi (2 Sawan)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Sudhi 15 (Puranmashi). Solar Date: 2 Sawan\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 09:17 PM\, 18 Jul\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-harkrishan@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:Parkash Purab — Sri Guru Harkrishan Sahib Ji
+DESCRIPTION:12 Sawan 2084 · Sawan Vadhi 9 (12 Sawan\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 09:18 AM\, 28 Jul\nParkash Purab of the Eighth Patshah\, Bala Pritam Sri Guru Harkrishan Sahib Ji (Kiratpur Sahib\, 1713 Bikrami).\nPuratan Variant: Observed on Puratan lunar Sawan Vadhi 9 (1713 Bikrami / 1656 CE OS)\; the solar birth remembrance on 23 Sawan falls on 8 August 2027 in Sambat 2084.\nSources: Sri Dasam Granth Sahib Ji (Chandi di Vaar / Ardas) (Pauri 1 · Sri Harkrishan Dhiyaiye Jis Dithe Sabh Dukh Jaye)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-08-02@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Sawan Masya (17 Sawan)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Sawan Vadhi 15 (Masya). Solar Date: 17 Sawan\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 03:37 PM\, 2 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-solar-parkash-guru-harkrishan-guru-har-rai-parivar@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:Solar Parkash Date — Sri Guru Harkrishan Sahib Ji (23 Sawan · Guru Har Rai Sahib Parivar)
+DESCRIPTION:23 Sawan 2084 · 23 Sawan\, Sambat 2084 (Solar Date · Lunar Sawan Vadhi 9 on 28 Jul)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nPuratan solar Parkash date (23 Sawan\, Sambat 1713) of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Kiratpur Sahib\, honoring Guru Har Rai Sahib Ji’s Parivar (Mata Krishan Kaur Ji & historical note on elder brother Baba Ram Rai Ji).\nPuratan Variant: This card marks the Puratan solar birth date on 23 Sawan (1713 Bikrami / 1656 CE OS)\; the lunar Parkash Purab (Sawan Vadhi 9) falls on 28 July 2027 in Sambat 2084.\nSources: Bhatt Vahi & Sri Gur Pratap Suraj Granth (Raas 10 · Kiratpur Sahib Parivar (Sawan Vadhi 9 / 23 Sawan\, 1713))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-bhadon-2027-08-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Bhadon Sangrand · 1 Bhadon\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 07:42 AM\, 17 Aug. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-08-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Sawan Puranmashi (1 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Sawan Sudhi 15 (Puranmashi). Solar Date: 1 Bhadon\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 01:01 PM\, 17 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-08-31@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Bhadon Masya (15 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Bhadon Vadhi 15 (Masya). Solar Date: 15 Bhadon\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 11:13 PM\, 31 Aug\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-pehla-parkash-sggs@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Pehla Parkash Purab — Sri Guru Granth Sahib Ji
+DESCRIPTION:16 Bhadon 2084 · Bhadon Sudhi 1 (16 Bhadon\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 07:52 PM\, 1 Sept\nFirst installation of Adi Sri Guru Granth Sahib Ji at Sachkhand Sri Harmandir Sahib by Sri Guru Arjan Dev Ji (Bhadon Sudhi 1\, 1661 Bikrami).\nSources: Kartarpur Bir Colophon (Tatkara) (Sambat 1661 Miti Bhadon Vadi 1 (Completion) & Sudhi 1 (Installation)) | Sri Gur Pratap Suraj Granth (Raas 3\, Ansu 48–50 · First Hukamnama (Suhee Mahalla 5))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-ram-das-gurgaddi-guru-arjan-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:Joti Jot Sri Guru Ram Das Ji & Gurgaddi Sri Guru Arjan Dev Ji
+DESCRIPTION:18 Bhadon 2084 · Bhadon Sudhi 3 (18 Bhadon\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 02:21 PM\, 3 Sept\nJoti Jot of Fourth Patshah Sri Guru Ram Das Sahib Ji and Gurgaddi of Fifth Patshah Sri Guru Arjan Dev Ji at Sri Goindwal Sahib (Bhadon Sudhi 3\, 1638 Bikrami / 1581 CE OS).\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 966 · Bhadon Sudhi 3\, Sambat 1638 Bikrami (1581 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-09-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Bhadon Puranmashi (30 Bhadon)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Bhadon Sudhi 15 (Puranmashi). Solar Date: 30 Bhadon\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 04:35 AM\, 16 Sept\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-amar-das-gurgaddi-guru-ram-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Joti Jot Sri Guru Amar Das Ji & Gurgaddi Sri Guru Ram Das Ji
+DESCRIPTION:30 Bhadon 2084 · Bhadon Puranmashi (30 Bhadon\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 04:35 AM\, 16 Sept\nJoti Jot of Third Patshah Sri Guru Amar Das Ji and Gurgaddi of Fourth Patshah Sri Guru Ram Das Ji at Goindwal Sahib (Bhadon Puranmashi\, 1631 Bikrami / 1574 CE OS).\nSources: Sri Guru Granth Sahib Ji (Ramkali Sadd — Baba Sundar Ji) (Ang 923 · Bhadon Puranmashi\, Sambat 1631 Bikrami (1574 CE OS))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-assu-2027-09-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:Assu Sangrand · 1 Assu\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 134). Sankranti (Sri Anandpur Sahib IST): 07:38 AM\, 17 Sept. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-gurgaddi-guru-angad-dev@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:Gurgaddi Divas — Sri Guru Angad Dev Ji (Kartarpur Sahib)
+DESCRIPTION:5 Assu 2084 · Assu Vadhi 5 (5 Assu\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 06:45 AM\, 21 Sept\nBestowal of Gurgaddi upon Second Patshah Sri Guru Angad Dev Ji (Bhai Lehna Ji) by Sri Guru Nanak Dev Ji at Sri Kartarpur Sahib (Assu Vadhi 5\, 1596 Bikrami / 1539 CE OS).\nPuratan Variant: Observed on Assu Vadhi 5 (1596 Bikrami / 1539 CE OS) at Sri Kartarpur Sahib prior to Guru Nanak Dev Ji’s Joti Jot\; alternate chronicle traditions also note Harh Sudhi 10.\nSources: Sri Guru Granth Sahib Ji (Ramkali Ki Vaar — Rai Balwand & Satta) (Ang 966 · Gurmukh Lehna Thapia · Assu Vadhi 5\, Sambat 1596 Bikrami)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-nanak@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Joti Jot Divas — Sri Guru Nanak Dev Ji (Sri Kartarpur Sahib)
+DESCRIPTION:9 Assu 2084 · Assu Vadhi 10 (9 Assu\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 10:33 PM\, 25 Sept\nSri Guru Nanak Dev Ji merged into the Eternal Light at Sri Kartarpur Sahib on Assu Vadhi 10\, Sambat 1596 Bikrami (1539 CE OS).\nPuratan Variant: Puratan Janamsakhi\, Mehma Prakash\, and Kartarpur Sahib maryada observe Assu Vadhi 10 (1596 Bikrami / 1539 CE OS)\; some later chronicles record Assu Sudhi 10.\nSources: Puratan Janamsakhi (Colebrooke / Walayatwali) (Colophon of Sambat 1596 Assu Vadi 10 · Kartarpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-09-30@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:Assu Masya (14 Assu)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Assu Vadhi 15 (Masya). Solar Date: 14 Assu\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 08:07 AM\, 30 Sept\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-10-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Assu Puranmashi (29 Assu)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Assu Sudhi 15 (Puranmashi). Solar Date: 29 Assu\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 07:18 PM\, 15 Oct\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-ram-das@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:Parkash Purab — Sri Guru Ram Das Ji
+DESCRIPTION:31 Assu 2084 · Katak Vadhi 2 (31 Assu\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 06:45 PM\, 17 Oct\nParkash Purab of Fourth Patshah Sri Guru Ram Das Ji\, founder of Sri Amritsar Sahib (Chuna Mandi\, Lahore\, 1591 Bikrami).\nSources: Sri Guru Granth Sahib Ji (Ang 1396–1406 · Swaiye Mahalle Chauthe Ke)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-katak-2027-10-18@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:Katak Sangrand · 1 Katak\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 07:34 PM\, 17 Oct. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-har-rai-gurgaddi-guru-harkrishan@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+SUMMARY:Joti Jot Sri Guru Har Rai Sahib Ji & Gurgaddi Sri Guru Harkrishan Ji
+DESCRIPTION:7 Katak 2084 · Katak Vadhi 9 (7 Katak\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 07:55 AM\, 24 Oct\nJoti Jot of Seventh Patshah Sri Guru Har Rai Sahib Ji and Gurgaddi of Eighth Patshah Sri Guru Harkrishan Sahib Ji at Sri Kiratpur Sahib (Katak Vadhi 9\, 1718 Bikrami / 1661 CE OS).\nSources: Bhatt Vahi Talaunda & Sri Gur Pratap Suraj Granth (Katak Vadhi 9\, Sambat 1718 Bikrami (1661 CE OS) · Sri Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-10-29@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Katak Masya (12 Katak)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Katak Vadhi 15 (Masya). Solar Date: 12 Katak\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 07:08 PM\, 29 Oct\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-gurgaddi-sggs@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:Gurgaddi Divas — Sri Guru Granth Sahib Ji
+DESCRIPTION:16 Katak 2084 · Katak Sudhi 4 (16 Katak\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 06:04 PM\, 2 Nov\nBestowal of eternal Guruship upon Sri Guru Granth Sahib Ji at Sri Hazur Sahib\, Nanded.\nPuratan Variant: Bhatt Vahi Talauda explicitly dates the Gurgaddi Tilak to Katak Sudhi 4\, Sambat 1765 (1708 CE OS)\; some chronicles group the Gurgaddi and Joti Jot sequence across Katak Sudhi 2–5.\nSources: Bhatt Vahi Talauda (Katak Sudhi 4\, Sambat 1765 · Nanded Colophon)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-joti-jot-guru-gobind-singh@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:Joti Jot Divas — Sri Guru Gobind Singh Ji
+DESCRIPTION:17 Katak 2084 · Katak Sudhi 5 (17 Katak\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 07:33 PM\, 3 Nov\nCommemoration of Dashmesh Pita merging into the Eternal Light at Sri Hazur Sahib (Katak Sudhi 5\, 1765 Bikrami / 1708 CE OS).\nSources: Sri Gur Sobha (Kavi Sainapati) (Adhyay 18 · Katak Sudhi Panchmi 1765)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-mata-sahib-kaur-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271105
+SUMMARY:Parkash Purab — Mata Sahib Kaur Ji (Mother of the Khalsa)
+DESCRIPTION:18 Katak 2084 · 18 Katak\, Sambat 2084\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nParkash Purab of Mata Sahib Kaur Ji (18 Katak\, Sambat 2084)\, revered spiritual Mother of the Khalsa Panth.\nSources: Bhatt Vahi & Hukamnamas of Mata Sahib Kaur Ji (18 Katak · Mother of the Khalsa Archive)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-janam-bhagat-namdev-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:Janam Divas — Shiromani Bhagat Namdev Ji
+DESCRIPTION:24 Katak 2084 · Katak Sudhi 11 (24 Katak\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 09:13 AM\, 10 Nov\nBirth commemoration of Bhagat Namdev Ji (1270 CE)\, whose 61 luminous hymns are enshrined in Sri Guru Granth Sahib Ji.\nSources: Sri Guru Granth Sahib Ji (Ang 1164 · Raag Bhairao Bani Bhagat Namdev Ji) | Bhai Gurdas Ji — Vaaran (Vaar 10\, Pauri 1–9 · Devotion of Bhagat Namdev Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-11-14@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Katak Puranmashi (28 Katak)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Katak Sudhi 15 (Puranmashi). Solar Date: 28 Katak\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 08:57 AM\, 14 Nov\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-nanak-dev-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:558th Parkash Purab — Sri Guru Nanak Dev Ji
+DESCRIPTION:28 Katak 2084 · Katak Puranmashi (28 Katak\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 08:57 AM\, 14 Nov\n558th Parkash Purab of Sri Guru Nanak Dev Ji on Katak Puranmashi (28 Katak\, Sambat 2084 / Sunday\, 14 November 2027).\nPuratan Variant: Observed universally on Katak Puranmashi (Bhai Bala Janamsakhi\, Sri Nanak Prakash\, Sri Nankana Sahib & Sri Harmandir Sahib)\; Puratan Janamsakhi & Mehma Prakash record Vaisakh Sudhi 3 (1526 Bikrami / 1469 CE OS).\nSources: Bhai Gurdas Ji — Vaaran (Vaar 1\, Pauri 27 · Satgur Nanak Pragatia)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-maghar-2027-11-17@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:Maghar Sangrand · 1 Maghar\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 07:22 PM\, 16 Nov. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-11-28@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:Maghar Masya (12 Maghar)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Maghar Vadhi 15 (Masya). Solar Date: 12 Maghar\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 08:56 AM\, 28 Nov\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-gurgaddi-guru-gobind-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Gurgaddi Divas — Sri Guru Gobind Singh Ji
+DESCRIPTION:15 Maghar 2084 · Maghar Sudhi 3 (15 Maghar\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 11:41 AM\, 1 Dec\nBestowal of Gurgaddi upon the Tenth Patshah Sri Guru Gobind Singh Ji at Chak Nanaki (Sri Anandpur Sahib) following the departure of Sri Guru Tegh Bahadur Ji for Delhi (1732 Bikrami).\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 12\, Ansu 49–55 · Gurgaddi Tilak at Sri Anandpur Sahib (1732 Bikrami)) | Sri Dasam Granth Sahib Ji (Bachitar Natak) (Adhyay 5\, Chhand 16 · Ascension to the Sovereign Guruship)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-janam-sahibzada-baba-zorawar-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Parkash Purab — Sahibzada Baba Zorawar Singh Ji
+DESCRIPTION:15 Maghar 2084 · 15 Maghar\, Sambat 2084\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nBirth anniversary of third Sahibzada Baba Zorawar Singh Ji at Sri Anandpur Sahib (Sambat 1753 Bikrami).\nSources: Bhatt Vahi Talauda & Guru Kian Sakhian (Maghar\, Sambat 1753 · Sri Anandpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-janam-baba-atal-sahib-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:Janam Divas — Baba Atal Rai Sahib Ji
+DESCRIPTION:25 Maghar 2084 · Maghar Sudhi 13 (25 Maghar\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 01:45 AM\, 12 Dec\nBirth commemoration of Baba Atal Rai Ji (1676 Bikrami)\, luminous son of Sri Guru Hargobind Sahib Ji and Mata Nanaki Ji\, honored by the nine-story Gurdwara Baba Atal Sahib.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 6\, Ansu 38–42 · Janam & Spiritual Glory of Baba Atal Rai Ji)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2027-12-13@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Maghar Puranmashi (27 Maghar)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Maghar Sudhi 15 (Puranmashi). Solar Date: 27 Maghar\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 09:41 PM\, 13 Dec\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-janam-sahibzada-baba-fateh-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Parkash Purab — Sahibzada Baba Fateh Singh Ji
+DESCRIPTION:29 Maghar 2084 · 29 Maghar\, Sambat 2084 (11 Phagun alternate tradition noted)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nCommemorating the birth of youngest Sahibzada Baba Fateh Singh Ji at Sri Anandpur Sahib (Sambat 1755 Bikrami)\, symbol of fearless Khalsa sovereignty.\nPuratan Variant: Bhatt Vahis & Guru Kian Sakhian record 29 Maghar (Sambat 1755 / 1698 CE OS)\; alternate sources note 11 Phagun\, Sambat 1755 (1699 CE OS).\nSources: Bhatt Vahi Multani Sindhi & Guru Kian Sakhian (Sambat 1755 · Sri Anandpur Sahib Birth Record)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-poh-2027-12-16@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:Poh Sangrand · 1 Poh\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 10:01 AM\, 16 Dec. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2027-12-27@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:Poh Masya (12 Poh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Poh Vadhi 15 (Masya). Solar Date: 12 Poh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 01:44 AM\, 28 Dec\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-gobind-singh@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+SUMMARY:Parkash Purab — Sri Guru Gobind Singh Ji
+DESCRIPTION:20 Poh 2084 · Poh Sudhi 7 (20 Poh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 06:21 PM\, 4 Jan\nParkash Purab of Dashmesh Pita Sri Guru Gobind Singh Ji (Poh Sudhi 7\, 1723 Bikrami / 1666 CE OS) on 20 Poh\, Sambat 2084 (Tuesday\, 4 January 2028).\nSources: Sri Dasam Granth Sahib Ji (Bachitar Natak) (Adhyay 7 · Patna Sahib Parkash)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2028-01-12@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280112
+DTEND;VALUE=DATE:20280113
+SUMMARY:Poh Puranmashi (28 Poh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Poh Sudhi 15 (Puranmashi). Solar Date: 28 Poh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 09:35 AM\, 12 Jan\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-magh-2028-01-15@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Magh Sangrand · 1 Magh\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 135). Sankranti (Sri Anandpur Sahib IST): 08:43 PM\, 14 Jan. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2028-01-26@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:Magh Masya (12 Magh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Magh Vadhi 15 (Masya). Solar Date: 12 Magh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 08:44 PM\, 26 Jan\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-janam-sahibzada-baba-ajit-singh-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Parkash Purab — Sahibzada Baba Ajit Singh Ji
+DESCRIPTION:17 Magh 2084 · Magh Sudhi 5 (17 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 09:30 AM\, 1 Feb\nBirth commemoration of Eldest Sahibzada Baba Ajit Singh Ji (1743 Bikrami / 1687 CE) at Paonta Sahib\, unconquerable warrior of Garhi Chamkaur.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Rut 2\, Ansu 29 · Paonta Sahib Parkash of Sahibzada Baba Ajit Singh Ji) | Bhatt Vahi Talaunda (Magh 1743 Bikrami · Birth Record of Eldest Sahibzada)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-guru-har-rai@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280208
+DTEND;VALUE=DATE:20280209
+SUMMARY:Parkash Purab — Sri Guru Har Rai Sahib Ji
+DESCRIPTION:25 Magh 2084 · Magh Sudhi 13 (25 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 03:48 AM\, 9 Feb\nParkash Purab of Seventh Patshah Sri Guru Har Rai Sahib Ji on Magh Sudhi 13 (25 Magh\, Sambat 2084).\nSources: Sri Gur Pratap Suraj Granth (Raas 9\, Ansu 1 · Kiratpur Sahib)\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2028-02-10@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Magh Puranmashi (27 Magh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Magh Sudhi 15 (Puranmashi). Solar Date: 27 Magh\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 08:35 PM\, 10 Feb\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:event-2084-parkash-bhagat-ravidas-ji@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Parkash Purab — Bhagat Ravidas Ji (SGGS 41 Shabads)
+DESCRIPTION:27 Magh 2084 · Magh Puranmashi (27 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 08:35 PM\, 10 Feb\nParkash Purab of Shiromani Bhagat Ravidas Ji on Magh Puranmashi (27 Magh\, Sambat 2084)\, visionary of Begampura (SGGS Ang 345).\nSources: Sri Guru Granth Sahib Ji (Ang 345 · Raag Gauri\, Bhagat Ravidas Ji (Begampura))\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sangrand-2084-phagun-2028-02-13@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280213
+DTEND;VALUE=DATE:20280214
+SUMMARY:Phagun Sangrand · 1 Phagun\, Sambat 2084
+DESCRIPTION:Puratan Bikrami Sangrand (Barah Maha Majh · SGGS Ang 136). Sankranti (Sri Anandpur Sahib IST): 09:42 AM\, 13 Feb. Read Barah Maha: https://pothi.tatkhalsa.in/\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Sangrand\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:masya-2028-02-25@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280225
+DTEND;VALUE=DATE:20280226
+SUMMARY:Phagun Masya (13 Phagun)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Vadhi 15 (Masya). Solar Date: 13 Phagun\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 04:09 PM\, 25 Feb\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Masya\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2028-03-10@calendar.tatkhalsa.in
+DTSTAMP:20261207T220252Z
+DTSTART;VALUE=DATE:20280310
+DTEND;VALUE=DATE:20280311
+SUMMARY:Phagun Puranmashi (27 Phagun)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Phagun Sudhi 15 (Puranmashi). Solar Date: 27 Phagun\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 06:37 AM\, 11 Mar\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

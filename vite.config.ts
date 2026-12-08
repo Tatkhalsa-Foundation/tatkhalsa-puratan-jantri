@@ -95,6 +95,36 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      // Inline the small entry Tailwind stylesheet (~9 KB gzip) into index.html in production
+      // to eliminate render-blocking CSS round-trips on mobile while keeping zero FOUC/CLS.
+      {
+        name: 'inline-entry-css',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_options, bundle) {
+          const htmlAsset = bundle['index.html'];
+          if (!htmlAsset || htmlAsset.type !== 'asset' || typeof htmlAsset.source !== 'string') {
+            return;
+          }
+          let html = htmlAsset.source;
+          const cssLinkRegex = /<link\s+rel="stylesheet"[^>]*href="\.\/(assets\/[^"]+\.css)"[^>]*>\s*/g;
+          const inlinedFiles: string[] = [];
+          html = html.replace(cssLinkRegex, (match, relPath: string) => {
+            const cssAsset = bundle[relPath];
+            if (cssAsset && cssAsset.type === 'asset' && typeof cssAsset.source === 'string') {
+              inlinedFiles.push(relPath);
+              return `<style>${cssAsset.source}</style>\n`;
+            }
+            return match;
+          });
+          if (inlinedFiles.length > 0) {
+            htmlAsset.source = html;
+            for (const file of inlinedFiles) {
+              delete bundle[file];
+            }
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

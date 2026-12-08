@@ -660,18 +660,18 @@ export default function App() {
       <footer className="no-print border-t border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] py-6 pb-24 lg:pb-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-[var(--text-muted)]">
           <div className="space-y-0.5">
-            <p className="font-semibold text-[var(--text-heading)]">
+            <p className="font-semibold text-[var(--text-heading)] flex flex-wrap items-center gap-x-1">
               <a
                 href="https://tatkhalsa.in"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="footer-tatkhalsa-link"
-                className="inline-flex items-center gap-0.5 hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+                className="inline-flex items-center gap-0.5 min-h-[28px] py-1 hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
               >
                 <span>{isPa ? 'ਤੱਤਖ਼ਾਲਸਾ ਫ਼ਾਊਂਡੇਸ਼ਨ' : 'Tatkhalsa Foundation'}</span>
                 <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
               </a>
-              <span aria-hidden="true"> · </span>
+              <span aria-hidden="true">·</span>
               <span>{isPa ? 'ਤੱਤਖ਼ਾਲਸਾ ਪੁਰਾਤਨ ਜੰਤਰੀ' : 'Tat Khalsa Puratan Jantri'}</span>
             </p>
             <p>
@@ -680,13 +680,13 @@ export default function App() {
                 : 'Authentic Luni-Solar Puratan Bikrami Chronology (Sambat 2082–2084 Verified & Perpetual Engine) · Anchored to Sri Anandpur Sahib (IST).'}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0">
             <PWAInstallButton lang={lang} variant="footer" />
             <button
               type="button"
               data-testid="open-feedback-btn"
               onClick={() => setIsFeedbackOpen(true)}
-              className="inline-flex items-center gap-1.5 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[32px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <MessageSquareText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{isPa ? 'ਸੁਝਾਅ / ਸੁਧਾਰ' : 'Feedback'}</span>
@@ -694,7 +694,7 @@ export default function App() {
             <a
               href="mailto:info@tatkhalsa.in"
               data-testid="footer-email-link"
-              className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[32px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <span>info@tatkhalsa.in</span>
@@ -703,7 +703,7 @@ export default function App() {
               type="button"
               data-testid="license-credits-btn"
               onClick={() => setIsLicenseOpen(true)}
-              className="inline-flex items-center gap-1.5 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[32px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <Scale className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
@@ -716,7 +716,7 @@ export default function App() {
               href="https://github.com/Tatkhalsa-Foundation/tatkhalsa-puratan-jantri"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[32px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -725,7 +725,7 @@ export default function App() {
               href={POTHI_BARAH_MAHA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[32px] py-1 font-medium text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
             >
               <span>{isPa ? 'ਪੋਥੀ ਸਾਹਿਬ' : 'pothi.tatkhalsa.in'}</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -733,7 +733,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsIcsOpen(true)}
-              className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center min-h-[32px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               {isPa ? '.ics / ਸਿੰਕ' : 'Export .ics'}
             </button>
