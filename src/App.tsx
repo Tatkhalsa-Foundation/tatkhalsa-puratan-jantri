@@ -34,6 +34,9 @@ import {
   getJantriDayLite,
   getMonthCalendarGridLite,
   getSolarMonthCalendarGridLite,
+  hasLoadedCoreEventsForSambat,
+  isCoreLiteSambat,
+  loadCoreEventsForSambat,
   type PerpetualEventsResolver,
 } from './utils/jantriLite';
 import {lazyWithRetry} from './utils/lazyWithRetry';
@@ -188,6 +191,7 @@ export default function App() {
   const prevTodayRef = useRef<string>(todayIso);
   const hasMountedRef = useRef<boolean>(false);
   const [perpetualResolver, setPerpetualResolver] = useState<PerpetualEventsResolver | null>(null);
+  const [coreEventsRevision, setCoreEventsRevision] = useState<number>(0);
   const [notificationPermission, setNotificationPermission] = useState<
     NotificationPermission | 'unsupported'
   >(getInitialNotificationPermission);
@@ -313,7 +317,9 @@ export default function App() {
 
   const todayRecord = useMemo(
     () => getJantriDayLite(todayIso, true, perpetualResolver),
-    [todayIso, perpetualResolver],
+    // coreEventsRevision triggers refresh once lazy 2082/2084 tuple chunks finish loading
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [todayIso, perpetualResolver, coreEventsRevision],
   );
   const todayPersonalDates = useMemo(
     () =>
@@ -326,7 +332,8 @@ export default function App() {
   );
   const tomorrowSummary = useMemo(
     () => getTomorrowObservances(todayIso, personalDates, perpetualResolver),
-    [todayIso, personalDates, perpetualResolver],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [todayIso, personalDates, perpetualResolver, coreEventsRevision],
   );
 
   // Check on app open and on midnight rollover if tomorrow has a Sangrand, Puranmashi, Masya, Gurpurab, or Personal Desi Date
@@ -342,8 +349,43 @@ export default function App() {
       gridMode === 'solar'
         ? getSolarMonthCalendarGridLite(activeSambat, activeMonthId, perpetualResolver)
         : getMonthCalendarGridLite(viewYear, viewMonth0, perpetualResolver),
-    [gridMode, activeSambat, activeMonthId, viewYear, viewMonth0, perpetualResolver],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      gridMode,
+      activeSambat,
+      activeMonthId,
+      viewYear,
+      viewMonth0,
+      perpetualResolver,
+      coreEventsRevision,
+    ],
   );
+
+  // Lazily load compact Sambat 2082 or 2084 event tuples only when visible grid/today touches them
+  useEffect(() => {
+    const needed = new Set<2082 | 2083 | 2084>();
+    const consider = (sambat: number) => {
+      if (isCoreLiteSambat(sambat) && !hasLoadedCoreEventsForSambat(sambat)) {
+        needed.add(sambat);
+      }
+    };
+    consider(todayRecord.solar.sambat);
+    consider(tomorrowSummary.tomorrowDay.solar.sambat);
+    for (const cell of monthGrid) {
+      consider(cell.solar.sambat);
+    }
+    if (needed.size === 0) return;
+
+    let cancelled = false;
+    Promise.all([...needed].map((y) => loadCoreEventsForSambat(y))).then((results) => {
+      if (!cancelled && results.some(Boolean)) {
+        setCoreEventsRevision((r) => r + 1);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [todayRecord.solar.sambat, tomorrowSummary.tomorrowDay.solar.sambat, monthGrid]);
 
   const activeMonthMeta = getBikramiMonthMeta(activeMonthId);
 

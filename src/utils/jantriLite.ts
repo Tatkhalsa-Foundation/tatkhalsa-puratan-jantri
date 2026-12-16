@@ -1,4 +1,5 @@
-import {getLiteEventsForDate} from '../data/eventsLite2082_2084';
+import {COMPACT_EVENTS_2083} from '../data/eventsLite2083';
+import {decodeCompactEventTuples, type CompactEventsTable} from '../data/eventsLiteTypes';
 import type {HistoricalEvent, JantriDay} from '../data/types';
 import {
   addDaysIso,
@@ -9,11 +10,68 @@ import {
 } from './bikramiCore';
 
 export type PerpetualEventsResolver = (isoDate: string, sambat: number) => HistoricalEvent[];
+export type CoreLiteSambat = 2082 | 2083 | 2084;
+
+const coreTables = new Map<number, CompactEventsTable>([[2083, COMPACT_EVENTS_2083]]);
+const pendingCoreLoads = new Map<number, Promise<boolean>>();
+const decodedCache = new Map<string, HistoricalEvent[]>();
+
+export function isCoreLiteSambat(sambat: number): sambat is CoreLiteSambat {
+  return sambat === 2082 || sambat === 2083 || sambat === 2084;
+}
+
+export function hasLoadedCoreEventsForSambat(sambat: number): boolean {
+  return coreTables.has(sambat);
+}
+
+export function loadCoreEventsForSambat(sambat: CoreLiteSambat): Promise<boolean> {
+  if (coreTables.has(sambat)) {
+    return Promise.resolve(true);
+  }
+  const existing = pendingCoreLoads.get(sambat);
+  if (existing) {
+    return existing;
+  }
+
+  const promise = (async () => {
+    try {
+      if (sambat === 2082) {
+        const mod = await import('../data/eventsLite2082');
+        coreTables.set(2082, mod.COMPACT_EVENTS_2082);
+        return true;
+      }
+      if (sambat === 2084) {
+        const mod = await import('../data/eventsLite2084');
+        coreTables.set(2084, mod.COMPACT_EVENTS_2084);
+        return true;
+      }
+      return true;
+    } catch {
+      return false;
+    } finally {
+      pendingCoreLoads.delete(sambat);
+    }
+  })();
+
+  pendingCoreLoads.set(sambat, promise);
+  return promise;
+}
+
+export function getLiteEventsForDate(isoDate: string, sambat?: number): HistoricalEvent[] {
+  const cached = decodedCache.get(isoDate);
+  if (cached) return cached;
+  const resolvedSambat = sambat ?? getBikramiSolarDate(isoDate).sambat;
+  const table = coreTables.get(resolvedSambat);
+  if (!table) return [];
+  const decoded = decodeCompactEventTuples(isoDate, table[isoDate]);
+  decodedCache.set(isoDate, decoded);
+  return decoded;
+}
 
 /**
  * Lightweight JantriDay builder for initial calendar grid and TodayHero render.
- * Uses the compact Sambat 2082–2084 tuple index (no prose/citations) and falls back
- * to an optional lazily-loaded perpetual events resolver for years outside 2082–2084.
+ * Uses the eagerly bundled Sambat 2083 tuple index and lazily loaded Sambat 2082/2084
+ * tuple chunks, falling back to an optional perpetual events resolver for 2085+ / 1900–2081.
  */
 export function getJantriDayLite(
   isoDate: string,
@@ -25,9 +83,13 @@ export function getJantriDayLite(
   const solar = getBikramiSolarDate(isoDate);
   const lunar = getLunarInfoCached(isoDate);
 
-  const isCoreSambat = solar.sambat === 2082 || solar.sambat === 2083 || solar.sambat === 2084;
+  const isCoreSambat = isCoreLiteSambat(solar.sambat);
   const events = isCoreSambat
-    ? getLiteEventsForDate(isoDate)
+    ? hasLoadedCoreEventsForSambat(solar.sambat)
+      ? getLiteEventsForDate(isoDate, solar.sambat)
+      : perpetualResolver
+        ? perpetualResolver(isoDate, solar.sambat)
+        : []
     : perpetualResolver
       ? perpetualResolver(isoDate, solar.sambat)
       : [];

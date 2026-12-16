@@ -1272,3 +1272,52 @@ test('App renders default calendar synchronously and EventsDirectoryView / TabEr
   assert.equal(isChunkLoadError(new Error('Unrelated error')), false);
 });
 
+test('Audit fixes: lazy 2082/2084 lite chunks, valid llms.txt markdown formatting, and Apache security headers', async () => {
+  const {getJantriDayLite, hasLoadedCoreEventsForSambat, loadCoreEventsForSambat} = await import('./jantriLite');
+
+  // Sambat 2083 is eagerly available; 2082 & 2084 load cleanly on demand
+  assert.equal(hasLoadedCoreEventsForSambat(2083), true);
+  const nov24_2083 = getJantriDayLite('2026-11-24');
+  assert.ok(nov24_2083.events.some((e) => /557th Parkash/i.test(e.titleEn)));
+
+  const loaded2082 = await loadCoreEventsForSambat(2082);
+  const loaded2084 = await loadCoreEventsForSambat(2084);
+  assert.equal(loaded2082, true);
+  assert.equal(loaded2084, true);
+  assert.equal(hasLoadedCoreEventsForSambat(2082), true);
+  assert.equal(hasLoadedCoreEventsForSambat(2084), true);
+
+  const vaisakhi2084 = getJantriDayLite('2027-04-14');
+  assert.ok(vaisakhi2084.events.some((e) => /Vaisakhi|Khalsa/i.test(e.titleEn)));
+  const parkash2082 = getJantriDayLite('2025-11-05');
+  assert.ok(parkash2082.events.some((e) => /556th Parkash/i.test(e.titleEn)));
+
+  // Verify public/llms.txt structure & Markdown links per llmstxt.org spec
+  const llmsTxt = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8');
+  const llmsLines = llmsTxt.trimEnd().split(/\r?\n/);
+  assert.ok(llmsLines[0].startsWith('# '), 'llms.txt must start with an H1 heading');
+  assert.ok(
+    llmsLines.some((l) => l.startsWith('> ')),
+    'llms.txt must include a blockquote summary',
+  );
+  assert.ok(
+    llmsLines.some((l) => l.startsWith('## ')),
+    'llms.txt must include H2 sections',
+  );
+  // Every URL line in llms.txt should use standard Markdown [label](url) links
+  for (const line of llmsLines) {
+    if (/https?:\/\//.test(line) || /mailto:/.test(line)) {
+      assert.match(line, /^- \[[^\]]+\]\((https?:\/\/|mailto:)[^)]+\)/);
+    }
+  }
+
+  // Verify public/.htaccess security headers
+  const htaccess = readFileSync(join(process.cwd(), 'public', '.htaccess'), 'utf8');
+  assert.match(htaccess, /Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"/);
+  assert.match(htaccess, /Header always set X-Frame-Options "SAMEORIGIN"/);
+  assert.match(htaccess, /Header always set Permissions-Policy "camera=\(\), microphone=\(\), geolocation=\(\), payment=\(\), usb=\(\)"/);
+  assert.match(htaccess, /Header always set Referrer-Policy "strict-origin-when-cross-origin"/);
+  assert.match(htaccess, /Header always set X-Content-Type-Options "nosniff"/);
+});
+
+
