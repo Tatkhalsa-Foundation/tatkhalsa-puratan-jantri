@@ -1,4 +1,4 @@
-import {PRECOMPUTED_LUNAR_2082_2084} from '../data/precomputedLunar2082_2084';
+import {PRECOMPUTED_LUNAR_2083} from '../data/precomputedLunar2083';
 import {
   BIKRAMI_MONTHS,
   getBikramiMonthMeta,
@@ -248,7 +248,7 @@ export function getBikramiSolarDate(isoDate: string): BikramiSolarDate {
 export function getLunarInfoCached(isoDate: string): LunarInfo {
   let info = lunarCache.get(isoDate);
   if (!info) {
-    const precomputed = PRECOMPUTED_LUNAR_2082_2084[isoDate];
+    const precomputed = PRECOMPUTED_LUNAR_2083[isoDate];
     if (precomputed) {
       info = decodeCompactLunarTuple(isoDate, precomputed);
     } else {

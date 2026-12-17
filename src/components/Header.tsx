@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = memo(({
             }
           >
             <picture className="block w-9 h-9 sm:w-10 sm:h-10 aspect-square shrink-0">
-              <source srcSet="./logo.webp?v=5" type="image/webp" />
+              <source srcSet="./logo.webp?v=6" type="image/webp" />
               <img
                 src="./logo.png?v=5"
                 alt={isPa ? 'ਤੱਤਖ਼ਾਲਸਾ ਪੁਰਾਤਨ ਜੰਤਰੀ ਮੋਹਰ' : 'Tat Khalsa Puratan Jantri Logo'}

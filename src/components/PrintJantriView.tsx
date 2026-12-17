@@ -126,7 +126,7 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-[#1B263B] pb-3.5">
           <div className="flex items-center gap-3.5">
             <picture className="shrink-0">
-              <source srcSet="./logo.webp?v=5" type="image/webp" />
+              <source srcSet="./logo.webp?v=6" type="image/webp" />
               <img
                 src="./logo.png?v=5"
                 alt="Tat Khalsa Puratan Jantri Seal"

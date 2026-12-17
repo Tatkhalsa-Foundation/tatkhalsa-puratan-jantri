@@ -11,57 +11,92 @@ import {
 
 export type PerpetualEventsResolver = (isoDate: string, sambat: number) => HistoricalEvent[];
 export type CoreLiteSambat = 2082 | 2083 | 2084;
+export type CoreChunkId = '2082' | '2083-early' | '2083' | '2084';
 
-const coreTables = new Map<number, CompactEventsTable>([[2083, COMPACT_EVENTS_2083]]);
-const pendingCoreLoads = new Map<number, Promise<boolean>>();
+const SAMBAT_2083_EAGER_CUTOFF_ISO = '2026-10-17';
+
+const coreChunks = new Map<CoreChunkId, CompactEventsTable>([['2083', COMPACT_EVENTS_2083]]);
+const pendingCoreLoads = new Map<CoreChunkId, Promise<boolean>>();
 const decodedCache = new Map<string, HistoricalEvent[]>();
 
 export function isCoreLiteSambat(sambat: number): sambat is CoreLiteSambat {
   return sambat === 2082 || sambat === 2083 || sambat === 2084;
 }
 
-export function hasLoadedCoreEventsForSambat(sambat: number): boolean {
-  return coreTables.has(sambat);
+export function getCoreChunkIdForDate(isoDate: string, sambat: number): CoreChunkId | null {
+  if (sambat === 2082) return '2082';
+  if (sambat === 2083) {
+    return isoDate < SAMBAT_2083_EAGER_CUTOFF_ISO ? '2083-early' : '2083';
+  }
+  if (sambat === 2084) return '2084';
+  return null;
 }
 
-export function loadCoreEventsForSambat(sambat: CoreLiteSambat): Promise<boolean> {
-  if (coreTables.has(sambat)) {
+export function hasLoadedCoreChunk(chunkId: CoreChunkId): boolean {
+  return coreChunks.has(chunkId);
+}
+
+export function hasLoadedCoreEventsForSambat(sambat: number, isoDate?: string): boolean {
+  if (!isCoreLiteSambat(sambat)) return false;
+  if (isoDate) {
+    const chunkId = getCoreChunkIdForDate(isoDate, sambat);
+    return chunkId ? coreChunks.has(chunkId) : false;
+  }
+  return coreChunks.has(String(sambat) as CoreChunkId);
+}
+
+export function loadCoreEventsChunk(chunkId: CoreChunkId): Promise<boolean> {
+  if (coreChunks.has(chunkId)) {
     return Promise.resolve(true);
   }
-  const existing = pendingCoreLoads.get(sambat);
+  const existing = pendingCoreLoads.get(chunkId);
   if (existing) {
     return existing;
   }
 
   const promise = (async () => {
     try {
-      if (sambat === 2082) {
+      if (chunkId === '2082') {
         const mod = await import('../data/eventsLite2082');
-        coreTables.set(2082, mod.COMPACT_EVENTS_2082);
+        coreChunks.set('2082', mod.COMPACT_EVENTS_2082);
         return true;
       }
-      if (sambat === 2084) {
+      if (chunkId === '2083-early') {
+        const mod = await import('../data/eventsLite2083Early');
+        coreChunks.set('2083-early', mod.COMPACT_EVENTS_2083_EARLY);
+        return true;
+      }
+      if (chunkId === '2084') {
         const mod = await import('../data/eventsLite2084');
-        coreTables.set(2084, mod.COMPACT_EVENTS_2084);
+        coreChunks.set('2084', mod.COMPACT_EVENTS_2084);
         return true;
       }
       return true;
     } catch {
       return false;
     } finally {
-      pendingCoreLoads.delete(sambat);
+      pendingCoreLoads.delete(chunkId);
     }
   })();
 
-  pendingCoreLoads.set(sambat, promise);
+  pendingCoreLoads.set(chunkId, promise);
   return promise;
+}
+
+export function loadCoreEventsForSambat(sambat: CoreLiteSambat): Promise<boolean> {
+  if (sambat === 2083) {
+    return loadCoreEventsChunk('2083-early');
+  }
+  return loadCoreEventsChunk(String(sambat) as CoreChunkId);
 }
 
 export function getLiteEventsForDate(isoDate: string, sambat?: number): HistoricalEvent[] {
   const cached = decodedCache.get(isoDate);
   if (cached) return cached;
   const resolvedSambat = sambat ?? getBikramiSolarDate(isoDate).sambat;
-  const table = coreTables.get(resolvedSambat);
+  const chunkId = getCoreChunkIdForDate(isoDate, resolvedSambat);
+  if (!chunkId) return [];
+  const table = coreChunks.get(chunkId);
   if (!table) return [];
   const decoded = decodeCompactEventTuples(isoDate, table[isoDate]);
   decodedCache.set(isoDate, decoded);
@@ -70,8 +105,9 @@ export function getLiteEventsForDate(isoDate: string, sambat?: number): Historic
 
 /**
  * Lightweight JantriDay builder for initial calendar grid and TodayHero render.
- * Uses the eagerly bundled Sambat 2083 tuple index and lazily loaded Sambat 2082/2084
- * tuple chunks, falling back to an optional perpetual events resolver for 2085+ / 1900–2081.
+ * Uses the eagerly bundled Katak–Phagun 2083 tuple index and lazily loaded
+ * 2082 / early-2083 / 2084 tuple chunks, falling back to an optional perpetual
+ * events resolver for 2085+ / 1900–2081.
  */
 export function getJantriDayLite(
   isoDate: string,
@@ -83,9 +119,9 @@ export function getJantriDayLite(
   const solar = getBikramiSolarDate(isoDate);
   const lunar = getLunarInfoCached(isoDate);
 
-  const isCoreSambat = isCoreLiteSambat(solar.sambat);
-  const events = isCoreSambat
-    ? hasLoadedCoreEventsForSambat(solar.sambat)
+  const chunkId = getCoreChunkIdForDate(isoDate, solar.sambat);
+  const events = chunkId
+    ? hasLoadedCoreChunk(chunkId)
       ? getLiteEventsForDate(isoDate, solar.sambat)
       : perpetualResolver
         ? perpetualResolver(isoDate, solar.sambat)

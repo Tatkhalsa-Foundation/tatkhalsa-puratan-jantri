@@ -31,12 +31,13 @@ import {
   SUPPORTED_MIN_MONTH,
 } from './utils/bikramiCore';
 import {
+  getCoreChunkIdForDate,
   getJantriDayLite,
   getMonthCalendarGridLite,
   getSolarMonthCalendarGridLite,
-  hasLoadedCoreEventsForSambat,
-  isCoreLiteSambat,
-  loadCoreEventsForSambat,
+  hasLoadedCoreChunk,
+  loadCoreEventsChunk,
+  type CoreChunkId,
   type PerpetualEventsResolver,
 } from './utils/jantriLite';
 import {lazyWithRetry} from './utils/lazyWithRetry';
@@ -361,23 +362,24 @@ export default function App() {
     ],
   );
 
-  // Lazily load compact Sambat 2082 or 2084 event tuples only when visible grid/today touches them
+  // Lazily load compact Sambat 2082, Chet–Assu 2083, or 2084 event tuples only when visible grid/today touches them
   useEffect(() => {
-    const needed = new Set<2082 | 2083 | 2084>();
-    const consider = (sambat: number) => {
-      if (isCoreLiteSambat(sambat) && !hasLoadedCoreEventsForSambat(sambat)) {
-        needed.add(sambat);
+    const needed = new Set<CoreChunkId>();
+    const consider = (isoDate: string, sambat: number) => {
+      const chunkId = getCoreChunkIdForDate(isoDate, sambat);
+      if (chunkId && !hasLoadedCoreChunk(chunkId)) {
+        needed.add(chunkId);
       }
     };
-    consider(todayRecord.solar.sambat);
-    consider(tomorrowSummary.tomorrowDay.solar.sambat);
+    consider(todayRecord.isoDate, todayRecord.solar.sambat);
+    consider(tomorrowSummary.tomorrowDay.isoDate, tomorrowSummary.tomorrowDay.solar.sambat);
     for (const cell of monthGrid) {
-      consider(cell.solar.sambat);
+      consider(cell.isoDate, cell.solar.sambat);
     }
     if (needed.size === 0) return;
 
     let cancelled = false;
-    Promise.all([...needed].map((y) => loadCoreEventsForSambat(y))).then((results) => {
+    Promise.all([...needed].map((chunkId) => loadCoreEventsChunk(chunkId))).then((results) => {
       if (!cancelled && results.some(Boolean)) {
         setCoreEventsRevision((r) => r + 1);
       }
@@ -385,7 +387,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [todayRecord.solar.sambat, tomorrowSummary.tomorrowDay.solar.sambat, monthGrid]);
+  }, [todayRecord.isoDate, todayRecord.solar.sambat, tomorrowSummary.tomorrowDay.isoDate, tomorrowSummary.tomorrowDay.solar.sambat, monthGrid]);
 
   const activeMonthMeta = getBikramiMonthMeta(activeMonthId);
 

@@ -1776,16 +1776,6 @@ CATEGORIES:SHAHEEDI\,Tat Khalsa Puratan Jantri
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:puranmashi-2026-06-29@calendar.tatkhalsa.in
-DTSTAMP:20260314T000000Z
-DTSTART;VALUE=DATE:20260629
-DTEND;VALUE=DATE:20260630
-SUMMARY:Jeth Puranmashi / ਜੇਠ ਪੂਰਨਮਾਸ਼ੀ (15 Harh)
-DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Sudhi 15 (Puranmashi). Solar Date: 15 Harh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 05:28 AM\, 30 Jun\nhttps://calendar.tatkhalsa.in/
-CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:event-2083-parkash-bhagat-kabir-ranjit-singh@calendar.tatkhalsa.in
 DTSTAMP:20260314T000000Z
 DTSTART;VALUE=DATE:20260629
@@ -1803,6 +1793,16 @@ DTEND;VALUE=DATE:20260630
 SUMMARY:Barsi — Sher-e-Punjab Maharaja Ranjit Singh Ji (Sarkar-e-Khalsa) · ਬਰਸੀ — ਸ਼ੇਰ-ਏ-ਪੰਜਾਬ ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ ਜੀ (ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ)
 DESCRIPTION:15 Harh 2083 · 15 Harh\, Sambat 2083 (15 Harh\, Sambat 1896)\nRule: Fixed Desi Solar Parvishta (Surya Siddhanta Sankranti)\nAnnual Barsi of Sher-e-Punjab Maharaja Ranjit Singh Ji (1780–1839)\, founder of the sovereign Khalsa Empire (Sarkar-e-Khalsa) who gold-plated Sri Harmandir Sahib.\nSources: Mahan Kosh & Umdat-ut-Tawarikh (Entry: Ranjit Singh Maharaja · 15 Harh\, Sambat 1896 (Lahore))\nhttps://calendar.tatkhalsa.in/
 CATEGORIES:BARSI\,Tat Khalsa Puratan Jantri
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:puranmashi-2026-06-30@calendar.tatkhalsa.in
+DTSTAMP:20260314T000000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:Jeth Puranmashi / ਜੇਠ ਪੂਰਨਮਾਸ਼ੀ (16 Harh)
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Jeth Sudhi 15 (Puranmashi). Solar Date: 16 Harh\, Sambat 2083. Tithi ends (Sri Anandpur Sahib IST): 05:28 AM\, 30 Jun\nhttps://calendar.tatkhalsa.in/
+CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -3301,7 +3301,7 @@ DTSTAMP:20260314T000000Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:Harh Puranmashi / ਹਾੜ੍ਹ ਪੂਰਨਮਾਸ਼ੀ (2 Sawan)
-DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Sudhi 15 (Puranmashi). Solar Date: 2 Sawan\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 09:17 PM\, 18 Jul\nhttps://calendar.tatkhalsa.in/
+DESCRIPTION:Puratan Bikrami Lunar Tithi: Harh Sudhi 15 (Puranmashi). Solar Date: 2 Sawan\, Sambat 2084. Tithi ends (Sri Anandpur Sahib IST): 09:16 PM\, 18 Jul\nhttps://calendar.tatkhalsa.in/
 CATEGORIES:Puranmashi\,Tat Khalsa Puratan Jantri
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -3561,7 +3561,7 @@ DTSTAMP:20260314T000000Z
 DTSTART;VALUE=DATE:20271012
 DTEND;VALUE=DATE:20271013
 SUMMARY:Janam Divas — Brahmgyani Baba Budha Ji · ਜਨਮ ਦਿਹਾੜਾ — ਬ੍ਰਹਮਗਿਆਨੀ ਬਾਬਾ ਬੁੱਢਾ ਜੀ
-DESCRIPTION:26 Assu 2084 · Assu Sudhi 12 (26 Assu\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 04:16 PM\, 12 Oct\nBirth commemoration of Baba Budha Ji (1563 Bikrami)\, First Head Granthi of Sachkhand Sri Harmandir Sahib who performed Gurgaddi Tilak for five Gurus.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 4\, Ansu 25 · First Parkash of Adi Granth & Granthi Seva of Baba Budha Ji) | Sri Guru Granth Sahib Ji (Ang 272 · Sukhmani Sahib (Ashtpadi 8 — Attributes of a Brahmgyani))\nhttps://calendar.tatkhalsa.in/
+DESCRIPTION:26 Assu 2084 · Assu Sudhi 12 (26 Assu\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 04:15 PM\, 12 Oct\nBirth commemoration of Baba Budha Ji (1563 Bikrami)\, First Head Granthi of Sachkhand Sri Harmandir Sahib who performed Gurgaddi Tilak for five Gurus.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Raas 4\, Ansu 25 · First Parkash of Adi Granth & Granthi Seva of Baba Budha Ji) | Sri Guru Granth Sahib Ji (Ang 272 · Sukhmani Sahib (Ashtpadi 8 — Attributes of a Brahmgyani))\nhttps://calendar.tatkhalsa.in/
 CATEGORIES:BARSI\,Tat Khalsa Puratan Jantri
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -4191,7 +4191,7 @@ DTSTAMP:20260314T000000Z
 DTSTART;VALUE=DATE:20280131
 DTEND;VALUE=DATE:20280201
 SUMMARY:Basant Panchmi — Gurdwara Dukhniwaran Sahib & Chheharta Sahib Jor Mela · ਬਸੰਤ ਪੰਚਮੀ — ਗੁਰਦੁਆਰਾ ਦੂਖ ਨਿਵਾਰਨ ਸਾਹਿਬ ਅਤੇ ਛੇਹਰਟਾ ਸਾਹਿਬ ਜੋੜ ਮੇਲਾ
-DESCRIPTION:17 Magh 2084 · Magh Sudhi 5 (Panchmi · 17 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 09:30 AM\, 1 Feb\nTraditional Sikh observance of Magh Sudhi Panchmi commemorating Sri Guru Tegh Bahadur Ji’s healing grace at Patiala (Dukhniwaran Sahib) and Chheharta Sahib.\nSources: Sri Guru Granth Sahib Ji (Ang 1180 · Raag Basant Mahalla 5) | Sri Gurpratap Suraj Granth Sahib Ji (Raas 11 · Lehal Village (Dukhniwaran Sahib) Magh Sudhi Panchmi Hukam)\nhttps://calendar.tatkhalsa.in/
+DESCRIPTION:17 Magh 2084 · Magh Sudhi 5 (Panchmi · 17 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 07:17 AM\, 31 Jan\nTraditional Sikh observance of Magh Sudhi Panchmi commemorating Sri Guru Tegh Bahadur Ji’s healing grace at Patiala (Dukhniwaran Sahib) and Chheharta Sahib.\nSources: Sri Guru Granth Sahib Ji (Ang 1180 · Raag Basant Mahalla 5) | Sri Gurpratap Suraj Granth Sahib Ji (Raas 11 · Lehal Village (Dukhniwaran Sahib) Magh Sudhi Panchmi Hukam)\nhttps://calendar.tatkhalsa.in/
 CATEGORIES:KHALSA\,Tat Khalsa Puratan Jantri
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -4201,7 +4201,7 @@ DTSTAMP:20260314T000000Z
 DTSTART;VALUE=DATE:20280131
 DTEND;VALUE=DATE:20280201
 SUMMARY:Parkash Purab — Sahibzada Baba Ajit Singh Ji · ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ
-DESCRIPTION:17 Magh 2084 · Magh Sudhi 5 (17 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 09:30 AM\, 1 Feb\nBirth commemoration of Eldest Sahibzada Baba Ajit Singh Ji (1743 Bikrami / 1687 CE) at Paonta Sahib\, unconquerable warrior of Garhi Chamkaur.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Rut 2\, Ansu 29 · Paonta Sahib Parkash of Sahibzada Baba Ajit Singh Ji) | Bhatt Vahi Talaunda (Magh 1743 Bikrami · Birth Record of Eldest Sahibzada)\nhttps://calendar.tatkhalsa.in/
+DESCRIPTION:17 Magh 2084 · Magh Sudhi 5 (17 Magh\, Sambat 2084)\nTithi ends (Sri Anandpur Sahib IST): 07:17 AM\, 31 Jan\nBirth commemoration of Eldest Sahibzada Baba Ajit Singh Ji (1743 Bikrami / 1687 CE) at Paonta Sahib\, unconquerable warrior of Garhi Chamkaur.\nSources: Sri Gurpratap Suraj Granth Sahib Ji (Rut 2\, Ansu 29 · Paonta Sahib Parkash of Sahibzada Baba Ajit Singh Ji) | Bhatt Vahi Talaunda (Magh 1743 Bikrami · Birth Record of Eldest Sahibzada)\nhttps://calendar.tatkhalsa.in/
 CATEGORIES:GURPURAB\,Tat Khalsa Puratan Jantri
 TRANSP:TRANSPARENT
 END:VEVENT

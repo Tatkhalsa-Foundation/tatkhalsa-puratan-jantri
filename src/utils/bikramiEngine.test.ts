@@ -1272,25 +1272,33 @@ test('App renders default calendar synchronously and EventsDirectoryView / TabEr
   assert.equal(isChunkLoadError(new Error('Unrelated error')), false);
 });
 
-test('Audit fixes: lazy 2082/2084 lite chunks, valid llms.txt markdown formatting, and Apache security headers', async () => {
+test('Audit fixes: lazy 2082/early-2083/2084 lite chunks, optimized logo.webp, valid llms.txt markdown formatting, and Apache security headers', async () => {
   const {getJantriDayLite, hasLoadedCoreEventsForSambat, loadCoreEventsForSambat} = await import('./jantriLite');
 
-  // Sambat 2083 is eagerly available; 2082 & 2084 load cleanly on demand
+  // Katak–Phagun Sambat 2083 is eagerly available; Chet–Assu 2083, 2082 & 2084 load cleanly on demand
   assert.equal(hasLoadedCoreEventsForSambat(2083), true);
   const nov24_2083 = getJantriDayLite('2026-11-24');
   assert.ok(nov24_2083.events.some((e) => /557th Parkash/i.test(e.titleEn)));
 
+  const loaded2083Early = await loadCoreEventsForSambat(2083);
   const loaded2082 = await loadCoreEventsForSambat(2082);
   const loaded2084 = await loadCoreEventsForSambat(2084);
+  assert.equal(loaded2083Early, true);
   assert.equal(loaded2082, true);
   assert.equal(loaded2084, true);
+  assert.equal(hasLoadedCoreEventsForSambat(2083, '2026-04-14'), true);
   assert.equal(hasLoadedCoreEventsForSambat(2082), true);
   assert.equal(hasLoadedCoreEventsForSambat(2084), true);
 
+  const vaisakhi2083 = getJantriDayLite('2026-04-14');
+  assert.ok(vaisakhi2083.events.some((e) => /Vaisakhi|Khalsa/i.test(e.titleEn)));
   const vaisakhi2084 = getJantriDayLite('2027-04-14');
   assert.ok(vaisakhi2084.events.some((e) => /Vaisakhi|Khalsa/i.test(e.titleEn)));
   const parkash2082 = getJantriDayLite('2025-11-05');
   assert.ok(parkash2082.events.some((e) => /556th Parkash/i.test(e.titleEn)));
+
+  const logoWebpBytes = readFileSync(join(process.cwd(), 'public', 'logo.webp')).byteLength;
+  assert.ok(logoWebpBytes <= 3500, `Expected compact 80x80 logo.webp <= 3.5 KB, got ${logoWebpBytes} bytes`);
 
   // Verify public/llms.txt structure & Markdown links per llmstxt.org spec
   const llmsTxt = readFileSync(join(process.cwd(), 'public', 'llms.txt'), 'utf8');
