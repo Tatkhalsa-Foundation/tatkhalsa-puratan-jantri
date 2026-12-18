@@ -531,6 +531,26 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                           </span>
                         </>
                       )}
+                      {item.verificationStatus === 'conflict' && (
+                        <>
+                          <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
+                            ·
+                          </span>
+                          <span className="inline-flex items-center rounded-sm border border-amber-700/40 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900 dark:text-amber-200">
+                            {isPa ? 'ਮਿਤੀ ਮਤਭੇਦ — ਪੜਤਾਲ ਲੋੜੀਂਦੀ' : 'Date conflict — needs verification'}
+                          </span>
+                        </>
+                      )}
+                      {item.verificationStatus === 'traditional-unverified' && (
+                        <>
+                          <span aria-hidden="true" className="text-[var(--accent-gold-text)]">
+                            ·
+                          </span>
+                          <span className="inline-flex items-center rounded-sm border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                            Traditional — not verified
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <h2 className="font-display text-xl font-semibold text-[var(--text-heading)] leading-snug">
@@ -544,6 +564,17 @@ export const EventsDirectoryView: React.FC<EventsDirectoryViewProps> = ({
                     <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-3xl">
                       {isPa ? item.summaryPa : item.summaryEn}
                     </p>
+                    {item.verificationStatus === 'conflict' &&
+                      (item.conflictNoteEn || item.conflictNotePa) && (
+                        <p className="text-xs text-amber-950 dark:text-amber-100 max-w-3xl border-l-2 border-amber-600 bg-amber-50/75 dark:bg-amber-950/30 pl-2.5 pr-2 py-1 rounded-r-sm">
+                          <span className="font-semibold">
+                            {isPa ? 'ਮਿਤੀ ਮਤਭੇਦ: ' : 'Date conflict — needs verification: '}
+                          </span>
+                          {isPa
+                            ? item.conflictNotePa ?? item.conflictNoteEn
+                            : item.conflictNoteEn ?? item.conflictNotePa}
+                        </p>
+                      )}
                     {(item.puratanVariantNote || item.puratanVariantNotePa) && (
                       <p className="text-xs text-[var(--text-secondary)] max-w-3xl border-l-2 border-[var(--accent-gold)] pl-2.5">
                         <span className="font-semibold text-[var(--text-heading)]">

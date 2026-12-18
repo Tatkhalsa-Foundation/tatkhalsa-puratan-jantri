@@ -100,6 +100,11 @@ export type EventCalendarType =
   | 'modern_gregorian'
   | 'commemorative_unrecorded';
 
+export type EventVerificationStatus =
+  | 'verified'
+  | 'conflict'
+  | 'traditional-unverified';
+
 export interface HistoricalEvent {
   id: string;
   date: string; // YYYY-MM-DD
@@ -110,6 +115,11 @@ export interface HistoricalEvent {
    * coincidental tithis on fixed-Gregorian or unrecorded-tithi commemorations.
    */
   calendarType: EventCalendarType;
+  /** Optional historical verification status ('conflict' or 'traditional-unverified'). */
+  verificationStatus?: EventVerificationStatus;
+  /** Explicit conflicting dates and sources when verificationStatus === 'conflict'. */
+  conflictNoteEn?: string;
+  conflictNotePa?: string;
   subGroups?: readonly HistoricalSubGroup[];
   titleEn: string;
   titlePa: string;
@@ -136,6 +146,9 @@ export interface DirectoryObservance {
   sambat: number;
   category: DirectoryCategory;
   calendarType: EventCalendarType;
+  verificationStatus?: EventVerificationStatus;
+  conflictNoteEn?: string;
+  conflictNotePa?: string;
   subGroups?: readonly HistoricalSubGroup[];
   titleEn: string;
   titlePa: string;

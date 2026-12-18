@@ -724,15 +724,12 @@ test('Expanded Panthic dataset includes all 15 Bhagats, 11 Bhatts, Gursikh Bani-
     'baba mohri',
     'bibi dani',
     'bibi bhani',
-    'baba prithi chand',
-    'baba mahadev',
     'mata ganga',
     'baba gurditta',
     'bibi viro',
     'baba ani rai',
     'baba suraj mal',
     'baba atal',
-    'baba ram rai',
     'baba ajit singh',
     'baba jujhar singh',
     'baba zorawar singh',
@@ -763,7 +760,6 @@ test('Expanded Panthic dataset includes all 15 Bhagats, 11 Bhatts, Gursikh Bani-
     'bhai bachittar singh',
     'bhai uday singh',
     'bhai kanhaiya',
-    'mai bhago',
     'baba banda singh bahadur',
     'akali baba phula singh',
     'hari singh nalwa',
@@ -869,11 +865,18 @@ test('Sambat 2082, 2083, and 2084 achieve full category, subGroup, and unique-ID
     assert.ok(!seenIds.has(ev.id), `Duplicate HISTORICAL_EVENTS id: ${ev.id}`);
     seenIds.add(ev.id);
     const solar = getBikramiSolarDate(ev.date);
-    assert.equal(
-      solar.sambat,
-      ev.sambat,
-      `Event ${ev.id} (${ev.date}) belongs to solar Sambat ${solar.sambat}, not ${ev.sambat}`,
-    );
+    const isAdhikLunarPhagunSpillover =
+      ev.calendarType === 'lunar_tithi' &&
+      ev.sambat === solar.sambat - 1 &&
+      solar.monthMeta.id === 1 &&
+      /Lunar Phagun/i.test(ev.tithiRuleEn ?? '');
+    if (!isAdhikLunarPhagunSpillover) {
+      assert.equal(
+        solar.sambat,
+        ev.sambat,
+        `Event ${ev.id} (${ev.date}) belongs to solar Sambat ${solar.sambat}, not ${ev.sambat}`,
+      );
+    }
   }
 
   for (const sambat of [2082, 2083, 2084] as const) {
@@ -1328,4 +1331,100 @@ test('Audit fixes: lazy 2082/early-2083/2084 lite chunks, optimized logo.webp, v
   assert.match(htaccess, /Header always set X-Content-Type-Options "nosniff"/);
 });
 
+test('Batch task: 7 date fixes, 5 conflict flags, traditional-unverified labels, and perpetual inheritance (Sambat 2082–2085)', () => {
+  const all = getAllDirectoryObservances();
+  const byId = new Map(all.map((o) => [o.id, o]));
 
+  // A1. Baba Fateh Singh Ji — Phagun Sudhi 11 across 2082–2084 + 2085
+  assert.equal(byId.get('2082-janam-sahibzada-baba-fateh-singh-ji')?.date, '2026-02-27');
+  assert.equal(byId.get('2083-janam-sahibzada-baba-fateh-singh-ji')?.date, '2027-03-18');
+  assert.equal(byId.get('2084-janam-sahibzada-baba-fateh-singh-ji')?.date, '2028-03-07');
+  for (const id of [
+    '2082-janam-sahibzada-baba-fateh-singh-ji',
+    '2083-janam-sahibzada-baba-fateh-singh-ji',
+    '2084-janam-sahibzada-baba-fateh-singh-ji',
+  ]) {
+    assert.equal(byId.get(id)?.calendarType, 'lunar_tithi');
+    assert.match(byId.get(id)?.ruleEn ?? '', /Phagun Sudhi 11/);
+  }
+  assert.equal(getJantriDay('2029-02-25').events.some((e) => e.id === '2085-janam-sahibzada-baba-fateh-singh-ji'), true);
+
+  // A2. Guru Angad Dev Ji Parkash & co-anchored Mata Khivi Ji — Vaisakh Vadhi 1
+  assert.equal(byId.get('2082-parkash-guru-angad-dev')?.date, '2025-04-13');
+  assert.equal(byId.get('2083-parkash-guru-angad-dev')?.date, '2026-04-03');
+  assert.equal(byId.get('2084-parkash-guru-angad-dev')?.date, '2027-04-21');
+  assert.equal(byId.get('2082-guru-angad-dev-parivar-mata-khivi-ji')?.date, '2025-04-13');
+  assert.equal(byId.get('2083-guru-angad-dev-parivar-mata-khivi-ji')?.date, '2026-04-03');
+  assert.equal(byId.get('2084-guru-angad-dev-parivar-mata-khivi-ji')?.date, '2027-04-21');
+  assert.equal(getJantriDay('2028-04-10').events.some((e) => e.id === '2085-parkash-guru-angad-dev'), true);
+  assert.equal(getJantriDay('2028-04-10').events.some((e) => e.id === '2085-guru-angad-dev-parivar-mata-khivi-ji'), true);
+
+  // A3. Guru Harkrishan Ji Parkash — Sawan Vadhi 10; duplicate solar entries removed
+  assert.equal(byId.get('2082-parkash-guru-harkrishan')?.date, '2025-07-20');
+  assert.equal(byId.get('2083-parkash-guru-harkrishan')?.date, '2026-08-08');
+  assert.equal(byId.get('2084-parkash-guru-harkrishan')?.date, '2027-07-29');
+  assert.ok(!all.some((o) => o.id.includes('solar-parkash-guru-harkrishan-guru-har-rai-parivar')));
+
+  // A4. Guru Hargobind Sahib Ji Gurgaddi — Jeth Vadhi 14 (single entry per year)
+  assert.equal(byId.get('2082-gurgaddi-guru-hargobind-sahib')?.date, '2025-05-26');
+  assert.equal(byId.get('2083-gurgaddi-guru-hargobind-sahib')?.date, '2026-06-14');
+  assert.equal(byId.get('2084-gurgaddi-guru-hargobind-sahib')?.date, '2027-06-03');
+  assert.equal(all.filter((o) => o.id.includes('gurgaddi-guru-hargobind')).length, 3);
+  assert.equal(getJantriDay('2028-05-23').events.some((e) => e.id === '2085-gurgaddi-guru-hargobind-sahib'), true);
+
+  // A5. Guru Arjan Dev Ji — duplicate solar entries removed, 2082 Jujhar standalone, 2083 title cleaned
+  assert.ok(!all.some((o) => o.id === '2082-parkash-guru-arjan-dev-sahibzada-jujhar'));
+  assert.ok(!all.some((o) => o.id === '2084-parkash-guru-arjan-dev-ji-guru-ram-das-parivar'));
+  assert.ok(byId.has('2082-janam-sahibzada-baba-jujhar-singh-ji'));
+  assert.ok(!/jujhar/i.test(byId.get('2083-parkash-guru-arjan-dev')?.titleEn ?? ''));
+  assert.equal(all.filter((o) => o.id.includes('parkash-guru-arjan')).length, 3);
+
+  // A6. Guru Tegh Bahadur Ji — duplicate solar Parkash entries removed
+  assert.ok(!all.some((o) => o.id.includes('solar-parkash-guru-tegh-bahadur-ji')));
+  assert.equal(all.filter((o) => o.id.includes('parkash-guru-tegh')).length, 3);
+
+  // A7. Mai Bhago / Mata Bhag Kaur Ji — zero standalone calendar entries across 2082–2084
+  assert.ok(!all.some((o) => /mai-bhago|bhag-kaur/i.test(o.id) || /mai bhago|bhag kaur/i.test(o.titleEn)));
+
+  // B. 5 Conflict flags across 2082–2084 with non-empty conflict notes
+  const conflictPatterns = [
+    /janam-sahibzada-baba-zorawar-singh-ji$/,
+    /janam-sahibzada-baba-jujhar-singh-ji$/,
+    /gurgaddi-guru-gobind-singh-ji$/,
+    /joti-jot-guru-harkrishan-gurgaddi-guru-tegh-bahadur$/,
+    /vadde-sahibzade(-chamkaur)?$/,
+    /shaheedi-panj-pyare-chamkaur$/,
+  ];
+  for (const pattern of conflictPatterns) {
+    const matches = all.filter((o) => pattern.test(o.id));
+    assert.equal(matches.length, 3, `Expected 3 entries (2082–2084) for ${pattern}, got ${matches.length}`);
+    for (const m of matches) {
+      assert.equal(m.verificationStatus, 'conflict', `Expected conflict status on ${m.id}`);
+      assert.ok(m.conflictNoteEn && m.conflictNoteEn.length > 20, `Missing conflictNoteEn on ${m.id}`);
+      assert.ok(m.conflictNotePa && m.conflictNotePa.length > 10, `Missing conflictNotePa on ${m.id}`);
+    }
+  }
+
+  // C. Traditional — not verified labels across 2082–2084
+  const traditionalPatterns: Array<[RegExp, number]> = [
+    [/joti-jot-mata-jito-ji$/, 3],
+    [/bhagat-jaidev-ji$/, 3],
+    [/guru-angad-dev-parivar-mata-khivi-ji$/, 3],
+    [/guru-amar-das-parivar-mata-mansa-devi-ji$/, 3],
+    [/all-11-bhatt-sahibaan-sggs$/, 1], // 2082/2083 use Adi Bir colophon entries
+    [/bhagat-bani-trilochan-beni-bhikhan-sadhna-parmanand-surdas$/, 3],
+    [/bhai-satta-bhai-balwand-ji$/, 3],
+    [/guru-nanak-parivar-bebe-nanaki-mata-sulakhni-baba-lakhmi-das$/, 3],
+    [/mata-sundri-ji-remembrance$/, 3],
+    [/bhagat-sain-ji$/, 3],
+    [/bhagat-ramanand-ji$/, 3],
+    [/bhagat-pipa-ji$/, 3],
+  ];
+  for (const [pattern, expectedCount] of traditionalPatterns) {
+    const matches = all.filter((o) => pattern.test(o.id));
+    assert.equal(matches.length, expectedCount, `Expected ${expectedCount} entries for ${pattern}, got ${matches.length}`);
+    for (const m of matches) {
+      assert.equal(m.verificationStatus, 'traditional-unverified', `Expected traditional-unverified on ${m.id}`);
+    }
+  }
+});

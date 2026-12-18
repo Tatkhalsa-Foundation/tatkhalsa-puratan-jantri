@@ -212,11 +212,21 @@ export function getDirectoryObservancesForSambat(sambat: number): readonly Direc
       rulePa: ev.tithiRulePa,
       summaryEn: ev.summaryEn,
       summaryPa: ev.summaryPa,
+      ...(ev.verificationStatus ? {verificationStatus: ev.verificationStatus} : {}),
+      ...(ev.conflictNoteEn ? {conflictNoteEn: ev.conflictNoteEn} : {}),
+      ...(ev.conflictNotePa ? {conflictNotePa: ev.conflictNotePa} : {}),
       ...(ev.puratanVariantNote ? {puratanVariantNote: ev.puratanVariantNote} : {}),
       ...(ev.puratanVariantNotePa ? {puratanVariantNotePa: ev.puratanVariantNotePa} : {}),
       citationCount: ev.citations.length,
-      sourceSearchText: ev.citations
-        .map((c) => `${c.sourceEn} ${c.sourcePa} ${c.referenceEn} ${c.referencePa}`)
+      sourceSearchText: [
+        ...ev.citations.map((c) => `${c.sourceEn} ${c.sourcePa} ${c.referenceEn} ${c.referencePa}`),
+        ev.verificationStatus === 'traditional-unverified'
+          ? 'Traditional — not verified'
+          : ev.verificationStatus === 'conflict'
+            ? `Date conflict — needs verification ${ev.conflictNoteEn ?? ''} ${ev.conflictNotePa ?? ''}`
+            : '',
+      ]
+        .filter(Boolean)
         .join(' '),
       pothiUrl: ev.pothiUrl ?? ev.citations.find((c) => c.pothiUrl)?.pothiUrl,
     });

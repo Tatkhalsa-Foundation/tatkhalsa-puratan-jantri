@@ -417,6 +417,22 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
                       >
                         {getCalendarTypeLabel(ev.calendarType, isPa)}
                       </span>
+                      {ev.verificationStatus === 'conflict' && (
+                        <span
+                          data-testid={`verification-badge-${ev.id}`}
+                          className="inline-flex items-center rounded-sm border border-amber-700/40 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900 dark:text-amber-200"
+                        >
+                          {isPa ? 'ਮਿਤੀ ਮਤਭੇਦ — ਪੜਤਾਲ ਲੋੜੀਂਦੀ' : 'Date conflict — needs verification'}
+                        </span>
+                      )}
+                      {ev.verificationStatus === 'traditional-unverified' && (
+                        <span
+                          data-testid={`verification-badge-${ev.id}`}
+                          className="inline-flex items-center rounded-sm border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]"
+                        >
+                          Traditional — not verified
+                        </span>
+                      )}
                     </div>
                     <h3 className="mt-1 font-display text-xl sm:text-2xl font-semibold text-[var(--text-heading)] leading-snug">
                       {isPa ? ev.titlePa : ev.titleEn}
@@ -428,16 +444,52 @@ export const EventColophonDrawer: React.FC<EventColophonDrawerProps> = ({
                     )}
                   </div>
 
-                  {ev.calendarType === 'commemorative_unrecorded' && (
+                  {ev.verificationStatus === 'conflict' && (
                     <div
-                      data-testid={`commemorative-notice-${ev.id}`}
-                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] leading-relaxed"
+                      data-testid={`conflict-callout-${ev.id}`}
+                      className="rounded-md border border-amber-700/35 bg-amber-50/90 dark:bg-amber-950/35 px-3.5 py-2.5 text-xs space-y-1 text-amber-950 dark:text-amber-100 leading-relaxed"
                     >
-                      {isPa
-                        ? 'ਨੋਟ: ਪੁਰਾਤਨ ਇਤਿਹਾਸਕ ਸਰੋਤਾਂ ਵਿੱਚ ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ ਹੈ; ਇਹ ਦਿਨ ਪੰਥਕ ਯਾਦਗਾਰੀ ਦਿਹਾੜੇ ਵਜੋਂ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।'
-                        : 'Archival Note: Exact historical tithi or solar date is unrecorded in surviving Puratan sources; observed as a Panthic commemorative remembrance.'}
+                      <p className="font-semibold">
+                        {isPa
+                          ? 'ਮਿਤੀ ਮਤਭੇਦ — ਪੜਤਾਲ ਲੋੜੀਂਦੀ (Date conflict — needs verification)'
+                          : 'Date conflict — needs verification'}
+                      </p>
+                      <p>
+                        {isPa
+                          ? ev.conflictNotePa ?? ev.conflictNoteEn
+                          : ev.conflictNoteEn ?? ev.conflictNotePa}
+                      </p>
+                      {isBi && ev.conflictNotePa && ev.conflictNoteEn && (
+                        <p className="font-gurmukhi opacity-90">{ev.conflictNotePa}</p>
+                      )}
                     </div>
                   )}
+
+                  {ev.verificationStatus === 'traditional-unverified' && (
+                    <div
+                      data-testid={`unverified-notice-${ev.id}`}
+                      className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] leading-relaxed"
+                    >
+                      <span className="font-semibold text-[var(--text-primary)]">
+                        Traditional — not verified.
+                      </span>{' '}
+                      {isPa
+                        ? 'ਇਹ ਮਿਤੀ ਪਰੰਪਰਿਕ ਤੌਰ ’ਤੇ ਮਨਾਈ ਜਾਂਦੀ ਹੈ, ਪਰ ਪ੍ਰਮਾਣਿਕ ਪੁਰਾਤਨ ਸਰੋਤਾਂ ਰਾਹੀਂ ਸਪਸ਼ਟ ਤੌਰ ’ਤੇ ਤਸਦੀਕ ਨਹੀਂ ਹੋ ਸਕੀ।'
+                        : 'Observed traditionally; surviving sources do not establish a verified primary date.'}
+                    </div>
+                  )}
+
+                  {ev.calendarType === 'commemorative_unrecorded' &&
+                    ev.verificationStatus !== 'traditional-unverified' && (
+                      <div
+                        data-testid={`commemorative-notice-${ev.id}`}
+                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] leading-relaxed"
+                      >
+                        {isPa
+                          ? 'ਨੋਟ: ਪੁਰਾਤਨ ਇਤਿਹਾਸਕ ਸਰੋਤਾਂ ਵਿੱਚ ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ ਹੈ; ਇਹ ਦਿਨ ਪੰਥਕ ਯਾਦਗਾਰੀ ਦਿਹਾੜੇ ਵਜੋਂ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।'
+                          : 'Archival Note: Exact historical tithi or solar date is unrecorded in surviving Puratan sources; observed as a Panthic commemorative remembrance.'}
+                      </div>
+                    )}
 
                   <p className="text-sm sm:text-[15px] text-[var(--text-primary)] leading-[1.75]">
                     {isPa ? ev.historicalContextPa : ev.historicalContextEn}

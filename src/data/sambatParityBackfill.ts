@@ -24,6 +24,12 @@ interface ParitySpec {
   puratanVariantNote?: string;
   /** Optional override for puratanVariantNote in Punjabi. */
   puratanVariantNotePa?: string;
+  /** Optional override for verificationStatus. */
+  verificationStatus?: HistoricalEvent['verificationStatus'];
+  /** Optional override for conflictNoteEn. */
+  conflictNoteEn?: string;
+  /** Optional override for conflictNotePa. */
+  conflictNotePa?: string;
 }
 
 const GURMUKHI_DIGITS = ['੦', '੧', '੨', '੩', '੪', '੫', '੬', '੭', '੮', '੯'] as const;
@@ -76,17 +82,6 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     tithiRulePa: '੧ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ (੧ ਚੇਤ, ਸੰਮਤ ੧੮੭੯)',
   },
   {
-    templateId: '2084-solar-parkash-guru-tegh-bahadur-ji',
-    id: '2082-solar-parkash-guru-tegh-bahadur-ji',
-    sambat: 2082,
-    date: '2025-04-07',
-    tithiRuleEn: '25 Chet, Sambat 2082 (Solar Date · Lunar Vaisakh Vadhi 5 on 18 Apr)',
-    tithiRulePa: '੨੫ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ (ਸੂਰਜੀ ਤਾਰੀਖ਼ · ਚੰਦਰ ਵੈਸਾਖ ਵਦੀ ੫ — ੧੮ ਅਪ੍ਰੈਲ)',
-    calendarType: 'solar_parvishta',
-    puratanVariantNote: 'This card marks the Puratan solar birth remembrance on 25 Chet (1678 Bikrami / 1621 CE OS). In Sambat 2082, the lunar Parkash Purab (Vaisakh Vadhi 5) falls on 18 April 2025.',
-    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੫ ਚੇਤ (੧੬੭੮ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਵੈਸਾਖ ਵਦੀ ੫ — ੧੮ ਅਪ੍ਰੈਲ ੨੦੨੫ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
-  },
-  {
     templateId: '2084-panj-pyare-bhai-dharam-singh-maharaja-ranjit-singh',
     id: '2082-panj-pyare-bhai-dharam-singh-maharaja-ranjit-singh',
     sambat: 2082,
@@ -108,9 +103,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2084-guru-angad-dev-parivar-mata-khivi-ji',
     id: '2082-guru-angad-dev-parivar-mata-khivi-ji',
     sambat: 2082,
-    date: '2025-04-28',
-    tithiRuleEn: '15 Vaisakh, Sambat 2082 (On Guru Angad Dev Ji Parkash)',
-    tithiRulePa: '੧੫ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
+    date: '2025-04-13',
+    tithiRuleEn: '31 Chet, Sambat 2082 (On Guru Angad Dev Ji Parkash)',
+    tithiRulePa: '੩੧ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
     calendarType: 'commemorative_unrecorded',
   },
   {
@@ -132,17 +127,6 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     calendarType: 'solar_parvishta',
     puratanVariantNote: 'This card marks the Puratan solar birth date on 16 Harh (1652 Bikrami / 1595 CE OS); in Sambat 2082 the lunar Parkash Purab (Harh Vadhi 6) falls on 17 June 2025.',
     puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੧੬ ਹਾੜ੍ਹ (੧੬੫੨ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਹਾੜ੍ਹ ਵਦੀ ੬ — ੧੭ ਜੂਨ ੨੦੨੫ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
-  },
-  {
-    templateId: '2084-solar-parkash-guru-harkrishan-guru-har-rai-parivar',
-    id: '2082-solar-parkash-guru-harkrishan-guru-har-rai-parivar',
-    sambat: 2082,
-    date: '2025-08-07',
-    tithiRuleEn: '23 Sawan, Sambat 2082 (Solar Date · Lunar Sawan Vadhi 9 on 19 Jul)',
-    tithiRulePa: '੨੩ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੨ (ਸੂਰਜੀ ਤਾਰੀਖ਼ · ਚੰਦਰ ਸਾਵਣ ਵਦੀ ੯ — ੧੯ ਜੁਲਾਈ)',
-    calendarType: 'solar_parvishta',
-    puratanVariantNote: 'This card marks the Puratan solar birth date on 23 Sawan (1713 Bikrami / 1656 CE OS); in Sambat 2082 the lunar Parkash Purab (Sawan Vadhi 9) falls on 19 July 2025.',
-    puratanVariantNotePa: 'ਇਹ ਇੰਦਰਾਜ ਪੁਰਾਤਨ ਸੂਰਜੀ ਮਿਤੀ ੨੩ ਸਾਵਣ (੧੭੧੩ ਬਿਕ੍ਰਮੀ) ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ; ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਸਾਵਣ ਵਦੀ ੯ — ੧੯ ਜੁਲਾਈ ੨੦੨੫ ਨੂੰ ਆਉਂਦਾ ਹੈ।',
   },
   {
     templateId: '2084-bhagat-bani-trilochan-beni-bhikhan-sadhna-parmanand-surdas',
@@ -373,9 +357,12 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-janam-sahibzada-baba-fateh-singh-ji',
     id: '2082-janam-sahibzada-baba-fateh-singh-ji',
     sambat: 2082,
-    date: '2025-12-14',
-    tithiRuleEn: '29 Maghar, Sambat 2082 (11 Phagun alternate tradition noted)',
-    tithiRulePa: '੨੯ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੨ (੧੧ ਫੱਗਣ ਪਰੰਪਰਾ ਸਮੇਤ)',
+    date: '2026-02-27',
+    calendarType: 'lunar_tithi',
+    tithiRuleEn: 'Phagun Sudhi 11 (15 Phagun, Sambat 2082)',
+    tithiRulePa: 'ਫੱਗਣ ਸੁਦੀ ੧੧ (੧੫ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੨)',
+    puratanVariantNote: 'Set to Phagun Sudhi 11 (Sambat 1755 Bikrami / 25 February 1699 CE OS) per Guru Kian Sakhian (Bhai Swarup Singh Kaushish, 1790) & Bhatt Vahi Multani Sindhi. Note: some calendars cite 29 Maghar as an alternate tradition.',
+    puratanVariantNotePa: 'ਗੁਰੂ ਕੀਆਂ ਸਾਖੀਆਂ (ਭਾਈ ਸਵਰੂਪ ਸਿੰਘ ਕੌਸ਼ਿਸ਼, ੧੭੯੦) ਅਤੇ ਭੱਟ ਵਹੀ ਮੁਲਤਾਨੀ ਸਿੰਧੀ ਅਨੁਸਾਰ ਫੱਗਣ ਸੁਦੀ ੧੧ (ਸੰਮਤ ੧੭੫੫ ਬਿਕ੍ਰਮੀ / ੨੫ ਫ਼ਰਵਰੀ ੧੬੯੯ ਈ. OS)। ਨੋਟ: ਕੁਝ ਜੰਤਰੀਆਂ ਵਿੱਚ ੨੯ ਮੱਘਰ ਨੂੰ ਦੂਜੀ ਪਰੰਪਰਾ ਵਜੋਂ ਦਰਸਾਇਆ ਜਾਂਦਾ ਹੈ।',
   },
   {
     templateId: '2083-barsi-sant-harnam-singh-rampur-khera',
@@ -516,9 +503,9 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2084-guru-angad-dev-parivar-mata-khivi-ji',
     id: '2083-guru-angad-dev-parivar-mata-khivi-ji',
     sambat: 2083,
-    date: '2026-04-18',
-    tithiRuleEn: '5 Vaisakh, Sambat 2083 (On Guru Angad Dev Ji Parkash)',
-    tithiRulePa: '੫ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੩ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
+    date: '2026-04-03',
+    tithiRuleEn: '21 Chet, Sambat 2083 (On Guru Angad Dev Ji Parkash)',
+    tithiRulePa: '੨੧ ਚੇਤ, ਸੰਮਤ ੨੦੮੩ (ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
   },
   {
     templateId: '2084-bhagat-jaidev-ji',
@@ -535,14 +522,6 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     date: '2026-04-30',
     tithiRuleEn: '17 Vaisakh, Sambat 2083 (On Guru Amar Das Ji Parkash)',
     tithiRulePa: '੧੭ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੩ (ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜੇ)',
-  },
-  {
-    templateId: '2084-mata-bhag-kaur-mai-bhago-ji',
-    id: '2083-mata-bhag-kaur-mai-bhago-ji',
-    sambat: 2083,
-    date: '2026-05-04',
-    tithiRuleEn: '21 Vaisakh, Sambat 2083 (Muktsar Battle — 21 Vaisakh, Sambat 1762)',
-    tithiRulePa: '੨੧ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੩ (ਮੁਕਤਸਰ ਜੰਗ — ੨੧ ਵੈਸਾਖ, ਸੰਮਤ ੧੭੬੨)',
   },
   {
     templateId: '2084-barsi-maharaja-ranjit-singh-ji',
@@ -814,9 +793,12 @@ const PARITY_SPECS: readonly ParitySpec[] = [
     templateId: '2083-janam-sahibzada-baba-fateh-singh-ji',
     id: '2084-janam-sahibzada-baba-fateh-singh-ji',
     sambat: 2084,
-    date: '2027-12-15',
-    tithiRuleEn: '29 Maghar, Sambat 2084 (11 Phagun alternate tradition noted)',
-    tithiRulePa: '੨੯ ਮੱਘਰ, ਸੰਮਤ ੨੦੮੪ (੧੧ ਫੱਗਣ ਪਰੰਪਰਾ ਸਮੇਤ)',
+    date: '2028-03-07',
+    calendarType: 'lunar_tithi',
+    tithiRuleEn: 'Phagun Sudhi 11 (24 Phagun, Sambat 2084)',
+    tithiRulePa: 'ਫੱਗਣ ਸੁਦੀ ੧੧ (੨੪ ਫੱਗਣ, ਸੰਮਤ ੨੦੮੪)',
+    puratanVariantNote: 'Set to Phagun Sudhi 11 (Sambat 1755 Bikrami / 25 February 1699 CE OS) per Guru Kian Sakhian (Bhai Swarup Singh Kaushish, 1790) & Bhatt Vahi Multani Sindhi. Note: some calendars cite 29 Maghar as an alternate tradition.',
+    puratanVariantNotePa: 'ਗੁਰੂ ਕੀਆਂ ਸਾਖੀਆਂ (ਭਾਈ ਸਵਰੂਪ ਸਿੰਘ ਕੌਸ਼ਿਸ਼, ੧੭੯੦) ਅਤੇ ਭੱਟ ਵਹੀ ਮੁਲਤਾਨੀ ਸਿੰਧੀ ਅਨੁਸਾਰ ਫੱਗਣ ਸੁਦੀ ੧੧ (ਸੰਮਤ ੧੭੫੫ ਬਿਕ੍ਰਮੀ / ੨੫ ਫ਼ਰਵਰੀ ੧੬੯੯ ਈ. OS)। ਨੋਟ: ਕੁਝ ਜੰਤਰੀਆਂ ਵਿੱਚ ੨੯ ਮੱਘਰ ਨੂੰ ਦੂਜੀ ਪਰੰਪਰਾ ਵਜੋਂ ਦਰਸਾਇਆ ਜਾਂਦਾ ਹੈ।',
   },
   {
     templateId: '2083-joti-jot-mata-jito-ji',
@@ -1045,6 +1027,9 @@ export function buildParityBackfillEvents(
       calendarType: spec.calendarType ?? template.calendarType,
       puratanVariantNote: spec.puratanVariantNote ?? template.puratanVariantNote,
       puratanVariantNotePa: spec.puratanVariantNotePa ?? template.puratanVariantNotePa,
+      verificationStatus: spec.verificationStatus ?? template.verificationStatus,
+      conflictNoteEn: spec.conflictNoteEn ?? template.conflictNoteEn,
+      conflictNotePa: spec.conflictNotePa ?? template.conflictNotePa,
       tithiRuleEn: spec.tithiRuleEn,
       tithiRulePa: spec.tithiRulePa,
       summaryEn: monthHint ? summaryEn : summaryEn,

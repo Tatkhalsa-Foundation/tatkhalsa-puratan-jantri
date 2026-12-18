@@ -253,10 +253,19 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
               : ev.calendarType === 'commemorative_unrecorded'
                 ? 'Rule: Exact Tithi Unrecorded in Puratan Sources — Commemorative Remembrance'
                 : 'Rule: Puratan Bikrami Lunar Tithi';
+        const verificationLine =
+          ev.verificationStatus === 'traditional-unverified'
+            ? ['Verification: Traditional — not verified']
+            : ev.verificationStatus === 'conflict'
+              ? [
+                  `Verification: Date conflict — needs verification${ev.conflictNoteEn ? ` — ${ev.conflictNoteEn}` : ''}`,
+                ]
+              : [];
         descLines.push(
           '',
           `${ev.titleEn} / ${ev.titlePa}`,
           `${ev.tithiRuleEn} · ${calRuleEn}`,
+          ...verificationLine,
           ev.summaryEn,
           ...(ev.puratanVariantNote ? [`Puratan Variant: ${ev.puratanVariantNote}`] : []),
           ...(citationsLine ? [`Sources: ${citationsLine}`] : []),
@@ -378,10 +387,28 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
         ruleLinePa = 'ਨਿਯਮ: ਪੁਰਾਤਨ ਸਰੋਤਾਂ ਵਿੱਚ ਸਹੀ ਤਿਥੀ ਅਣਲਿਖਤ — ਯਾਦਗਾਰੀ ਦਿਹਾੜਾ';
       }
 
+      const verificationLineEn =
+        ev.verificationStatus === 'traditional-unverified'
+          ? ['Verification: Traditional — not verified']
+          : ev.verificationStatus === 'conflict'
+            ? [
+                `Verification: Date conflict — needs verification${ev.conflictNoteEn ? ` — ${ev.conflictNoteEn}` : ''}`,
+              ]
+            : [];
+      const verificationLinePa =
+        ev.verificationStatus === 'traditional-unverified'
+          ? ['ਪ੍ਰਮਾਣਿਕਤਾ: Traditional — not verified (ਪਰੰਪਰਿਕ — ਅਪ੍ਰਮਾਣਿਤ)']
+          : ev.verificationStatus === 'conflict'
+            ? [
+                `ਪ੍ਰਮਾਣਿਕਤਾ: ਮਿਤੀ ਮਤਭੇਦ — ਪੜਤਾਲ ਲੋੜੀਂਦੀ${ev.conflictNotePa ? ` — ${ev.conflictNotePa}` : ''}`,
+              ]
+            : [];
+
       const descLines = isPa
         ? [
             `${toGurmukhiNumerals(solar.day)} ${solar.monthMeta.namePa} ${toGurmukhiNumerals(solar.sambat)} · ${ev.tithiRulePa}`,
             ruleLinePa,
+            ...verificationLinePa,
             ev.summaryPa,
             ...(ev.puratanVariantNotePa ? [`ਪੁਰਾਤਨ ਪਾਠਾਂਤਰ: ${ev.puratanVariantNotePa}`] : []),
             ...(citationsLine ? [`ਹਵਾਲੇ: ${citationsLine}`] : []),
@@ -390,6 +417,7 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
         : [
             `${solar.day} ${solar.monthMeta.nameEn} ${solar.sambat} · ${ev.tithiRuleEn}`,
             ruleLineEn,
+            ...verificationLineEn,
             ev.summaryEn,
             ...(ev.puratanVariantNote ? [`Puratan Variant: ${ev.puratanVariantNote}`] : []),
             ...(citationsLine ? [`Sources: ${citationsLine}`] : []),

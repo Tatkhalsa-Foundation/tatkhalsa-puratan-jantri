@@ -119,34 +119,37 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     ],
   },
   {
-    id: '2082-parkash-guru-arjan-dev-sahibzada-jujhar',
+    id: '2082-janam-sahibzada-baba-jujhar-singh-ji',
     date: '2025-04-09',
     sambat: 2082,
     category: 'gurpurab',
     calendarType: 'solar_parvishta',
-    titleEn: 'Parkash — Sri Guru Arjan Dev Ji (27 Chet) & Sahibzada Baba Jujhar Singh Ji',
-    titlePa: 'ਪ੍ਰਕਾਸ਼ — ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ (੨੭ ਚੇਤ) ਅਤੇ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ',
-    shortLabelEn: 'Parkash Guru Arjan Dev Ji',
-    shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ',
-    tithiRuleEn: '27 Chet, Sambat 2082 (Solar Date · Lunar Vaisakh Vadhi 7 on 20 Apr)',
-    tithiRulePa: '੨੭ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ (ਸੂਰਜੀ ਮਿਤੀ · ਚੰਦਰ ਵੈਸਾਖ ਵਦੀ ੭ ੨੦ ਅਪ੍ਰੈਲ ਨੂੰ)',
-    puratanVariantNote: 'Primary lunar Parkash Purab of Sri Guru Arjan Dev Ji falls on Vaisakh Vadhi 7 (20 April 2025); 27 Chet marks the solar Bikrami remembrance alongside Sahibzada Baba Jujhar Singh Ji.',
-    puratanVariantNotePa: 'ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਮੁੱਖ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਵੈਸਾਖ ਵਦੀ ੭ (੨੦ ਅਪ੍ਰੈਲ ੨੦੨੫) ਨੂੰ ਹੈ; ੨੭ ਚੇਤ ਨੂੰ ਸੂਰਜੀ ਮਿਤੀ ਅਤੇ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।',
+    verificationStatus: 'conflict',
+    conflictNoteEn:
+      'Conflicting historical dates: Bhatt Vahi Talauda & Guru Kian Sakhian record Chet/Vaisakh 1748 Bikrami (commonly mapped to 27 Chet / 14 March 1691 CE OS), while some calendars and secondary histories place the birth in Vaisakh (April 1691 CE) or cite conflicting tithis.',
+    conflictNotePa:
+      'ਇਤਿਹਾਸਕ ਮਿਤੀਆਂ ਵਿੱਚ ਮਤਭੇਦ: ਭੱਟ ਵਹੀ ਤਲੌਡਾ ਅਤੇ ਗੁਰੂ ਕੀਆਂ ਸਾਖੀਆਂ ਵਿੱਚ ਚੇਤ/ਵੈਸਾਖ ੧੭੪੮ ਬਿਕ੍ਰਮੀ (ਆਮ ਤੌਰ ’ਤੇ ੨੭ ਚੇਤ / ੧੪ ਮਾਰਚ ੧੬੯੧ ਈ. OS) ਦਰਜ ਹੈ, ਜਦਕਿ ਕੁਝ ਜੰਤਰੀਆਂ ਅਤੇ ਗ੍ਰੰਥ ਵੈਸਾਖ (ਅਪ੍ਰੈਲ ੧੬੯੧) ਜਾਂ ਵੱਖਰੀਆਂ ਤਿਥੀਆਂ ਦਰਸਾਉਂਦੇ ਹਨ।',
+    titleEn: 'Parkash Purab — Sahibzada Baba Jujhar Singh Ji',
+    titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ',
+    shortLabelEn: 'Baba Jujhar Singh Ji Janam',
+    shortLabelPa: 'ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਜਨਮ',
+    tithiRuleEn: '27 Chet, Sambat 2082 (Chet / Vaisakh Sambat 1748)',
+    tithiRulePa: '੨੭ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ (ਚੇਤ / ਵੈਸਾਖ ਸੰਮਤ ੧੭੪੮)',
     summaryEn:
-      'Solar Parkash commemoration of Fifth Patshah Sri Guru Arjan Dev Ji (27 Chet 1620 Bikrami / 1563 CE OS) and Sahibzada Baba Jujhar Singh Ji (1748 Bikrami / 1691 CE OS).',
+      'Birth anniversary of second Sahibzada Baba Jujhar Singh Ji at Sri Anandpur Sahib (Sambat 1748 Bikrami), who fought beside Baba Ajit Singh Ji at Sri Chamkaur Sahib.',
     summaryPa:
-      'ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ (੨੭ ਚੇਤ ੧੬੨੦ ਬਿਕ੍ਰਮੀ) ਅਤੇ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ (੧੭੪੮ ਬਿਕ੍ਰਮੀ) ਦਾ ਸੂਰਜੀ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ।',
+      'ਦਸਮੇਸ਼ ਪਿਤਾ ਜੀ ਦੇ ਦੂਸਰੇ ਸਪੁੱਤਰ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ, ਸੰਮਤ ੧੭੪੮), ਜੋ ਸ੍ਰੀ ਚਮਕੌਰ ਸਾਹਿਬ ਵਿਖੇ ਸ਼ਹੀਦ ਹੋਏ।',
     historicalContextEn:
-      'Sri Guru Arjan Dev Ji manifested at Goindwal Sahib in Sambat 1620 Bikrami (1563 CE OS), compiled Adi Sri Guru Granth Sahib Ji, and completed Sri Harmandir Sahib. On 27 Chet 1748 Bikrami (1691 CE OS), Sahibzada Baba Jujhar Singh Ji was born at Sri Anandpur Sahib.',
+      'Born to Sri Guru Gobind Singh Ji and Mata Jito Ji at Sri Anandpur Sahib in Chet/Vaisakh, Sambat 1748 (1691 CE), Baba Jujhar Singh Ji attained Shaheedi at Garhi Chamkaur immediately after elder brother Baba Ajit Singh Ji. Note: Bhatt Vahi Talauda, Guru Kian Sakhian, and later calendars diverge between Chet (27 Chet / 14 March 1691 OS) and Vaisakh (April 1691).',
     historicalContextPa:
-      'ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਨੇ ਸ੍ਰੀ ਆਦਿ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੀ ਸੰਪਾਦਨਾ ਅਤੇ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਦੀ ਉਸਾਰੀ ਕਰਵਾਈ। ੨੭ ਚੇਤ ੧੭੪੭ ਬਿਕ੍ਰਮੀ ਨੂੰ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਹੋਇਆ।',
+      'ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਵਿਖੇ ਮਾਤਾ ਜੀਤੋ ਜੀ ਦੀ ਕੁੱਖੋਂ ਸੰਮਤ ੧੭੪੮ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ ਧਾਰਨ ਵਾਲੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਨੇ ਸ੍ਰੀ ਚਮਕੌਰ ਸਾਹਿਬ ਦੀ ਜੰਗ ਵਿੱਚ ਅਦੁੱਤੀ ਬਹਾਦਰੀ ਦਿਖਾਉਂਦੇ ਹੋਏ ਸ਼ਹਾਦਤ ਪਾਈ। ਨੋਟ: ਭੱਟ ਵਹੀ ਤਲੌਡਾ, ਗੁਰੂ ਕੀਆਂ ਸਾਖੀਆਂ ਅਤੇ ਹੋਰ ਜੰਤਰੀਆਂ ਵਿੱਚ ਚੇਤ (੨੭ ਚੇਤ) ਅਤੇ ਵੈਸਾਖ (ਅਪ੍ਰੈਲ ੧੬੯੧) ਬਾਰੇ ਮਤਭੇਦ ਹਨ।',
     subGroups: ['guru-ghar'],
     citations: [
       {
-        sourceEn: 'Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Raas 2, Ansu 26 · Parkash of Sri Guru Arjan Dev Ji at Goindwal Sahib',
-        referencePa: 'ਰਾਸਿ ੨, ਅੰਸੂ ੨੬ · ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ',
+        sourceEn: 'Bhatt Vahi Talauda & Guru Kian Sakhian',
+        sourcePa: 'ਭੱਟ ਵਹੀ ਤਲੌਡਾ ਅਤੇ ਗੁਰੂ ਕੀਆਂ ਸਾਖੀਆਂ',
+        referenceEn: 'Sambat 1748 · Sri Anandpur Sahib Birth Record (Date conflict noted)',
+        referencePa: 'ਸੰਮਤ ੧੭੪੮ · ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਜਨਮ ਰਿਕਾਰਡ (ਮਿਤੀ ਮਤਭੇਦ ਦਰਜ)',
       },
     ],
   },
@@ -156,12 +159,13 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     sambat: 2082,
     category: 'khalsa',
     calendarType: 'lunar_tithi',
+    verificationStatus: 'traditional-unverified',
     titleEn: 'Parkash Purab — Bhagat Pipa Ji',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਪੀਪਾ ਜੀ',
     shortLabelEn: 'Bhagat Pipa Ji',
     shortLabelPa: 'ਭਗਤ ਪੀਪਾ ਜੀ',
-    tithiRuleEn: 'Chet Puranmashi (30 Chet, Sambat 2082)',
-    tithiRulePa: 'ਚੇਤ ਪੂਰਨਮਾਸ਼ੀ (੩੦ ਚੇਤ, ਸੰਮਤ ੨੦੮੨)',
+    tithiRuleEn: 'Chet Puranmashi (30 Chet, Sambat 2082 · Traditional)',
+    tithiRulePa: 'ਚੇਤ ਪੂਰਨਮਾਸ਼ੀ (੩੦ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ · ਪਰੰਪਰਿਕ)',
     summaryEn:
       'Commemoration of Bhagat Pipa Ji, author of the Dhanasri shabad on Ang 695 of Sri Guru Granth Sahib Ji ("Jo Brahmande Soi Pinde").',
     summaryPa:
@@ -326,7 +330,7 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
   },
   {
     id: '2082-parkash-guru-angad-dev',
-    date: '2025-04-28',
+    date: '2025-04-13',
     sambat: 2082,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
@@ -334,16 +338,18 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਅਤੇ ਮਾਤਾ ਖੀਵੀ ਜੀ ਦਾ ਪਰਿਵਾਰ',
     shortLabelEn: 'Parkash Guru Angad Dev Ji',
     shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ',
-    tithiRuleEn: 'Vaisakh Sudhi 1 (15 Vaisakh, Sambat 2082)',
-    tithiRulePa: 'ਵੈਸਾਖ ਸੁਦੀ ੧ (੧੫ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨)',
+    tithiRuleEn: 'Vaisakh Vadhi 1 (31 Chet, Sambat 2082 · Vridhi Tithi)',
+    tithiRulePa: 'ਵੈਸਾਖ ਵਦੀ ੧ (੩੧ ਚੇਤ, ਸੰਮਤ ੨੦੮੨ · ਵ੍ਰਿਧੀ ਤਿਥੀ)',
+    puratanVariantNote: 'Observed on Puratan lunar Vaisakh Vadhi 1 (Sambat 1561 Bikrami / 31 March 1504 CE OS; SGPC/DSGMC traditional Bikrami calendars). In Sambat 2082, Vaisakh Vadhi 1 is a Vridhi tithi anchored at its first sunrise on 13 April 2025 (spanning into 1 Vaisakh until 08:27 IST). Alternate tradition notes Vaisakh Sudhi 1.',
+    puratanVariantNotePa: 'ਪੁਰਾਤਨ ਚੰਦਰ ਤਿਥੀ ਵੈਸਾਖ ਵਦੀ ੧ (ਸੰਮਤ ੧੫੬੧ ਬਿਕ੍ਰਮੀ / ੩੧ ਮਾਰਚ ੧੫੦੪ ਈ. OS; SGPC/DSGMC ਪਰੰਪਰਿਕ ਜੰਤਰੀਆਂ) ਅਨੁਸਾਰ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ। ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਵੈਸਾਖ ਵਦੀ ੧ ਵ੍ਰਿਧੀ ਤਿਥੀ ਵਜੋਂ ੧੩ ਅਪ੍ਰੈਲ ੨੦੨੫ (੩੧ ਚੇਤ) ਨੂੰ ਆਉਂਦੀ ਹੈ। ਦੂਜੀ ਪਰੰਪਰਾ ਵੈਸਾਖ ਸੁਦੀ ੧ ਦਰਸਾਉਂਦੀ ਹੈ।',
     summaryEn:
-      'Parkash Purab of Second Patshah Sri Guru Angad Dev Ji (Matte Di Sarai, 1561 Bikrami) and commemoration of Mata Khivi Ji, Baba Dasu, Baba Datu, Bibi Amro & Bibi Anokhi Ji.',
+      'Parkash Purab of Second Patshah Sri Guru Angad Dev Ji (Matte Di Sarai, Vaisakh Vadhi 1, 1561 Bikrami) and commemoration of Mata Khivi Ji, Baba Dasu, Baba Datu, Bibi Amro & Bibi Anokhi Ji.',
     summaryPa:
-      'ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (ਮੱਤੇ ਦੀ ਸਰਾਂ, ੧੫੬੧ ਬਿਕ੍ਰਮੀ) ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਅਤੇ ਮਾਤਾ ਖੀਵੀ ਜੀ, ਬਾਬਾ ਦਾਸੂ, ਬਾਬਾ ਦਾਤੂ, ਬੀਬੀ ਅਮਰੋ ਤੇ ਬੀਬੀ ਅਨੋਖੀ ਜੀ ਦੀ ਯਾਦ।',
+      'ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (ਮੱਤੇ ਦੀ ਸਰਾਂ, ਵੈਸਾਖ ਵਦੀ ੧, ੧੫੬੧ ਬਿਕ੍ਰਮੀ) ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਅਤੇ ਮਾਤਾ ਖੀਵੀ ਜੀ, ਬਾਬਾ ਦਾਸੂ, ਬਾਬਾ ਦਾਤੂ, ਬੀਬੀ ਅਮਰੋ ਤੇ ਬੀਬੀ ਅਨੋਖੀ ਜੀ ਦੀ ਯਾਦ।',
     historicalContextEn:
-      'Sri Guru Angad Dev Ji formalized the Gurmukhi script, nurtured Guru Ka Langar at Khadur Sahib alongside Mata Khivi Ji, and established Mal Akhara for physical and spiritual discipline.',
+      'Sri Guru Angad Dev Ji formalized the Gurmukhi script, nurtured Guru Ka Langar at Khadur Sahib alongside Mata Khivi Ji, and established Mal Akhara for physical and spiritual discipline. In Sambat 2082, Vaisakh Vadhi 1 is a Vridhi tithi anchored on Sunday, 13 April 2025 (31 Chet, extending into 1 Vaisakh until 08:27 IST).',
     historicalContextPa:
-      'ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ ਗੁਰਮੁਖੀ ਲਿਪੀ ਦਾ ਪ੍ਰਚਾਰ, ਸ੍ਰੀ ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਮਾਤਾ ਖੀਵੀ ਜੀ ਸਮੇਤ ਗੁਰੂ ਕੇ ਲੰਗਰ ਦੀ ਸੇਵਾ ਅਤੇ ਮੱਲ ਅਖਾੜੇ ਦੀ ਰਵਾਇਤ ਚਲਾਈ।',
+      'ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਨੇ ਗੁਰਮੁਖੀ ਲਿਪੀ ਦਾ ਪ੍ਰਚਾਰ, ਸ੍ਰੀ ਖਡੂਰ ਸਾਹਿਬ ਵਿਖੇ ਮਾਤਾ ਖੀਵੀ ਜੀ ਸਮੇਤ ਗੁਰੂ ਕੇ ਲੰਗਰ ਦੀ ਸੇਵਾ ਅਤੇ ਮੱਲ ਅਖਾੜੇ ਦੀ ਰਵਾਇਤ ਚਲਾਈ। ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਵੈਸਾਖ ਵਦੀ ੧ ਐਤਵਾਰ ੧੩ ਅਪ੍ਰੈਲ ੨੦੨੫ (੩੧ ਚੇਤ) ਨੂੰ ਹੈ।',
     subGroups: ['guru-ghar'],
     pothiUrl: 'https://pothi.tatkhalsa.in/reader?source=sggs&ang=967',
     citations: [
@@ -355,6 +361,12 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
         excerptPa: 'ਬਲਵੰਡ ਖੀਵੀ ਨੇਕ ਜਨ ਜਿਸੁ ਬਹੁਤੀ ਛਾਉ ਪਤ੍ਰਾਲੀ ॥',
         excerptTranslit: 'Balvand Kheevee nek jan jis bahutee chhaao patraalee.',
         pothiUrl: 'https://pothi.tatkhalsa.in/reader?source=sggs&ang=967',
+      },
+      {
+        sourceEn: 'Traditional Puratan Bikrami / SGPC & DSGMC Calendars',
+        sourcePa: 'ਪੁਰਾਤਨ ਬਿਕ੍ਰਮੀ / SGPC ਅਤੇ DSGMC ਜੰਤਰੀਆਂ',
+        referenceEn: 'Vaisakh Vadhi 1, Sambat 1561 Bikrami (31 March 1504 CE OS)',
+        referencePa: 'ਵੈਸਾਖ ਵਦੀ ੧, ਸੰਮਤ ੧੫੬੧ ਬਿਕ੍ਰਮੀ (੩੧ ਮਾਰਚ ੧੫੦੪ ਈ. OS)',
       },
     ],
   },
@@ -385,36 +397,6 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
         sourcePa: 'ਪ੍ਰਾਚੀਨ ਪੰਥ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਖ਼ਾਲਸਾ ਰਾਜ ਇਤਿਹਾਸ',
         referenceEn: 'Battle of Jamrud · 1894 Bikrami (30 April 1837)',
         referencePa: 'ਜਮਰੌਦ ਦੀ ਜੰਗ · ੧੮੯੪ ਬਿਕ੍ਰਮੀ (੩੦ ਅਪ੍ਰੈਲ ੧੮੩੭)',
-      },
-    ],
-  },
-  {
-    id: '2082-mai-bhago-ji',
-    date: '2025-05-04',
-    sambat: 2082,
-    category: 'khalsa',
-    calendarType: 'solar_parvishta',
-    titleEn: 'Remembrance — Mata Bhag Kaur Ji (Mai Bhago Ji)',
-    titlePa: 'ਯਾਦਗਾਰ — ਮਾਤਾ ਭਾਗ ਕੌਰ ਜੀ (ਮਾਈ ਭਾਗੋ ਜੀ)',
-    shortLabelEn: 'Mai Bhago Ji',
-    shortLabelPa: 'ਮਾਈ ਭਾਗੋ ਜੀ',
-    tithiRuleEn: '21 Vaisakh, Sambat 2082 (Sri Muktsar Sahib & Jinvara)',
-    tithiRulePa: '੨੧ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੨ (ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਅਤੇ ਜਿਨਵਾੜਾ)',
-    summaryEn:
-      'Commemoration of Mata Bhag Kaur Ji (Mai Bhago Ji), who rallied the Forty Mukte at Khidrane di Dhab and served in the retinue of Sri Guru Gobind Singh Ji.',
-    summaryPa:
-      'ਖਿਦਰਾਣੇ ਦੀ ਢਾਬ (ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ) ਵਿਖੇ ਚਾਲੀ ਮੁਕਤਿਆਂ ਦੀ ਅਗਵਾਈ ਕਰਨ ਵਾਲੀ ਮਹਾਨ ਸਿੱਖ ਬੀਬੀ ਮਾਤਾ ਭਾਗ ਕੌਰ ਜੀ (ਮਾਈ ਭਾਗੋ ਜੀ) ਦੀ ਯਾਦ।',
-    historicalContextEn:
-      'A towering symbol of Sikh courage and Khalsa devotion, Mai Bhago Ji fought at Khidrana (1705) and accompanied Tenth Patshah to Sri Hazur Sahib before spending her final years in meditation at Jinvara.',
-    historicalContextPa:
-      'ਮਾਤਾ ਭਾਗ ਕੌਰ ਜੀ ਨੇ ਮਾਝੇ ਦੇ ਸਿੰਘਾਂ ਨੂੰ ਮੁੜ ਗੁਰੂ ਚਰਨਾਂ ਨਾਲ ਜੋੜਿਆ ਅਤੇ ਖਿਦਰਾਣੇ ਦੀ ਜੰਗ ਵਿੱਚ ਅਦੁੱਤੀ ਬਹਾਦਰੀ ਵਿਖਾਈ।',
-    subGroups: ['gursikh'],
-    citations: [
-      {
-        sourceEn: 'Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Ayan 1, Ansu 44–49 · Mai Bhago Ji & Battle of Khidrana',
-        referencePa: 'ਅਯਨ ੧, ਅੰਸੂ ੪੪–੪੯ · ਮਾਈ ਭਾਗੋ ਜੀ ਅਤੇ ਖਿਦਰਾਣੇ ਦੀ ਜੰਗ',
       },
     ],
   },
@@ -677,7 +659,7 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
   },
   {
     id: '2082-parkash-guru-harkrishan',
-    date: '2025-07-19',
+    date: '2025-07-20',
     sambat: 2082,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
@@ -685,12 +667,14 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ (ਬਾਲਾ ਪ੍ਰੀਤਮ)',
     shortLabelEn: 'Parkash Guru Harkrishan Ji',
     shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ',
-    tithiRuleEn: 'Sawan Vadhi 9 (4 Sawan, Sambat 2082)',
-    tithiRulePa: 'ਸਾਵਣ ਵਦੀ ੯ (੪ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੨)',
+    tithiRuleEn: 'Sawan Vadhi 10 (5 Sawan, Sambat 2082)',
+    tithiRulePa: 'ਸਾਵਣ ਵਦੀ ੧੦ (੫ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੨)',
+    puratanVariantNote: 'Observed on Puratan lunar Sawan Vadhi 10 (Sambat 1713 Bikrami / 7 July 1656 CE OS; Sri Gur Pratap Suraj Granth Raas 10, Ansu 22 & DSGMC/SGPC calendars). Some chronologies cite variant Sawan Vadhi 8/9 (23 Sawan).',
+    puratanVariantNotePa: 'ਪੁਰਾਤਨ ਚੰਦਰ ਤਿਥੀ ਸਾਵਣ ਵਦੀ ੧੦ (ਸੰਮਤ ੧੭੧੩ ਬਿਕ੍ਰਮੀ / ੭ ਜੁਲਾਈ ੧੬੫੬ ਈ. OS; ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ ਰਾਸਿ ੧੦, ਅੰਸੂ ੨੨ ਅਤੇ DSGMC/SGPC ਜੰਤਰੀਆਂ) ਅਨੁਸਾਰ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ। ਕੁਝ ਗ੍ਰੰਥਾਂ ਵਿੱਚ ਸਾਵਣ ਵਦੀ ੮/੯ (੨੩ ਸਾਵਣ) ਦਾ ਉਲੇਖ ਮਿਲਦਾ ਹੈ।',
     summaryEn:
-      'Puratan lunar Parkash Purab of Eighth Patshah Sri Guru Harkrishan Sahib Ji (Sawan Vadhi 9, 1713 Bikrami at Sri Kiratpur Sahib).',
+      'Puratan lunar Parkash Purab of Eighth Patshah Sri Guru Harkrishan Sahib Ji (Sawan Vadhi 10, 1713 Bikrami at Sri Kiratpur Sahib).',
     summaryPa:
-      'ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਬਾਲਾ ਪ੍ਰੀਤਮ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ (ਸਾਵਣ ਵਦੀ ੯, ੧੭੧੩ ਬਿਕ੍ਰਮੀ, ਸ੍ਰੀ ਕੀਰਤਪੁਰ ਸਾਹਿਬ) ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ।',
+      'ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਬਾਲਾ ਪ੍ਰੀਤਮ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ (ਸਾਵਣ ਵਦੀ ੧੦, ੧੭੧੩ ਬਿਕ੍ਰਮੀ, ਸ੍ਰੀ ਕੀਰਤਪੁਰ ਸਾਹਿਬ) ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ।',
     historicalContextEn:
       'Invoked in daily Ardas ("Sri Harkrishan Dhiayiye Jis Dithe Sabh Dukh Jaye"), Eighth Patshah served the smallpox-afflicted populace of Delhi at Bangla Sahib.',
     historicalContextPa:
@@ -698,10 +682,10 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     subGroups: ['guru-ghar'],
     citations: [
       {
-        sourceEn: 'Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Raas 10, Ansu 22 · Parkash of Sri Guru Harkrishan Sahib Ji',
-        referencePa: 'ਰਾਸਿ ੧੦, ਅੰਸੂ ੨੨ · ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ',
+        sourceEn: 'Sri Gur Pratap Suraj Granth & DSGMC/SGPC Calendars',
+        sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ ਅਤੇ DSGMC/SGPC ਜੰਤਰੀਆਂ',
+        referenceEn: 'Raas 10, Ansu 22 · Sawan Vadhi 10, Sambat 1713 Bikrami (7 July 1656 CE OS)',
+        referencePa: 'ਰਾਸਿ ੧੦, ਅੰਸੂ ੨੨ · ਸਾਵਣ ਵਦੀ ੧੦, ਸੰਮਤ ੧੭੧੩ ਬਿਕ੍ਰਮੀ (੭ ਜੁਲਾਈ ੧੬੫੬ ਈ. OS)',
       },
     ],
   },
@@ -1306,6 +1290,11 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     sambat: 2082,
     category: 'shaheedi',
     calendarType: 'solar_parvishta',
+    verificationStatus: 'conflict',
+    conflictNoteEn:
+      'Conflicting historical dates: Prachin Panth Prakash & traditional commemorations observe 8 Poh, Sambat 1761 Bikrami (traditionally mapped to 22–23 Dec 1704 CE), while modern astronomical recalculations (Pal Singh Purewal) map 8 Poh 1761 to 7 Dec 1704/1705 CE, and some chronicles split events across 7–8 Poh.',
+    conflictNotePa:
+      'ਇਤਿਹਾਸਕ ਮਿਤੀਆਂ ਵਿੱਚ ਮਤਭੇਦ: ਪ੍ਰਾਚੀਨ ਪੰਥ ਪ੍ਰਕਾਸ਼ ਅਤੇ ਪਰੰਪਰਿਕ ਸਮਾਗਮ ੮ ਪੋਹ, ਸੰਮਤ ੧੭੬੧ ਬਿਕ੍ਰਮੀ (ਆਮ ਤੌਰ ’ਤੇ ੨੨–੨੩ ਦਸੰਬਰ ੧੭੦੪) ਮਨਾਉਂਦੇ ਹਨ, ਜਦਕਿ ਆਧੁਨਿਕ ਖਗੋਲੀ ਗਣਨਾ (ਪਾਲ ਸਿੰਘ ਪੁਰੇਵਾਲ) ੮ ਪੋਹ ੧੭੬੧ ਨੂੰ ੭ ਦਸੰਬਰ ੧੭੦੪/੧੭੦੫ ਨਾਲ ਜੋੜਦੀ ਹੈ ਅਤੇ ਕੁਝ ਗ੍ਰੰਥ ਘਟਨਾਵਾਂ ਨੂੰ ੭–੮ ਪੋਹ ਵਿੱਚ ਵੰਡਦੇ ਹਨ।',
     titleEn: 'Shaheedi — Vadde Sahibzade (Baba Ajit Singh & Baba Jujhar Singh Ji) at Sri Chamkaur Sahib',
     titlePa: 'ਸ਼ਹੀਦੀ — ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ (ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ) ਸ੍ਰੀ ਚਮਕੌਰ ਸਾਹਿਬ',
     shortLabelEn: 'Vadde Sahibzade · Chamkaur',
@@ -1717,12 +1706,13 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     sambat: 2083,
     category: 'khalsa',
     calendarType: 'lunar_tithi',
+    verificationStatus: 'traditional-unverified',
     titleEn: 'Parkash Purab — Bhagat Pipa Ji',
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਭਗਤ ਪੀਪਾ ਜੀ',
     shortLabelEn: 'Bhagat Pipa Ji',
     shortLabelPa: 'ਭਗਤ ਪੀਪਾ ਜੀ',
-    tithiRuleEn: 'Chet Puranmashi (20 Chet, Sambat 2083)',
-    tithiRulePa: 'ਚੇਤ ਪੂਰਨਮਾਸ਼ੀ (੨੦ ਚੇਤ, ਸੰਮਤ ੨੦੮੩)',
+    tithiRuleEn: 'Chet Puranmashi (20 Chet, Sambat 2083 · Traditional)',
+    tithiRulePa: 'ਚੇਤ ਪੂਰਨਮਾਸ਼ੀ (੨੦ ਚੇਤ, ਸੰਮਤ ੨੦੮੩ · ਪਰੰਪਰਿਕ)',
     summaryEn:
       'Commemoration of Bhagat Pipa Ji on Chet Puranmashi (Ang 695 of Sri Guru Granth Sahib Ji).',
     summaryPa:
@@ -1783,8 +1773,8 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     sambat: 2083,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
-    titleEn: 'Parkash Purab — Sri Guru Arjan Dev Ji & Sahibzada Baba Jujhar Singh Ji',
-    titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਅਤੇ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ',
+    titleEn: 'Parkash Purab — Sri Guru Arjan Dev Ji',
+    titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ',
     shortLabelEn: 'Parkash Guru Arjan Dev Ji',
     shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ',
     tithiRuleEn: 'Vaisakh Vadhi 7 · 27 Chet, Sambat 2083 (Lunar & Solar Alignment)',
@@ -1792,9 +1782,9 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     puratanVariantNote: 'In Sambat 2083, lunar Vaisakh Vadhi 7 (1620 Bikrami / 1563 CE OS) and solar 27 Chet coincide on 9 April 2026.',
     puratanVariantNotePa: 'ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਚੰਦਰ ਤਿਥੀ ਵੈਸਾਖ ਵਦੀ ੭ ਅਤੇ ਸੂਰਜੀ ਮਿਤੀ ੨੭ ਚੇਤ ੯ ਅਪ੍ਰੈਲ ੨੦੨੬ ਨੂੰ ਇਕੱਠੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।',
     summaryEn:
-      'Parkash Purab of Fifth Patshah Sri Guru Arjan Dev Ji (exact alignment of Vaisakh Vadhi 7 & 27 Chet) and Sahibzada Baba Jujhar Singh Ji.',
+      'Parkash Purab of Fifth Patshah Sri Guru Arjan Dev Ji (exact alignment of Vaisakh Vadhi 7 & 27 Chet in Sambat 2083).',
     summaryPa:
-      'ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ (ਵੈਸਾਖ ਵਦੀ ੭ ਅਤੇ ੨੭ ਚੇਤ ਦਾ ਮੇਲ) ਅਤੇ ਸਾਹਿਬਜ਼ਾਦਾ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ।',
+      'ਪੰਜਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਵੈਸਾਖ ਵਦੀ ੭ ਅਤੇ ੨੭ ਚੇਤ ਦਾ ਮੇਲ)।',
     historicalContextEn:
       'On Thursday, 9 April 2026, both the lunar Vaisakh Vadhi 7 and solar 27 Chet dates of Sri Guru Arjan Dev Ji’s 1563 CE Parkash at Goindwal Sahib coincide.',
     historicalContextPa:
@@ -1843,7 +1833,7 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
   },
   {
     id: '2083-parkash-guru-angad-dev',
-    date: '2026-04-18',
+    date: '2026-04-03',
     sambat: 2083,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
@@ -1851,16 +1841,18 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਅਤੇ ਮਾਤਾ ਖੀਵੀ ਜੀ ਦਾ ਪਰਿਵਾਰ',
     shortLabelEn: 'Parkash Guru Angad Dev Ji',
     shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ',
-    tithiRuleEn: 'Vaisakh Sudhi 1 (5 Vaisakh, Sambat 2083)',
-    tithiRulePa: 'ਵੈਸਾਖ ਸੁਦੀ ੧ (੫ ਵੈਸਾਖ, ਸੰਮਤ ੨੦੮੩)',
+    tithiRuleEn: 'Vaisakh Vadhi 1 (21 Chet, Sambat 2083)',
+    tithiRulePa: 'ਵੈਸਾਖ ਵਦੀ ੧ (੨੧ ਚੇਤ, ਸੰਮਤ ੨੦੮੩)',
+    puratanVariantNote: 'Observed on Puratan lunar Vaisakh Vadhi 1 (Sambat 1561 Bikrami / 31 March 1504 CE OS; SGPC/DSGMC traditional Bikrami calendars). Alternate tradition notes Vaisakh Sudhi 1.',
+    puratanVariantNotePa: 'ਪੁਰਾਤਨ ਚੰਦਰ ਤਿਥੀ ਵੈਸਾਖ ਵਦੀ ੧ (ਸੰਮਤ ੧੫੬੧ ਬਿਕ੍ਰਮੀ / ੩੧ ਮਾਰਚ ੧੫੦੪ ਈ. OS; SGPC/DSGMC ਪਰੰਪਰਿਕ ਜੰਤਰੀਆਂ) ਅਨੁਸਾਰ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ। ਦੂਜੀ ਪਰੰਪਰਾ ਵੈਸਾਖ ਸੁਦੀ ੧ ਦਰਸਾਉਂਦੀ ਹੈ।',
     summaryEn:
-      'Puratan lunar Parkash Purab of Second Patshah Sri Guru Angad Dev Ji (Vaisakh Sudhi 1, 1561 Bikrami) and Mata Khivi Ji heritage.',
+      'Puratan lunar Parkash Purab of Second Patshah Sri Guru Angad Dev Ji (Vaisakh Vadhi 1, 1561 Bikrami) and Mata Khivi Ji heritage.',
     summaryPa:
-      'ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (ਵੈਸਾਖ ਸੁਦੀ ੧, ੧੫੬੧ ਬਿਕ੍ਰਮੀ) ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਅਤੇ ਮਾਤਾ ਖੀਵੀ ਜੀ ਦੀ ਯਾਦ।',
+      'ਦੂਜੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ (ਵੈਸਾਖ ਵਦੀ ੧, ੧੫੬੧ ਬਿਕ੍ਰਮੀ) ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਅਤੇ ਮਾਤਾ ਖੀਵੀ ਜੀ ਦੀ ਯਾਦ।',
     historicalContextEn:
-      'Observed on Saturday, 18 April 2026 (5 Vaisakh, Sambat 2083) following Vaisakh Sudhi 1.',
+      'Observed on Friday, 3 April 2026 (21 Chet, Sambat 2083) following Vaisakh Vadhi 1.',
     historicalContextPa:
-      'ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਵੈਸਾਖ ਸੁਦੀ ੧ ਸ਼ਨਿੱਚਰਵਾਰ ੧੮ ਅਪ੍ਰੈਲ ੨੦੨੬ (੫ ਵੈਸਾਖ) ਨੂੰ ਮਨਾਈ ਜਾਂਦੀ ਹੈ।',
+      'ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਵੈਸਾਖ ਵਦੀ ੧ ਸ਼ੁੱਕਰਵਾਰ ੩ ਅਪ੍ਰੈਲ ੨੦੨੬ (੨੧ ਚੇਤ) ਨੂੰ ਮਨਾਈ ਜਾਂਦੀ ਹੈ।',
     subGroups: ['guru-ghar'],
     pothiUrl: 'https://pothi.tatkhalsa.in/reader?source=sggs&ang=967',
     citations: [
@@ -1870,6 +1862,12 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
         referenceEn: 'Ang 967 · Balwand Khivi Nek Jan',
         referencePa: 'ਅੰਗ ੯੬੭ · ਬਲਵੰਡ ਖੀਵੀ ਨੇਕ ਜਨ',
         pothiUrl: 'https://pothi.tatkhalsa.in/reader?source=sggs&ang=967',
+      },
+      {
+        sourceEn: 'Traditional Puratan Bikrami / SGPC & DSGMC Calendars',
+        sourcePa: 'ਪੁਰਾਤਨ ਬਿਕ੍ਰਮੀ / SGPC ਅਤੇ DSGMC ਜੰਤਰੀਆਂ',
+        referenceEn: 'Vaisakh Vadhi 1, Sambat 1561 Bikrami (31 March 1504 CE OS)',
+        referencePa: 'ਵੈਸਾਖ ਵਦੀ ੧, ਸੰਮਤ ੧੫੬੧ ਬਿਕ੍ਰਮੀ (੩੧ ਮਾਰਚ ੧੫੦੪ ਈ. OS)',
       },
     ],
   },
@@ -2130,7 +2128,7 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
   },
   {
     id: '2083-parkash-guru-harkrishan',
-    date: '2026-08-07',
+    date: '2026-08-08',
     sambat: 2083,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
@@ -2138,25 +2136,25 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     titlePa: 'ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ (ਬਾਲਾ ਪ੍ਰੀਤਮ)',
     shortLabelEn: 'Parkash Guru Harkrishan Ji',
     shortLabelPa: 'ਪ੍ਰਕਾਸ਼ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ',
-    tithiRuleEn: 'Sawan Vadhi 9 · 23 Sawan, Sambat 2083 (Lunar & Solar Alignment)',
-    tithiRulePa: 'ਸਾਵਣ ਵਦੀ ੯ · ੨੩ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੩ (ਚੰਦਰ ਅਤੇ ਸੂਰਜੀ ਮੇਲ)',
-    puratanVariantNote: 'In Sambat 2083, lunar Sawan Vadhi 9 (1713 Bikrami / 1656 CE OS) and solar 23 Sawan coincide on 7 August 2026.',
-    puratanVariantNotePa: 'ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਚੰਦਰ ਤਿਥੀ ਸਾਵਣ ਵਦੀ ੯ ਅਤੇ ਸੂਰਜੀ ਮਿਤੀ ੨੩ ਸਾਵਣ ੭ ਅਗਸਤ ੨੦੨੬ ਨੂੰ ਇਕੱਠੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।',
+    tithiRuleEn: 'Sawan Vadhi 10 (24 Sawan, Sambat 2083)',
+    tithiRulePa: 'ਸਾਵਣ ਵਦੀ ੧੦ (੨੪ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੩)',
+    puratanVariantNote: 'Observed on Puratan lunar Sawan Vadhi 10 (Sambat 1713 Bikrami / 7 July 1656 CE OS; Sri Gur Pratap Suraj Granth Raas 10, Ansu 22 & DSGMC/SGPC calendars). Some chronologies cite variant Sawan Vadhi 8/9 (23 Sawan).',
+    puratanVariantNotePa: 'ਪੁਰਾਤਨ ਚੰਦਰ ਤਿਥੀ ਸਾਵਣ ਵਦੀ ੧੦ (ਸੰਮਤ ੧੭੧੩ ਬਿਕ੍ਰਮੀ / ੭ ਜੁਲਾਈ ੧੬੫੬ ਈ. OS; ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ ਰਾਸਿ ੧੦, ਅੰਸੂ ੨੨ ਅਤੇ DSGMC/SGPC ਜੰਤਰੀਆਂ) ਅਨੁਸਾਰ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ। ਕੁਝ ਗ੍ਰੰਥਾਂ ਵਿੱਚ ਸਾਵਣ ਵਦੀ ੮/੯ (੨੩ ਸਾਵਣ) ਦਾ ਉਲੇਖ ਮਿਲਦਾ ਹੈ।',
     summaryEn:
-      'Parkash Purab of Eighth Patshah Sri Guru Harkrishan Sahib Ji — exact alignment of lunar Sawan Vadhi 9 and solar 23 Sawan in Sambat 2083.',
+      'Puratan lunar Parkash Purab of Eighth Patshah Sri Guru Harkrishan Sahib Ji (Sawan Vadhi 10, 1713 Bikrami / 7 July 1656 CE OS at Sri Kiratpur Sahib).',
     summaryPa:
-      'ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ — ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਸਾਵਣ ਵਦੀ ੯ ਅਤੇ ੨੩ ਸਾਵਣ ਦਾ ਸੁੰਦਰ ਮੇਲ।',
+      'ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਦਾ ਪੁਰਾਤਨ ਚੰਦਰ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ (ਸਾਵਣ ਵਦੀ ੧੦, ੧੭੧੩ ਬਿਕ੍ਰਮੀ, ਸ੍ਰੀ ਕੀਰਤਪੁਰ ਸਾਹਿਬ)।',
     historicalContextEn:
-      'On Friday, 7 August 2026, both the historical lunar tithi (Sawan Vadhi 9) and solar date (23 Sawan) of Eighth Patshah’s Parkash at Kiratpur Sahib align.',
+      'On Saturday, 8 August 2026 (24 Sawan, Sambat 2083), Puratan lunar Sawan Vadhi 10 marks Eighth Patshah’s Parkash at Kiratpur Sahib.',
     historicalContextPa:
-      'ਸ਼ੁੱਕਰਵਾਰ ੭ ਅਗਸਤ ੨੦੨੬ ਨੂੰ ਸਾਵਣ ਵਦੀ ੯ ਅਤੇ ੨੩ ਸਾਵਣ ਇੱਕੋ ਦਿਨ ਆਉਂਦੇ ਹਨ।',
+      'ਸ਼ਨਿੱਚਰਵਾਰ ੮ ਅਗਸਤ ੨੦੨੬ (੨੪ ਸਾਵਣ, ਸੰਮਤ ੨੦੮੩) ਨੂੰ ਸਾਵਣ ਵਦੀ ੧੦ ਅਨੁਸਾਰ ਅੱਠਵੇਂ ਪਾਤਸ਼ਾਹ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਪੁਰਬ ਮਨਾਇਆ ਜਾਂਦਾ ਹੈ।',
     subGroups: ['guru-ghar'],
     citations: [
       {
-        sourceEn: 'Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Raas 10, Ansu 22 · Parkash of Sri Guru Harkrishan Sahib Ji',
-        referencePa: 'ਰਾਸਿ ੧੦, ਅੰਸੂ ੨੨ · ਪ੍ਰਕਾਸ਼ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ',
+        sourceEn: 'Sri Gur Pratap Suraj Granth & DSGMC/SGPC Calendars',
+        sourcePa: 'ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ ਅਤੇ DSGMC/SGPC ਜੰਤਰੀਆਂ',
+        referenceEn: 'Raas 10, Ansu 22 · Sawan Vadhi 10, Sambat 1713 Bikrami (7 July 1656 CE OS)',
+        referencePa: 'ਰਾਸਿ ੧੦, ਅੰਸੂ ੨੨ · ਸਾਵਣ ਵਦੀ ੧੦, ਸੰਮਤ ੧੭੧੩ ਬਿਕ੍ਰਮੀ (੭ ਜੁਲਾਈ ੧੬੫੬ ਈ. OS)',
       },
     ],
   },
@@ -2451,6 +2449,11 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     sambat: 2082,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
+    verificationStatus: 'conflict',
+    conflictNoteEn:
+      'Conflicting historical dates: Chet Sudhi 14, Sambat 1721 Bikrami (30 March 1664 CE OS) marks Guru Harkrishan Sahib Ji’s Joti Jot ("Baba Bakale"), whereas Bhatt Vahi Talauda (Pargana Jind) & Bhatt Vahi Multani Sindhi record the formal Tilak/Gurgaddi of Guru Tegh Bahadur Sahib Ji at Baba Bakala on Bhadon Masya (11 August 1664 CE OS).',
+    conflictNotePa:
+      'ਇਤਿਹਾਸਕ ਮਿਤੀਆਂ ਵਿੱਚ ਮਤਭੇਦ: ਚੇਤ ਸੁਦੀ ੧੪, ਸੰਮਤ ੧੭੨੧ ਬਿਕ੍ਰਮੀ (੩੦ ਮਾਰਚ ੧੬੬੪ ਈ. OS) ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਹਾੜਾ ("ਬਾਬਾ ਬਕਾਲੇ") ਹੈ, ਜਦਕਿ ਭੱਟ ਵਹੀ ਤਲੌਡਾ (ਪਰਗਣਾ ਜੀਂਦ) ਅਤੇ ਭੱਟ ਵਹੀ ਮੁਲਤਾਨੀ ਸਿੰਧੀ ਅਨੁਸਾਰ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਦਾ ਰਸਮੀ ਗੁਰਗੱਦੀ ਤਿਲਕ ਭਾਦੋਂ ਮੱਸਿਆ (੧੧ ਅਗਸਤ ੧੬੬੪ ਈ. OS) ਨੂੰ ਬਾਬਾ ਬਕਾਲਾ ਵਿਖੇ ਹੋਇਆ।',
     titleEn: 'Joti Jot Sri Guru Harkrishan Sahib Ji & Gurgaddi Sri Guru Tegh Bahadur Ji',
     titlePa: 'ਜੋਤੀ ਜੋਤਿ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਅਤੇ ਗੁਰਗੱਦੀ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ',
     shortLabelEn: 'Guru Harkrishan Ji Joti Jot · Guru Tegh Bahadur Ji Gurgaddi',
@@ -2467,16 +2470,16 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     pothiUrl: 'https://pothi.tatkhalsa.in/sundar-gutka/salok-mahalla-9',
     citations: [
       {
-        sourceEn: 'Bhatt Vahi Talauda & Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਭੱਟ ਵਹੀ ਤਲੌਡਾ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Chet Sudhi 14, Sambat 1721 Bikrami (1664 CE OS) · Delhi & Baba Bakala Sahib',
-        referencePa: 'ਚੇਤ ਸੁਦੀ ੧੪, ਸੰਮਤ ੧੭੨੧ ਬਿਕ੍ਰਮੀ · ਦਿੱਲੀ ਅਤੇ ਬਾਬਾ ਬਕਾਲਾ ਸਾਹਿਬ',
+        sourceEn: 'Bhatt Vahi Talauda (Pargana Jind), Bhatt Vahi Multani Sindhi & Sri Gur Pratap Suraj Granth',
+        sourcePa: 'ਭੱਟ ਵਹੀ ਤਲੌਡਾ (ਪਰਗਣਾ ਜੀਂਦ), ਭੱਟ ਵਹੀ ਮੁਲਤਾਨੀ ਸਿੰਧੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
+        referenceEn: 'Chet Sudhi 14, Sambat 1721 (Joti Jot) vs. Bhadon Masya, Sambat 1721 (11 Aug 1664 CE OS · Formal Gurgaddi Tilak)',
+        referencePa: 'ਚੇਤ ਸੁਦੀ ੧੪, ਸੰਮਤ ੧੭੨੧ (ਜੋਤੀ ਜੋਤਿ) ਬਨਾਮ ਭਾਦੋਂ ਮੱਸਿਆ, ਸੰਮਤ ੧੭੨੧ (੧੧ ਅਗਸਤ ੧੬੬੪ · ਰਸਮੀ ਗੁਰਗੱਦੀ ਤਿਲਕ)',
       },
     ],
   },
   {
     id: '2082-gurgaddi-guru-hargobind-sahib',
-    date: '2025-05-27',
+    date: '2025-05-26',
     sambat: 2082,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
@@ -2484,22 +2487,24 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     titlePa: 'ਗੁਰਗੱਦੀ ਦਿਵਸ — ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ (ਮੀਰੀ-ਪੀਰੀ ਤਿਲਕ)',
     shortLabelEn: 'Gurgaddi Guru Hargobind Sahib Ji',
     shortLabelPa: 'ਗੁਰਗੱਦੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ',
-    tithiRuleEn: 'Jeth Sudhi 1 (Kshaya Tithi · 13 Jeth, Sambat 2082)',
-    tithiRulePa: 'ਜੇਠ ਸੁਦੀ ੧ (ਖ਼ੈ ਤਿਥੀ · ੧੩ ਜੇਠ, ਸੰਮਤ ੨੦੮੨)',
-    summaryEn: 'Bestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Sudhi 1 / 28 Jeth, 1663 Bikrami / 1606 CE OS).',
-    summaryPa: 'ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਵੱਲੋਂ ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਨੂੰ ਗੁਰਗੱਦੀ ਤਿਲਕ ਅਤੇ ਮੀਰੀ-ਪੀਰੀ ਦੀਆਂ ਦੋ ਤਲਵਾਰਾਂ (ਜੇਠ ਸੁਦੀ ੧ / ੨੮ ਜੇਠ, ੧੬੬੩ ਬਿਕ੍ਰਮੀ)।',
+    tithiRuleEn: 'Jeth Vadhi 14 (12 Jeth, Sambat 2082)',
+    tithiRulePa: 'ਜੇਠ ਵਦੀ ੧੪ (੧੨ ਜੇਠ, ਸੰਮਤ ੨੦੮੨)',
+    puratanVariantNote: 'Anchored to Puratan lunar Jeth Vadhi 14 (Sambat 1663 Bikrami / 1606 CE OS; Bhatt Vahi & Sri Gur Pratap Suraj Granth). Alternate tradition records Jeth Sudhi 1 (28 Jeth).',
+    puratanVariantNotePa: 'ਪੁਰਾਤਨ ਚੰਦਰ ਤਿਥੀ ਜੇਠ ਵਦੀ ੧੪ (ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ / ੧੬੦੬ ਈ. OS; ਭੱਟ ਵਹੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ) ਅਨੁਸਾਰ; ਦੂਜੀ ਪਰੰਪਰਾ ਜੇਠ ਸੁਦੀ ੧ (੨੮ ਜੇਠ) ਦਰਸਾਉਂਦੀ ਹੈ।',
+    summaryEn: 'Bestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Vadhi 14, 1663 Bikrami / 1606 CE OS).',
+    summaryPa: 'ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਵੱਲੋਂ ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਨੂੰ ਗੁਰਗੱਦੀ ਤਿਲਕ ਅਤੇ ਮੀਰੀ-ਪੀਰੀ ਦੀਆਂ ਦੋ ਤਲਵਾਰਾਂ (ਜੇਠ ਵਦੀ ੧੪, ੧੬੬੩ ਬਿਕ੍ਰਮੀ)।',
     historicalContextEn:
-      'Following the Shaheedi of Sri Guru Arjan Dev Ji in Sambat 1663 Bikrami (1606 CE OS), Baba Budha Ji adorned Sri Guru Hargobind Sahib Ji with the two swords of Miri (temporal sovereignty) and Piri (spiritual authority) at Sri Akal Takht Sahib. In Sambat 2082, Jeth Sudhi 1 is a Kshaya tithi anchored on 27 May 2025.',
+      'Following the Shaheedi of Sri Guru Arjan Dev Ji in Sambat 1663 Bikrami (1606 CE OS), Baba Budha Ji adorned Sri Guru Hargobind Sahib Ji with the two swords of Miri (temporal sovereignty) and Piri (spiritual authority) at Sri Akal Takht Sahib. In Sambat 2082, Jeth Vadhi 14 falls on Monday, 26 May 2025 (12 Jeth).',
     historicalContextPa:
-      'ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ ਵਿੱਚ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦੀ ਸ਼ਹਾਦਤ ਉਪਰੰਤ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਨੇ ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਜੀ ਨੂੰ ਮੀਰੀ-ਪੀਰੀ ਦੀਆਂ ਕਿਰਪਾਨਾਂ ਪਹਿਨਾਈਆਂ।',
+      'ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ ਵਿੱਚ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਦੀ ਸ਼ਹਾਦਤ ਉਪਰੰਤ ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਨੇ ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਜੀ ਨੂੰ ਮੀਰੀ-ਪੀਰੀ ਦੀਆਂ ਕਿਰਪਾਨਾਂ ਪਹਿਨਾਈਆਂ। ਸੰਮਤ ੨੦੮੨ ਵਿੱਚ ਜੇਠ ਵਦੀ ੧੪ ਸੋਮਵਾਰ ੨੬ ਮਈ ੨੦੨੫ (੧੨ ਜੇਠ) ਨੂੰ ਆਉਂਦੀ ਹੈ।',
     subGroups: ['guru-ghar'],
     pothiUrl: 'https://pothi.tatkhalsa.in/reader?source=sggs&ang=1',
     citations: [
       {
-        sourceEn: 'Gurbilas Patshahi 6 & Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਗੁਰਬਿਲਾਸ ਪਾਤਸ਼ਾਹੀ ੬ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Jeth Sudhi 1 (28 Jeth), Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi',
-        referencePa: 'ਜੇਠ ਸੁਦੀ ੧ (੨੮ ਜੇਠ), ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ · ਮੀਰੀ-ਪੀਰੀ ਗੁਰਗੱਦੀ',
+        sourceEn: 'Bhatt Vahi & Sri Gur Pratap Suraj Granth',
+        sourcePa: 'ਭੱਟ ਵਹੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
+        referenceEn: 'Jeth Vadhi 14, Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi',
+        referencePa: 'ਜੇਠ ਵਦੀ ੧੪, ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ (੧੬੦੬ ਈ. OS) · ਮੀਰੀ-ਪੀਰੀ ਗੁਰਗੱਦੀ',
       },
     ],
   },
@@ -2690,6 +2695,11 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     sambat: 2083,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
+    verificationStatus: 'conflict',
+    conflictNoteEn:
+      'Conflicting historical dates: Chet Sudhi 14, Sambat 1721 Bikrami (30 March 1664 CE OS) marks Guru Harkrishan Sahib Ji’s Joti Jot ("Baba Bakale"), whereas Bhatt Vahi Talauda (Pargana Jind) & Bhatt Vahi Multani Sindhi record the formal Tilak/Gurgaddi of Guru Tegh Bahadur Sahib Ji at Baba Bakala on Bhadon Masya (11 August 1664 CE OS).',
+    conflictNotePa:
+      'ਇਤਿਹਾਸਕ ਮਿਤੀਆਂ ਵਿੱਚ ਮਤਭੇਦ: ਚੇਤ ਸੁਦੀ ੧੪, ਸੰਮਤ ੧੭੨੧ ਬਿਕ੍ਰਮੀ (੩੦ ਮਾਰਚ ੧੬੬੪ ਈ. OS) ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਦਾ ਜੋਤੀ ਜੋਤਿ ਦਿਹਾੜਾ ("ਬਾਬਾ ਬਕਾਲੇ") ਹੈ, ਜਦਕਿ ਭੱਟ ਵਹੀ ਤਲੌਡਾ (ਪਰਗਣਾ ਜੀਂਦ) ਅਤੇ ਭੱਟ ਵਹੀ ਮੁਲਤਾਨੀ ਸਿੰਧੀ ਅਨੁਸਾਰ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਦਾ ਰਸਮੀ ਗੁਰਗੱਦੀ ਤਿਲਕ ਭਾਦੋਂ ਮੱਸਿਆ (੧੧ ਅਗਸਤ ੧੬੬੪ ਈ. OS) ਨੂੰ ਬਾਬਾ ਬਕਾਲਾ ਵਿਖੇ ਹੋਇਆ।',
     titleEn: 'Joti Jot Sri Guru Harkrishan Sahib Ji & Gurgaddi Sri Guru Tegh Bahadur Ji',
     titlePa: 'ਜੋਤੀ ਜੋਤਿ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਅਤੇ ਗੁਰਗੱਦੀ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ',
     shortLabelEn: 'Guru Harkrishan Ji Joti Jot · Guru Tegh Bahadur Ji Gurgaddi',
@@ -2706,16 +2716,16 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     pothiUrl: 'https://pothi.tatkhalsa.in/sundar-gutka/salok-mahalla-9',
     citations: [
       {
-        sourceEn: 'Bhatt Vahi Talauda & Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਭੱਟ ਵਹੀ ਤਲੌਡਾ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Chet Sudhi 14, Sambat 1721 Bikrami (1664 CE OS) · Delhi & Baba Bakala Sahib',
-        referencePa: 'ਚੇਤ ਸੁਦੀ ੧੪, ਸੰਮਤ ੧੭੨੧ ਬਿਕ੍ਰਮੀ · ਦਿੱਲੀ ਅਤੇ ਬਾਬਾ ਬਕਾਲਾ ਸਾਹਿਬ',
+        sourceEn: 'Bhatt Vahi Talauda (Pargana Jind), Bhatt Vahi Multani Sindhi & Sri Gur Pratap Suraj Granth',
+        sourcePa: 'ਭੱਟ ਵਹੀ ਤਲੌਡਾ (ਪਰਗਣਾ ਜੀਂਦ), ਭੱਟ ਵਹੀ ਮੁਲਤਾਨੀ ਸਿੰਧੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
+        referenceEn: 'Chet Sudhi 14, Sambat 1721 (Joti Jot) vs. Bhadon Masya, Sambat 1721 (11 Aug 1664 CE OS · Formal Gurgaddi Tilak)',
+        referencePa: 'ਚੇਤ ਸੁਦੀ ੧੪, ਸੰਮਤ ੧੭੨੧ (ਜੋਤੀ ਜੋਤਿ) ਬਨਾਮ ਭਾਦੋਂ ਮੱਸਿਆ, ਸੰਮਤ ੧੭੨੧ (੧੧ ਅਗਸਤ ੧੬੬੪ · ਰਸਮੀ ਗੁਰਗੱਦੀ ਤਿਲਕ)',
       },
     ],
   },
   {
     id: '2083-gurgaddi-guru-hargobind-sahib',
-    date: '2026-06-15',
+    date: '2026-06-14',
     sambat: 2083,
     category: 'gurpurab',
     calendarType: 'lunar_tithi',
@@ -2723,22 +2733,24 @@ export const SAMBAT_2082_AND_2083_EVENTS: readonly HistoricalEvent[] = [
     titlePa: 'ਗੁਰਗੱਦੀ ਦਿਵਸ — ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ (ਮੀਰੀ-ਪੀਰੀ ਤਿਲਕ)',
     shortLabelEn: 'Gurgaddi Guru Hargobind Sahib Ji',
     shortLabelPa: 'ਗੁਰਗੱਦੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ',
-    tithiRuleEn: 'Shuddh Jeth Sudhi 1 (Kshaya Tithi · 1 Harh, Sambat 2083 · Adhik Jeth Year)',
-    tithiRulePa: 'ਸ਼ੁੱਧ ਜੇਠ ਸੁਦੀ ੧ (ਖ਼ੈ ਤਿਥੀ · ੧ ਹਾੜ੍ਹ, ਸੰਮਤ ੨੦੮੩ · ਅਧਿਕ ਜੇਠ ਸਾਲ)',
-    summaryEn: 'Bestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Sudhi 1 / 28 Jeth, 1663 Bikrami / 1606 CE OS).',
-    summaryPa: 'ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਵੱਲੋਂ ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਨੂੰ ਗੁਰਗੱਦੀ ਤਿਲਕ ਅਤੇ ਮੀਰੀ-ਪੀਰੀ ਦੀਆਂ ਦੋ ਤਲਵਾਰਾਂ (ਸ਼ੁੱਧ ਜੇਠ ਸੁਦੀ ੧, ੧੬੬੩ ਬਿਕ੍ਰਮੀ)।',
+    tithiRuleEn: 'Shuddh Jeth Vadhi 14 (31 Jeth, Sambat 2083 · Adhik Jeth Year)',
+    tithiRulePa: 'ਸ਼ੁੱਧ ਜੇਠ ਵਦੀ ੧੪ (੩੧ ਜੇਠ, ਸੰਮਤ ੨੦੮੩ · ਅਧਿਕ ਜੇਠ ਸਾਲ)',
+    puratanVariantNote: 'Anchored to Puratan lunar Jeth Vadhi 14 (Sambat 1663 Bikrami / 1606 CE OS; Bhatt Vahi & Sri Gur Pratap Suraj Granth). Alternate tradition records Jeth Sudhi 1 (28 Jeth).',
+    puratanVariantNotePa: 'ਪੁਰਾਤਨ ਚੰਦਰ ਤਿਥੀ ਜੇਠ ਵਦੀ ੧੪ (ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ / ੧੬੦੬ ਈ. OS; ਭੱਟ ਵਹੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ) ਅਨੁਸਾਰ; ਦੂਜੀ ਪਰੰਪਰਾ ਜੇਠ ਸੁਦੀ ੧ (੨੮ ਜੇਠ) ਦਰਸਾਉਂਦੀ ਹੈ।',
+    summaryEn: 'Bestowal of Gurgaddi and dual swords of Miri-Piri upon Sixth Patshah Sri Guru Hargobind Sahib Ji by Baba Budha Ji (Jeth Vadhi 14, 1663 Bikrami / 1606 CE OS).',
+    summaryPa: 'ਬਾਬਾ ਬੁੱਢਾ ਜੀ ਵੱਲੋਂ ਛੇਵੇਂ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਨੂੰ ਗੁਰਗੱਦੀ ਤਿਲਕ ਅਤੇ ਮੀਰੀ-ਪੀਰੀ ਦੀਆਂ ਦੋ ਤਲਵਾਰਾਂ (ਸ਼ੁੱਧ ਜੇਠ ਵਦੀ ੧੪, ੧੬੬੩ ਬਿਕ੍ਰਮੀ)।',
     historicalContextEn:
-      'In Sambat 2083 (an Adhik Jeth year), Shuddh Jeth Sudhi 1 is a Kshaya tithi falling on Monday, 15 June 2026 (1 Harh 2083), commemorating Baba Budha Ji adorning Sixth Patshah with the two swords of Miri and Piri in 1663 Bikrami (1606 CE OS).',
+      'In Sambat 2083 (an Adhik Jeth year), Shuddh Jeth Vadhi 14 falls on Sunday, 14 June 2026 (31 Jeth 2083), commemorating Baba Budha Ji adorning Sixth Patshah with the two swords of Miri and Piri in 1663 Bikrami (1606 CE OS).',
     historicalContextPa:
-      'ਅਧਿਕ ਜੇਠ ਵਾਲੇ ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਸ਼ੁੱਧ ਜੇਠ ਸੁਦੀ ੧ ਖ਼ੈ ਤਿਥੀ ੧੫ ਜੂਨ ੨੦੨੬ (੧ ਹਾੜ੍ਹ) ਨੂੰ ਆਉਂਦੀ ਹੈ।',
+      'ਅਧਿਕ ਜੇਠ ਵਾਲੇ ਸੰਮਤ ੨੦੮੩ ਵਿੱਚ ਸ਼ੁੱਧ ਜੇਠ ਵਦੀ ੧੪ ਐਤਵਾਰ ੧੪ ਜੂਨ ੨੦੨੬ (੩੧ ਜੇਠ) ਨੂੰ ਆਉਂਦੀ ਹੈ।',
     subGroups: ['guru-ghar'],
     pothiUrl: 'https://pothi.tatkhalsa.in/reader?source=sggs&ang=1',
     citations: [
       {
-        sourceEn: 'Gurbilas Patshahi 6 & Sri Gur Pratap Suraj Granth',
-        sourcePa: 'ਗੁਰਬਿਲਾਸ ਪਾਤਸ਼ਾਹੀ ੬ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
-        referenceEn: 'Jeth Sudhi 1 (28 Jeth), Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi',
-        referencePa: 'ਜੇਠ ਸੁਦੀ ੧ (੨੮ ਜੇਠ), ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ · ਮੀਰੀ-ਪੀਰੀ ਗੁਰਗੱਦੀ',
+        sourceEn: 'Bhatt Vahi & Sri Gur Pratap Suraj Granth',
+        sourcePa: 'ਭੱਟ ਵਹੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰ ਪ੍ਰਤਾਪ ਸੂਰਜ ਗ੍ਰੰਥ',
+        referenceEn: 'Jeth Vadhi 14, Sambat 1663 Bikrami (1606 CE OS) · Miri-Piri Gurgaddi',
+        referencePa: 'ਜੇਠ ਵਦੀ ੧੪, ਸੰਮਤ ੧੬੬੩ ਬਿਕ੍ਰਮੀ (੧੬੦੬ ਈ. OS) · ਮੀਰੀ-ਪੀਰੀ ਗੁਰਗੱਦੀ',
       },
     ],
   },

@@ -246,7 +246,9 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
                                 : 'text-[#9E4F00]'
                         }`}
                       >
+                        {ev.verificationStatus === 'conflict' ? '⚠ ' : ''}
                         {isPa ? ev.shortLabelPa : ev.shortLabelEn}
+                        {ev.verificationStatus === 'traditional-unverified' ? ' *' : ''}
                       </p>
                     ))}
                     {dayPersonal.slice(0, 2).map((pd) => (
@@ -280,7 +282,18 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
                 );
                 const parts: string[] = [];
                 if (d.events.length > 0) {
-                  parts.push(...d.events.map((ev) => (isPa ? ev.titlePa : ev.titleEn)));
+                  parts.push(
+                    ...d.events.map((ev) => {
+                      const base = isPa ? ev.titlePa : ev.titleEn;
+                      if (ev.verificationStatus === 'conflict') {
+                        return `${base} [Date conflict — needs verification]`;
+                      }
+                      if (ev.verificationStatus === 'traditional-unverified') {
+                        return `${base} [Traditional — not verified]`;
+                      }
+                      return base;
+                    }),
+                  );
                 } else {
                   if (d.solar.isSangrand) {
                     parts.push(
@@ -326,7 +339,7 @@ export const PrintJantriView: React.FC<PrintJantriViewProps> = ({
 
         <footer className="mt-4 pt-2 border-t border-[#E7E5E4] flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#57534E]">
           <span>
-            Puratan Bikrami Luni-Solar Chronology (Sri Anandpur Sahib IST) · No Fixed Nanakshahi or Astrology
+            Puratan Bikrami Luni-Solar Chronology (Sri Anandpur Sahib IST) · ⚠ Date conflict — needs verification · * Traditional — not verified
           </span>
           <span>tatkhalsa.in · info@tatkhalsa.in · pothi.tatkhalsa.in · calendar.tatkhalsa.in</span>
         </footer>

@@ -773,10 +773,18 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                       {day.events.slice(0, 2).map((ev) => (
                         <div
                           key={ev.id}
-                          title={isPa ? ev.titlePa : isBi ? `${ev.titleEn} · ${ev.titlePa}` : ev.titleEn}
+                          title={`${isPa ? ev.titlePa : isBi ? `${ev.titleEn} · ${ev.titlePa}` : ev.titleEn}${
+                            ev.verificationStatus === 'conflict'
+                              ? ' — Date conflict — needs verification'
+                              : ev.verificationStatus === 'traditional-unverified'
+                                ? ' — Traditional — not verified'
+                                : ''
+                          }`}
                           className={`rounded-xs px-1.5 py-0.5 text-[10px] sm:text-[11px] font-medium leading-tight truncate ${categoryTextClass(ev.category)}`}
                         >
+                          {ev.verificationStatus === 'conflict' ? '⚠ ' : ''}
                           {isPa ? ev.shortLabelPa : ev.shortLabelEn}
+                          {ev.verificationStatus === 'traditional-unverified' ? ' *' : ''}
                         </div>
                       ))}
                     </div>
@@ -937,6 +945,16 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
                           ? `${day.lunar.lunarMonthPa} ${day.lunar.shortTithiPa}`
                           : `${day.lunar.lunarMonthEn} ${day.lunar.shortTithiEn}`}
                       </p>
+                      {primaryEvent?.verificationStatus === 'conflict' && (
+                        <p className="mt-1 inline-flex items-center rounded-sm border border-amber-700/40 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 dark:text-amber-200">
+                          {isPa ? 'ਮਿਤੀ ਮਤਭੇਦ — ਪੜਤਾਲ ਲੋੜੀਂਦੀ' : 'Date conflict — needs verification'}
+                        </p>
+                      )}
+                      {primaryEvent?.verificationStatus === 'traditional-unverified' && (
+                        <p className="mt-1 inline-flex items-center rounded-sm border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                          Traditional — not verified
+                        </p>
+                      )}
                       {day.events.length > 1 && (
                         <p className="mt-0.5 text-[11px] font-medium text-[var(--accent-primary-text)]">
                           {isPa

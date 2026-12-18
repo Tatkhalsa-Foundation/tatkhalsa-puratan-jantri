@@ -245,11 +245,21 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
               key={ev.id}
               type="button"
               onClick={() => onJumpToDate(today.isoDate)}
-              className="inline-flex items-center gap-1 min-h-[36px] py-1 text-left font-semibold text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex flex-wrap items-center gap-1.5 min-h-[36px] py-1 text-left font-semibold text-[var(--accent-primary-text)] hover:underline underline-offset-4 cursor-pointer"
             >
               <span>
                 {isPa ? ev.titlePa : isBi ? `${ev.titleEn} · ${ev.titlePa}` : ev.titleEn}
               </span>
+              {ev.verificationStatus === 'conflict' && (
+                <span className="rounded-sm border border-amber-700/40 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 dark:text-amber-200 no-underline">
+                  {isPa ? 'ਮਿਤੀ ਮਤਭੇਦ' : 'Conflict'}
+                </span>
+              )}
+              {ev.verificationStatus === 'traditional-unverified' && (
+                <span className="rounded-sm border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)] no-underline">
+                  Traditional — not verified
+                </span>
+              )}
             </button>
           ))}
           {todayPersonalDates.map((pd) => (
