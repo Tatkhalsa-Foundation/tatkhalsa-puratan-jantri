@@ -15,11 +15,32 @@ import type {
   SolarMonthSpan,
   UpcomingMilestone,
 } from '../data/types';
-import {
-  computeLunarInfoForDate,
-  computeSolarMonthSpansForSambat,
-  decodeCompactLunarTuple,
-} from './astronomy';
+import {decodeCompactLunarTuple} from './lunarTupleDecoder';
+
+export interface PerpetualAstronomyEngine {
+  computeLunarInfoForDate: (isoDate: string) => LunarInfo;
+  computeSolarMonthSpansForSambat: (sambat: number) => SolarMonthSpan[];
+}
+
+let perpetualAstronomyEngine: PerpetualAstronomyEngine | null = null;
+const pendingFallbackLunarDates = new Set<string>();
+
+/** Register full Meeus astronomy engine for years outside precomputed Sambat 2083 / verified 2082–2084 spans. */
+export function registerPerpetualAstronomyEngine(engine: PerpetualAstronomyEngine): void {
+  perpetualAstronomyEngine = engine;
+  for (const iso of pendingFallbackLunarDates) {
+    lunarCache.delete(iso);
+  }
+  pendingFallbackLunarDates.clear();
+}
+
+export function hasPerpetualAstronomyEngine(): boolean {
+  return perpetualAstronomyEngine !== null;
+}
+
+export function hasPrecomputedLunar(isoDate: string): boolean {
+  return Boolean(PRECOMPUTED_LUNAR_2083[isoDate]);
+}
 
 /**
  * Lightweight, framework-agnostic core Puratan Bikrami solar/lunar engine.
@@ -157,7 +178,12 @@ export function getSolarMonthSpansForSambat(sambat: number): readonly SolarMonth
   const clamped = Math.max(MIN_PERPETUAL_SAMBAT, Math.min(MAX_PERPETUAL_SAMBAT, Math.trunc(sambat)));
   let cached = solarSpansBySambatCache.get(clamped);
   if (!cached) {
-    cached = computeSolarMonthSpansForSambat(clamped);
+    if (!perpetualAstronomyEngine) {
+      throw new Error(
+        `Perpetual astronomy engine not loaded for Sambat ${clamped}. Load bikramiEngine or astronomy first.`,
+      );
+    }
+    cached = perpetualAstronomyEngine.computeSolarMonthSpansForSambat(clamped);
     solarSpansBySambatCache.set(clamped, cached);
   }
   return cached;
@@ -251,10 +277,15 @@ export function getLunarInfoCached(isoDate: string): LunarInfo {
     const precomputed = PRECOMPUTED_LUNAR_2083[isoDate];
     if (precomputed) {
       info = decodeCompactLunarTuple(isoDate, precomputed);
+      lunarCache.set(isoDate, info);
+    } else if (perpetualAstronomyEngine) {
+      info = perpetualAstronomyEngine.computeLunarInfoForDate(isoDate);
+      lunarCache.set(isoDate, info);
     } else {
-      info = computeLunarInfoForDate(isoDate);
+      pendingFallbackLunarDates.add(isoDate);
+      info = decodeCompactLunarTuple(isoDate, [1, 0, 1, 0, 0, 0]);
+      lunarCache.set(isoDate, info);
     }
-    lunarCache.set(isoDate, info);
   }
   return info;
 }

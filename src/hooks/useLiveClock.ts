@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {getEffectiveTodayIso} from '../utils/bikramiCore';
+import {scheduleIdle} from '../utils/scheduleIdle';
 
 export interface LiveClockSnapshot {
   now: Date;
@@ -122,17 +123,21 @@ export function useTodayIso(): string {
   const [todayIso, setTodayIso] = useState<string>(() => getEffectiveTodayIso(new Date()));
 
   useEffect(() => {
+    let intervalId: number | null = null;
     const checkDate = () => {
       const next = getEffectiveTodayIso(new Date());
       setTodayIso((prev) => (prev === next ? prev : next));
     };
-    const intervalId = window.setInterval(checkDate, 30000);
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') checkDate();
     };
-    document.addEventListener('visibilitychange', handleVisibility);
+    const cancelIdle = scheduleIdle(() => {
+      intervalId = window.setInterval(checkDate, 30000);
+      document.addEventListener('visibilitychange', handleVisibility);
+    }, 2000);
     return () => {
-      window.clearInterval(intervalId);
+      cancelIdle();
+      if (intervalId !== null) window.clearInterval(intervalId);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
@@ -150,16 +155,20 @@ export function useLiveClock(): LiveClockSnapshot {
   );
 
   useEffect(() => {
+    let intervalId: number | null = null;
     const tick = () => {
       setSnapshot(formatLiveClockSnapshot(new Date()));
     };
-    const intervalId = window.setInterval(tick, 1000);
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') tick();
     };
-    document.addEventListener('visibilitychange', handleVisibility);
+    const cancelIdle = scheduleIdle(() => {
+      intervalId = window.setInterval(tick, 1000);
+      document.addEventListener('visibilitychange', handleVisibility);
+    }, 1000);
     return () => {
-      window.clearInterval(intervalId);
+      cancelIdle();
+      if (intervalId !== null) window.clearInterval(intervalId);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);

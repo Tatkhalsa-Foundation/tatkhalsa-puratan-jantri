@@ -1,6 +1,7 @@
 import {EVENTS_BY_DATE, HISTORICAL_EVENTS} from '../data/eventsData';
 import {getBikramiMonthMeta} from '../data/sambatData';
 import type {DirectoryObservance, HistoricalEvent, JantriDay} from '../data/types';
+import {computeLunarInfoForDate, computeSolarMonthSpansForSambat} from './astronomy';
 import {
   addDaysIso,
   BROWSEABLE_SOLAR_SPANS,
@@ -10,10 +11,16 @@ import {
   getSolarMonthSpansForSambat,
   LOOKUP_MAX_ISO,
   LOOKUP_MIN_ISO,
+  registerPerpetualAstronomyEngine,
   toGurmukhiNumerals,
   toIsoDate,
 } from './bikramiCore';
 import {getEventsForDateInSambat, getHistoricalEventsForSambat} from './perpetualEvents';
+
+registerPerpetualAstronomyEngine({
+  computeLunarInfoForDate,
+  computeSolarMonthSpansForSambat,
+});
 
 // Re-export all core solar/lunar/formatting utilities for full backwards compatibility
 export {

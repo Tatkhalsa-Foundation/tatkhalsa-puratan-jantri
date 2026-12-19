@@ -8,7 +8,6 @@ import {Suspense, useEffect, useMemo, useRef, useState} from 'react';
 import {Header, type AppView} from './components/Header';
 import {MonthlyJantriGrid, type CalendarFilter} from './components/MonthlyJantriGrid';
 import {PWAInstallButton} from './components/PWAInstallButton';
-import {PurabReminderStrip} from './components/PurabReminderStrip';
 import {TabErrorBoundary} from './components/TabErrorBoundary';
 import {TodayHero} from './components/TodayHero';
 import {getBikramiMonthMeta, POTHI_BARAH_MAHA_URL} from './data/sambatData';
@@ -21,11 +20,15 @@ import type {
 } from './data/types';
 import {useTodayIso} from './hooks/useLiveClock';
 import {
+  addDaysIso,
   getBikramiSolarDate,
   getNextMilestones,
   getSolarMonthSpanByYearMonth,
+  hasPerpetualAstronomyEngine,
+  hasPrecomputedLunar,
   MAX_PERPETUAL_SAMBAT,
   MIN_PERPETUAL_SAMBAT,
+  registerPerpetualAstronomyEngine,
   stepSolarYearMonth,
   SUPPORTED_MAX_MONTH,
   SUPPORTED_MIN_MONTH,
@@ -46,8 +49,7 @@ import {
   loadPersonalDates,
   savePersonalDates,
 } from './utils/personalDates';
-import {dispatchTomorrowPurabNotification, getTomorrowObservances} from './utils/purabReminders';
-import {shareDailyJantri} from './utils/shareDailyJantri';
+import {scheduleIdle} from './utils/scheduleIdle';
 import {
   clearSessionNavigation,
   createDefaultPersistedState,
@@ -83,6 +85,9 @@ const LicenseCreditsModal = lazyWithRetry(() =>
 );
 const FeedbackModal = lazyWithRetry(() =>
   import('./components/FeedbackModal').then((m) => ({default: m.FeedbackModal})),
+);
+const PurabReminderSection = lazyWithRetry(() =>
+  import('./components/PurabReminderSection').then((m) => ({default: m.PurabReminderSection})),
 );
 
 const THEME_META_COLOR: Record<ThemeId, string> = {
@@ -191,6 +196,8 @@ export default function App() {
   const shareToastTimerRef = useRef<number | null>(null);
   const prevTodayRef = useRef<string>(todayIso);
   const hasMountedRef = useRef<boolean>(false);
+  const hasPersistedStateRef = useRef<boolean>(false);
+  const hasPersistedPersonalDatesRef = useRef<boolean>(false);
   const [perpetualResolver, setPerpetualResolver] = useState<PerpetualEventsResolver | null>(null);
   const [coreEventsRevision, setCoreEventsRevision] = useState<number>(0);
   const [notificationPermission, setNotificationPermission] = useState<
@@ -230,26 +237,32 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    savePersistedState({
-      activeView,
-      lang,
-      theme,
-      remindersEnabled,
-      gridMode,
-      activeSambat,
-      activeMonthId,
-      viewYear,
-      viewMonth0,
-      selectedIso,
-      drawerDateIso,
-      activeFilter,
-      sangrandYear,
-      directoryQuery,
-      directoryCategory,
-      directorySambat,
-      directoryUpcomingOnly,
-      lookupInput,
-    });
+    if (!hasPersistedStateRef.current) {
+      hasPersistedStateRef.current = true;
+      return;
+    }
+    return scheduleIdle(() => {
+      savePersistedState({
+        activeView,
+        lang,
+        theme,
+        remindersEnabled,
+        gridMode,
+        activeSambat,
+        activeMonthId,
+        viewYear,
+        viewMonth0,
+        selectedIso,
+        drawerDateIso,
+        activeFilter,
+        sangrandYear,
+        directoryQuery,
+        directoryCategory,
+        directorySambat,
+        directoryUpcomingOnly,
+        lookupInput,
+      });
+    }, 1000);
   }, [
     activeView,
     lang,
@@ -272,7 +285,13 @@ export default function App() {
   ]);
 
   useEffect(() => {
-    savePersonalDates(personalDates);
+    if (!hasPersistedPersonalDatesRef.current) {
+      hasPersistedPersonalDatesRef.current = true;
+      return;
+    }
+    return scheduleIdle(() => {
+      savePersonalDates(personalDates);
+    }, 1000);
   }, [personalDates]);
 
   useEffect(() => {
@@ -316,9 +335,11 @@ export default function App() {
     };
   }, [needsPerpetualEvents, perpetualResolver]);
 
+  const tomorrowIso = useMemo(() => addDaysIso(todayIso, 1), [todayIso]);
+
   const todayRecord = useMemo(
     () => getJantriDayLite(todayIso, true, perpetualResolver),
-    // coreEventsRevision triggers refresh once lazy 2082/2084 tuple chunks finish loading
+    // coreEventsRevision triggers refresh once lazy 2082/2084 tuple or astronomy chunks finish loading
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [todayIso, perpetualResolver, coreEventsRevision],
   );
@@ -331,18 +352,6 @@ export default function App() {
       ),
     [personalDates, todayRecord.solar.monthId, todayRecord.solar.day],
   );
-  const tomorrowSummary = useMemo(
-    () => getTomorrowObservances(todayIso, personalDates, perpetualResolver),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [todayIso, personalDates, perpetualResolver, coreEventsRevision],
-  );
-
-  // Check on app open and on midnight rollover if tomorrow has a Sangrand, Puranmashi, Masya, Gurpurab, or Personal Desi Date
-  useEffect(() => {
-    if (!remindersEnabled) return;
-    if (!tomorrowSummary.hasReminderItems) return;
-    dispatchTomorrowPurabNotification(tomorrowSummary, lang === 'pa');
-  }, [remindersEnabled, tomorrowSummary, lang]);
 
   const milestones = useMemo(() => getNextMilestones(todayIso), [todayIso]);
   const monthGrid = useMemo(
@@ -362,32 +371,58 @@ export default function App() {
     ],
   );
 
-  // Lazily load compact Sambat 2082, Chet–Assu 2083, or 2084 event tuples only when visible grid/today touches them
+  // Lazily load compact Sambat 2082 / early-2083 / 2084 event tuples and Meeus astronomy
+  // when the visible grid or today's date touches dates outside eagerly precomputed Sambat 2083.
   useEffect(() => {
     const needed = new Set<CoreChunkId>();
+    let needsAstronomy = false;
     const consider = (isoDate: string, sambat: number) => {
       const chunkId = getCoreChunkIdForDate(isoDate, sambat);
       if (chunkId && !hasLoadedCoreChunk(chunkId)) {
         needed.add(chunkId);
       }
+      if (!hasPerpetualAstronomyEngine() && !hasPrecomputedLunar(isoDate)) {
+        needsAstronomy = true;
+      }
     };
     consider(todayRecord.isoDate, todayRecord.solar.sambat);
-    consider(tomorrowSummary.tomorrowDay.isoDate, tomorrowSummary.tomorrowDay.solar.sambat);
+    const tomorrowSolar = getBikramiSolarDate(tomorrowIso);
+    consider(tomorrowIso, tomorrowSolar.sambat);
     for (const cell of monthGrid) {
       consider(cell.isoDate, cell.solar.sambat);
     }
-    if (needed.size === 0) return;
+    if (needed.size === 0 && !needsAstronomy) return;
 
     let cancelled = false;
-    Promise.all([...needed].map((chunkId) => loadCoreEventsChunk(chunkId))).then((results) => {
-      if (!cancelled && results.some(Boolean)) {
-        setCoreEventsRevision((r) => r + 1);
+    const runLoads = () => {
+      const tasks: Promise<boolean>[] = [...needed].map((chunkId) => loadCoreEventsChunk(chunkId));
+      if (needsAstronomy) {
+        tasks.push(
+          import('./utils/astronomy')
+            .then((mod) => {
+              registerPerpetualAstronomyEngine({
+                computeLunarInfoForDate: mod.computeLunarInfoForDate,
+                computeSolarMonthSpansForSambat: mod.computeSolarMonthSpansForSambat,
+              });
+              return true;
+            })
+            .catch(() => false),
+        );
       }
-    });
+      Promise.all(tasks).then((results) => {
+        if (!cancelled && results.some(Boolean)) {
+          setCoreEventsRevision((r) => r + 1);
+        }
+      });
+    };
+
+    const cancelIdle = needsAstronomy ? (() => {}) : scheduleIdle(runLoads, 1200);
+    if (needsAstronomy) runLoads();
     return () => {
       cancelled = true;
+      cancelIdle();
     };
-  }, [todayRecord.isoDate, todayRecord.solar.sambat, tomorrowSummary.tomorrowDay.isoDate, tomorrowSummary.tomorrowDay.solar.sambat, monthGrid]);
+  }, [todayRecord.isoDate, todayRecord.solar.sambat, tomorrowIso, monthGrid]);
 
   const activeMonthMeta = getBikramiMonthMeta(activeMonthId);
 
@@ -403,6 +438,7 @@ export default function App() {
   };
 
   const handleShareToday = async () => {
+    const {shareDailyJantri} = await import('./utils/shareDailyJantri');
     const outcome = await shareDailyJantri(todayRecord, todayPersonalDates);
     if (outcome === 'copied') {
       showShareToast(lang === 'pa' ? 'WhatsApp ਲਈ ਕਾਪੀ ਹੋ ਗਿਆ!' : 'Copied for WhatsApp!');
@@ -438,7 +474,13 @@ export default function App() {
 
     if (currentPerm === 'granted') {
       setRemindersEnabled(true);
-      dispatchTomorrowPurabNotification(tomorrowSummary, lang === 'pa');
+      const {dispatchTomorrowPurabNotification, getTomorrowObservances} = await import(
+        './utils/purabReminders'
+      );
+      dispatchTomorrowPurabNotification(
+        getTomorrowObservances(todayIso, personalDates, perpetualResolver),
+        lang === 'pa',
+      );
       return;
     }
 
@@ -457,7 +499,13 @@ export default function App() {
       setNotificationPermission(requested);
       if (requested === 'granted') {
         setRemindersEnabled(true);
-        dispatchTomorrowPurabNotification(tomorrowSummary, lang === 'pa');
+        const {dispatchTomorrowPurabNotification, getTomorrowObservances} = await import(
+          './utils/purabReminders'
+        );
+        dispatchTomorrowPurabNotification(
+          getTomorrowObservances(todayIso, personalDates, perpetualResolver),
+          lang === 'pa',
+        );
       } else if (requested === 'denied') {
         setRemindersEnabled(false);
         setReminderFeedback(
@@ -681,15 +729,27 @@ export default function App() {
                 onOpenPrintView={() => setActiveView('print')}
               />
 
-              <PurabReminderStrip
-                lang={lang}
-                enabled={remindersEnabled}
-                permissionStatus={notificationPermission}
-                statusFeedback={reminderFeedback}
-                tomorrowSummary={tomorrowSummary}
-                onToggleReminders={handleToggleReminders}
-                onInspectTomorrow={handleJumpToDateAndOpen}
-              />
+              <Suspense
+                fallback={
+                  <div
+                    aria-hidden="true"
+                    className="no-print min-h-[76px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-soft)] px-4 py-3.5 sm:px-5"
+                  />
+                }
+              >
+                <PurabReminderSection
+                  lang={lang}
+                  todayIso={todayIso}
+                  personalDates={personalDates}
+                  perpetualResolver={perpetualResolver}
+                  coreEventsRevision={coreEventsRevision}
+                  enabled={remindersEnabled}
+                  permissionStatus={notificationPermission}
+                  statusFeedback={reminderFeedback}
+                  onToggleReminders={handleToggleReminders}
+                  onInspectTomorrow={handleJumpToDateAndOpen}
+                />
+              </Suspense>
             </>
           )}
 

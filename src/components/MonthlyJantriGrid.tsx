@@ -1,14 +1,12 @@
 import {
   CalendarHeart,
-  CalendarPlus,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Printer,
   SlidersHorizontal,
 } from 'lucide-react';
-import React, {memo, useMemo, useRef, useState} from 'react';
+import React, {memo, Suspense, useMemo, useRef, useState} from 'react';
 import {getBikramiMonthMeta, GREGORIAN_MONTHS, WEEKDAYS} from '../data/sambatData';
 import type {
   CalendarGridMode,
@@ -31,13 +29,18 @@ import {
   SUPPORTED_MIN_MONTH,
   toGurmukhiNumerals,
 } from '../utils/bikramiCore';
+import {lazyWithRetry} from '../utils/lazyWithRetry';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from '../utils/personalDates';
 import {MoonPhaseIcon} from './MoonPhaseIcon';
-import {PWAInstallButton} from './PWAInstallButton';
+
+const FilterExportPanel = lazyWithRetry(() =>
+  import('./FilterExportPanel').then((m) => ({default: m.FilterExportPanel})),
+);
+const MonthHighlightsStrip = lazyWithRetry(() =>
+  import('./MonthHighlightsStrip').then((m) => ({default: m.MonthHighlightsStrip})),
+);
 
 export type CalendarFilter = 'all' | 'gurpurab' | 'shaheedi' | 'khalsa' | 'barsi' | 'lunar';
-
-const PERPETUAL_QUICK_SAMBATS = Array.from({length: 16}, (_, i) => 2080 + i);
 
 interface MonthlyJantriGridProps {
   gridMode: CalendarGridMode;
@@ -354,180 +357,32 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
 
         {/* Collapsible Filter & Export Panel (tucked away by default for clean mobile view) */}
         {filterBarOpen && (
-          <div
-            data-testid="filter-export-panel"
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-3"
+          <Suspense
+            fallback={
+              <div className="min-h-[108px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs text-[var(--text-muted)]">
+                {isPa ? 'ਫਿਲਟਰ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…' : 'Loading filters…'}
+              </div>
+            }
           >
-            {/* Row 1: Calendar Mode, Sambat Switcher & Month Jump */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div
-                role="group"
-                aria-label={isPa ? 'ਕੈਲੰਡਰ ਢਾਂਚਾ' : 'Calendar organization mode'}
-                className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => onChangeGridMode('solar')}
-                  aria-pressed={isSolarMode}
-                  className={`min-h-[34px] px-2.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isSolarMode
-                      ? 'bg-[var(--accent-navy)] text-[var(--accent-on-navy)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {isPa ? 'ਦੇਸੀ ਮਹੀਨੇ' : 'Desi Months'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChangeGridMode('gregorian')}
-                  aria-pressed={!isSolarMode}
-                  className={`min-h-[34px] px-2.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    !isSolarMode
-                      ? 'bg-[var(--accent-navy)] text-[var(--accent-on-navy)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {isPa ? 'ਅੰਗਰੇਜ਼ੀ' : 'Gregorian'}
-                </button>
-              </div>
-
-              <div
-                role="group"
-                aria-label={isPa ? 'ਸੰਮਤ ਚੁਣੋ' : 'Select Sambat year'}
-                className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5"
-              >
-                {(
-                  [
-                    {year: 2082 as const, en: 'Sambat 2082', pa: 'ਸੰਮਤ ੨੦੮੨'},
-                    {year: 2083 as const, en: 'Sambat 2083', pa: 'ਸੰਮਤ ੨੦੮੩'},
-                    {year: 2084 as const, en: 'Sambat 2084', pa: 'ਸੰਮਤ ੨੦੮੪'},
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.year}
-                    type="button"
-                    onClick={() => onJumpSambat(opt.year)}
-                    aria-pressed={activeSambatView === opt.year}
-                    className={`min-h-[34px] px-2.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      activeSambatView === opt.year
-                        ? 'bg-[var(--bg-surface)] text-[var(--text-heading)] shadow-xs'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {isPa ? opt.pa : opt.en}
-                  </button>
-                ))}
-              </div>
-
-              <div className="shrink-0">
-                <label htmlFor="perpetual-sambat-select" className="sr-only">
-                  {isPa ? 'ਕੋਈ ਵੀ ਸੰਮਤ ਚੁਣੋ' : 'Jump to any Sambat year'}
-                </label>
-                <select
-                  id="perpetual-sambat-select"
-                  aria-label={isPa ? 'ਕੋਈ ਵੀ ਸੰਮਤ ਚੁਣੋ' : 'Jump to any Sambat year'}
-                  value={PERPETUAL_QUICK_SAMBATS.includes(activeSambatView) ? activeSambatView : activeSambatView}
-                  onChange={(e) => onJumpSambat(Number(e.target.value))}
-                  className="min-h-[36px] rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 text-xs font-medium text-[var(--text-primary)] focus:outline-2 focus:outline-[var(--accent-primary)] cursor-pointer"
-                >
-                  {!PERPETUAL_QUICK_SAMBATS.includes(activeSambatView) && (
-                    <option value={activeSambatView}>
-                      {isPa
-                        ? `ਸੰਮਤ ${toGurmukhiNumerals(activeSambatView)} (${toGurmukhiNumerals(activeSambatView - 57)}–${toGurmukhiNumerals((activeSambatView - 56) % 100)})`
-                        : `Sambat ${activeSambatView} (${activeSambatView - 57}–${String((activeSambatView - 56) % 100).padStart(2, '0')})`}
-                    </option>
-                  )}
-                  {PERPETUAL_QUICK_SAMBATS.map((s) => (
-                    <option key={s} value={s}>
-                      {isPa
-                        ? `ਸੰਮਤ ${toGurmukhiNumerals(s)} (${toGurmukhiNumerals(s - 57)}–${toGurmukhiNumerals((s - 56) % 100)})`
-                        : `Sambat ${s} (${s - 57}–${String((s - 56) % 100).padStart(2, '0')})`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {isSolarMode && (
-                <div className="shrink-0">
-                  <label htmlFor="solar-month-select" className="sr-only">
-                    {isPa ? 'ਦੇਸੀ ਮਹੀਨਾ ਚੁਣੋ' : 'Select Punjabi solar month'}
-                  </label>
-                  <select
-                    id="solar-month-select"
-                    aria-label={isPa ? 'ਦੇਸੀ ਮਹੀਨਾ ਚੁਣੋ' : 'Select Punjabi solar month'}
-                    value={activeMonthId}
-                    onChange={(e) => onSelectSolarMonth(activeSambat, Number(e.target.value))}
-                    className="min-h-[36px] rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] px-2.5 text-xs font-medium text-[var(--text-primary)] focus:outline-2 focus:outline-[var(--accent-primary)] cursor-pointer"
-                  >
-                    {activeSambatSpans.map((span) => {
-                      const m = getBikramiMonthMeta(span.monthId);
-                      return (
-                        <option key={`${span.sambat}-${span.monthId}`} value={span.monthId}>
-                          {isPa
-                            ? `${m.namePa} ${toGurmukhiNumerals(span.sambat)}`
-                            : isBi
-                              ? `${m.nameEn} (${m.namePa}) ${span.sambat}`
-                              : `${m.nameEn} ${span.sambat}`}
-                        </option>
-                      );
-                    })}
-                  </select>
-                </div>
-              )}
-            </div>
-
-            {/* Row 2: Category Filter Pills + Export .ics / Print A4 */}
-            <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between pt-2 border-t border-[var(--border-subtle)]">
-              <div
-                role="group"
-                aria-label={isPa ? 'ਦਿਹਾੜੇ ਫਿਲਟਰ ਕਰੋ' : 'Filter marked dates'}
-                className="flex items-center gap-1 overflow-x-auto rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1 max-w-full"
-              >
-                {FILTER_OPTIONS.map((opt) => {
-                  const active = activeFilter === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => onSelectFilter(opt.id)}
-                      aria-pressed={active}
-                      className={`min-h-[34px] px-2.5 py-1 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active
-                          ? 'bg-[var(--accent-navy)] text-[var(--accent-on-navy)] shadow-xs'
-                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {isPa ? opt.pa : opt.en}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={onOpenIcsModal}
-                  data-testid="export-ics-btn"
-                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <CalendarPlus
-                    className="w-3.5 h-3.5 text-[var(--accent-primary-text)]"
-                    aria-hidden="true"
-                  />
-                  <span>{isPa ? '.ics ਕੈਲੰਡਰ ਡਾਊਨਲੋਡ' : 'Export .ics'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenPrintView}
-                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Printer className="w-3.5 h-3.5 text-[var(--accent-primary-text)]" aria-hidden="true" />
-                  <span>{isPa ? 'ਪ੍ਰਿੰਟ A4' : 'Print A4'}</span>
-                </button>
-                <PWAInstallButton lang={lang} />
-              </div>
-            </div>
-          </div>
+            <FilterExportPanel
+              isSolarMode={isSolarMode}
+              isPa={isPa}
+              isBi={isBi}
+              lang={lang}
+              activeSambat={activeSambat}
+              activeSambatView={activeSambatView}
+              activeMonthId={activeMonthId}
+              activeSambatSpans={activeSambatSpans}
+              activeFilter={activeFilter}
+              filterOptions={FILTER_OPTIONS}
+              onChangeGridMode={onChangeGridMode}
+              onJumpSambat={onJumpSambat}
+              onSelectSolarMonth={onSelectSolarMonth}
+              onSelectFilter={onSelectFilter}
+              onOpenIcsModal={onOpenIcsModal}
+              onOpenPrintView={onOpenPrintView}
+            />
+          </Suspense>
         )}
       </div>
 
@@ -851,142 +706,30 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
         </div>
       </div>
 
-      {/* Month Highlights Strip */}
-      <div className="border-t border-[var(--border-subtle)] pt-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="font-display text-lg sm:text-xl font-semibold text-[var(--text-heading)]">
-            {isSolarMode
-              ? isPa
-                ? `${currentSolarMeta.namePa} ਮਹੀਨੇ ਦੇ ਮੁੱਖ ਦਿਹਾੜੇ ਅਤੇ ਸੰਗਰਾਂਦ`
-                : `Marked Dates & Colophons in ${currentSolarMeta.nameEn}, Sambat ${currentSolarSpan.sambat}`
-              : isPa
-                ? `${GREGORIAN_MONTHS[monthIndex0].pa} ਦੇ ਮੁੱਖ ਦਿਹਾੜੇ ਅਤੇ ਸੰਗਰਾਂਦ`
-                : `Marked Dates & Colophons in ${GREGORIAN_MONTHS[monthIndex0].en} ${year}`}
-          </h3>
-          <span className="text-xs font-mono-tabular text-[var(--text-faint)] whitespace-nowrap">
-            {isPa
-              ? `${toGurmukhiNumerals(inMonthHighlights.length)} ਦਿਹਾੜੇ`
-              : `${inMonthHighlights.length} marked`}
-          </span>
-        </div>
-
-        {inMonthHighlights.length === 0 ? (
-          <p className="mt-3 text-sm text-[var(--text-muted)]">
-            {isPa
-              ? 'ਇਸ ਫਿਲਟਰ ਅਧੀਨ ਇਸ ਮਹੀਨੇ ਕੋਈ ਖਾਸ ਦਿਹਾੜਾ ਨਹੀਂ ਹੈ। "ਸਭ" ਚੁਣੋ।'
-              : 'No dates match this filter in the current month. Select "All" to view all lunar and solar markers.'}
-          </p>
-        ) : (
-          <ul className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
-            {inMonthHighlights.map((day) => {
-              const primaryEvent = day.events[0];
-              const dayPersonal = getPersonalDatesForSolarDay(
-                personalDates,
-                day.solar.monthId,
-                day.solar.day,
-              );
-              const heading = primaryEvent
-                ? isPa
-                  ? primaryEvent.titlePa
-                  : isBi
-                    ? `${primaryEvent.titleEn} · ${primaryEvent.titlePa}`
-                    : primaryEvent.titleEn
-                : dayPersonal.length > 0
-                  ? `${dayPersonal[0].title} (${getPersonalDateKindLabel(dayPersonal[0].kind, isPa)})`
-                  : day.solar.isSangrand
-                    ? isPa
-                      ? `${day.solar.monthMeta.namePa} ਸੰਗਰਾਂਦ (ਮਹੀਨੇ ਦਾ ਆਰੰਭ)`
-                      : `${day.solar.monthMeta.nameEn} Sangrand (Month Start)`
-                    : day.lunar.isPuranmashi
-                      ? isPa
-                        ? `${day.lunar.lunarMonthPa} ਪੂਰਨਮਾਸ਼ੀ (ਪੂਰਾ ਚੰਨ)`
-                        : `${day.lunar.lunarMonthEn} Puranmashi (Full Moon)`
-                      : isPa
-                        ? `${day.lunar.lunarMonthPa} ਮੱਸਿਆ (ਅਮਾਵਸਿਆ)`
-                        : `${day.lunar.lunarMonthEn} Masya (New Moon)`;
-
-              const accentText = primaryEvent
-                ? primaryEvent.category === 'shaheedi'
-                  ? 'text-[var(--accent-shaheedi)]'
-                  : primaryEvent.category === 'khalsa'
-                    ? 'text-[var(--text-heading)]'
-                    : primaryEvent.category === 'barsi'
-                      ? 'text-[var(--accent-barsi)]'
-                      : 'text-[var(--accent-primary-text)]'
-                : dayPersonal.length > 0
-                  ? 'text-[var(--accent-personal)]'
-                  : day.lunar.isMasya
-                    ? 'text-[var(--text-heading)]'
-                    : day.lunar.isPuranmashi
-                      ? 'text-[var(--accent-gold-text)]'
-                      : 'text-[var(--accent-primary-text)]';
-
-              return (
-                <li key={day.isoDate}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectDay(day)}
-                    data-testid={`marked-card-${day.isoDate}`}
-                    className="group w-full min-h-[72px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface)] hover:border-[var(--accent-gold)] hover:shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] p-3.5 text-left transition-all flex items-start justify-between gap-3 cursor-pointer"
-                  >
-                    <div className="min-w-0">
-                      <p className={`text-xs font-medium ${accentText}`}>
-                        {isPa
-                          ? `${toGurmukhiNumerals(day.solar.day)} ${day.solar.monthMeta.namePa}`
-                          : `${day.solar.day} ${day.solar.monthMeta.nameEn}`}
-                        <span aria-hidden="true"> · </span>
-                        {formatGregorianDate(day.isoDate, lang, false)}
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary-text)] leading-snug">
-                        {heading}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                        {isPa
-                          ? `${day.lunar.lunarMonthPa} ${day.lunar.shortTithiPa}`
-                          : `${day.lunar.lunarMonthEn} ${day.lunar.shortTithiEn}`}
-                      </p>
-                      {primaryEvent?.verificationStatus === 'conflict' && (
-                        <p className="mt-1 inline-flex items-center rounded-sm border border-amber-700/40 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 dark:text-amber-200">
-                          {isPa ? 'ਮਿਤੀ ਮਤਭੇਦ — ਪੜਤਾਲ ਲੋੜੀਂਦੀ' : 'Date conflict — needs verification'}
-                        </p>
-                      )}
-                      {primaryEvent?.verificationStatus === 'traditional-unverified' && (
-                        <p className="mt-1 inline-flex items-center rounded-sm border border-[var(--border-strong)] bg-[var(--bg-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
-                          Traditional — not verified
-                        </p>
-                      )}
-                      {day.events.length > 1 && (
-                        <p className="mt-0.5 text-[11px] font-medium text-[var(--accent-primary-text)]">
-                          {isPa
-                            ? `+${toGurmukhiNumerals(day.events.length - 1)} ਹੋਰ ${day.events.length - 1 === 1 ? 'ਦਿਹਾੜਾ' : 'ਦਿਹਾੜੇ'}`
-                            : `+${day.events.length - 1} more observance${day.events.length - 1 === 1 ? '' : 's'}`}
-                        </p>
-                      )}
-                      {primaryEvent && dayPersonal.length > 0 && (
-                        <p className="mt-0.5 text-[11px] font-semibold text-[var(--accent-personal)]">
-                          {dayPersonal.map((p) => p.title).join(' · ')}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-col items-end justify-between gap-2 shrink-0">
-                      <MoonPhaseIcon
-                        elongationDeg={day.lunar.elongationDeg}
-                        size={22}
-                        decorative
-                        className="mt-0.5"
-                      />
-                      <ChevronRight
-                        className="w-4 h-4 text-[var(--text-faint)] group-hover:text-[var(--accent-primary-text)] group-hover:translate-x-0.5 transition-all"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      {/* Month Highlights Strip (Below-the-fold lazy chunk with reserved min-height for 0 CLS) */}
+      <Suspense
+        fallback={
+          <div
+            aria-hidden="true"
+            className="border-t border-[var(--border-subtle)] pt-5 min-h-[260px]"
+          />
+        }
+      >
+        <MonthHighlightsStrip
+          isSolarMode={isSolarMode}
+          isPa={isPa}
+          isBi={isBi}
+          lang={lang}
+          year={year}
+          monthIndex0={monthIndex0}
+          currentSolarNameEn={currentSolarMeta.nameEn}
+          currentSolarNamePa={currentSolarMeta.namePa}
+          currentSolarSambat={currentSolarSpan.sambat}
+          inMonthHighlights={inMonthHighlights}
+          personalDates={personalDates}
+          onSelectDay={onSelectDay}
+        />
+      </Suspense>
     </section>
   );
 });
