@@ -17,6 +17,7 @@ import type {
   LanguageMode,
   PersonalDesiDate,
   ThemeId,
+  UpcomingMilestone,
 } from './data/types';
 import {useTodayIso} from './hooks/useLiveClock';
 import {
@@ -26,9 +27,12 @@ import {
   getSolarMonthSpanByYearMonth,
   hasPerpetualAstronomyEngine,
   hasPrecomputedLunar,
+  hasPrecomputedLunarOuter,
+  isWithinSambat2083LunarWindow,
   MAX_PERPETUAL_SAMBAT,
   MIN_PERPETUAL_SAMBAT,
   registerPerpetualAstronomyEngine,
+  registerPrecomputedLunarOuter,
   stepSolarYearMonth,
   SUPPORTED_MAX_MONTH,
   SUPPORTED_MIN_MONTH,
@@ -200,6 +204,12 @@ export default function App() {
   const hasPersistedPersonalDatesRef = useRef<boolean>(false);
   const [perpetualResolver, setPerpetualResolver] = useState<PerpetualEventsResolver | null>(null);
   const [coreEventsRevision, setCoreEventsRevision] = useState<number>(0);
+  const [milestones, setMilestones] = useState<{
+    sangrand: UpcomingMilestone | null;
+    puranmashi: UpcomingMilestone | null;
+    masya: UpcomingMilestone | null;
+  }>({sangrand: null, puranmashi: null, masya: null});
+  const milestonesReadyRef = useRef<boolean>(false);
   const [notificationPermission, setNotificationPermission] = useState<
     NotificationPermission | 'unsupported'
   >(getInitialNotificationPermission);
@@ -353,7 +363,21 @@ export default function App() {
     [personalDates, todayRecord.solar.monthId, todayRecord.solar.day],
   );
 
-  const milestones = useMemo(() => getNextMilestones(todayIso), [todayIso]);
+  // Defer 35-day upcoming milestone scan until after first paint to keep hydration TBT minimal
+  useEffect(() => {
+    return scheduleIdle(() => {
+      milestonesReadyRef.current = true;
+      setMilestones(getNextMilestones(todayIso));
+    }, 800);
+  }, [todayIso, coreEventsRevision]);
+
+  const handleEnsureMilestones = () => {
+    if (!milestonesReadyRef.current) {
+      milestonesReadyRef.current = true;
+      setMilestones(getNextMilestones(todayIso));
+    }
+  };
+
   const monthGrid = useMemo(
     () =>
       gridMode === 'solar'
@@ -371,19 +395,29 @@ export default function App() {
     ],
   );
 
-  // Lazily load compact Sambat 2082 / early-2083 / 2084 event tuples and Meeus astronomy
-  // when the visible grid or today's date touches dates outside eagerly precomputed Sambat 2083.
+  // Lazily load compact Sambat 2082 / early-2083 / late-2083 / 2084 event tuples,
+  // outer Sambat 2083 precomputed lunar data, and Meeus astronomy when the visible grid
+  // or today's date touches dates outside the eager active Poh 2083 window.
   useEffect(() => {
     const needed = new Set<CoreChunkId>();
+    let needsLunarOuter = false;
     let needsAstronomy = false;
+    const considerLunar = (isoDate: string) => {
+      if (hasPrecomputedLunar(isoDate) || hasPerpetualAstronomyEngine()) return;
+      if (isWithinSambat2083LunarWindow(isoDate)) {
+        if (!hasPrecomputedLunarOuter()) {
+          needsLunarOuter = true;
+        }
+      } else {
+        needsAstronomy = true;
+      }
+    };
     const consider = (isoDate: string, sambat: number) => {
       const chunkId = getCoreChunkIdForDate(isoDate, sambat);
       if (chunkId && !hasLoadedCoreChunk(chunkId)) {
         needed.add(chunkId);
       }
-      if (!hasPerpetualAstronomyEngine() && !hasPrecomputedLunar(isoDate)) {
-        needsAstronomy = true;
-      }
+      considerLunar(isoDate);
     };
     consider(todayRecord.isoDate, todayRecord.solar.sambat);
     const tomorrowSolar = getBikramiSolarDate(tomorrowIso);
@@ -391,11 +425,21 @@ export default function App() {
     for (const cell of monthGrid) {
       consider(cell.isoDate, cell.solar.sambat);
     }
-    if (needed.size === 0 && !needsAstronomy) return;
+    if (needed.size === 0 && !needsLunarOuter && !needsAstronomy) return;
 
     let cancelled = false;
     const runLoads = () => {
       const tasks: Promise<boolean>[] = [...needed].map((chunkId) => loadCoreEventsChunk(chunkId));
+      if (needsLunarOuter && !needsAstronomy) {
+        tasks.push(
+          import('./data/precomputedLunar2083Outer')
+            .then((mod) => {
+              registerPrecomputedLunarOuter(mod.PRECOMPUTED_LUNAR_2083_OUTER);
+              return true;
+            })
+            .catch(() => false),
+        );
+      }
       if (needsAstronomy) {
         tasks.push(
           import('./utils/astronomy')
@@ -416,8 +460,9 @@ export default function App() {
       });
     };
 
-    const cancelIdle = needsAstronomy ? (() => {}) : scheduleIdle(runLoads, 1200);
-    if (needsAstronomy) runLoads();
+    const immediate = needsLunarOuter || needsAstronomy;
+    const cancelIdle = immediate ? (() => {}) : scheduleIdle(runLoads, 1200);
+    if (immediate) runLoads();
     return () => {
       cancelled = true;
       cancelIdle();
@@ -696,6 +741,7 @@ export default function App() {
                 lang={lang}
                 onJumpToDate={handleJumpToDateAndOpen}
                 onShareToday={handleShareToday}
+                onExpandDetails={handleEnsureMilestones}
               />
 
               <MonthlyJantriGrid

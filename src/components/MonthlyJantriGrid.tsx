@@ -6,7 +6,7 @@ import {
   ChevronUp,
   SlidersHorizontal,
 } from 'lucide-react';
-import React, {memo, Suspense, useMemo, useRef, useState} from 'react';
+import React, {memo, Suspense, useEffect, useMemo, useRef, useState} from 'react';
 import {getBikramiMonthMeta, GREGORIAN_MONTHS, WEEKDAYS} from '../data/sambatData';
 import type {
   CalendarGridMode,
@@ -31,6 +31,7 @@ import {
 } from '../utils/bikramiCore';
 import {lazyWithRetry} from '../utils/lazyWithRetry';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from '../utils/personalDates';
+import {scheduleIdle} from '../utils/scheduleIdle';
 import {MoonPhaseIcon} from './MoonPhaseIcon';
 
 const FilterExportPanel = lazyWithRetry(() =>
@@ -140,7 +141,14 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
   const isBi = lang === 'bi';
   const isSolarMode = gridMode === 'solar';
   const [filterBarOpen, setFilterBarOpen] = useState(false);
+  const [highlightsReady, setHighlightsReady] = useState(false);
   const touchStartRef = useRef<{x: number; y: number} | null>(null);
+
+  useEffect(() => {
+    return scheduleIdle(() => {
+      setHighlightsReady(true);
+    }, 600);
+  }, []);
 
   const currentSolarSpan = useMemo(
     () => getSolarMonthSpanByYearMonth(activeSambat, activeMonthId),
@@ -210,17 +218,20 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
     }
   };
 
-  const inMonthHighlights = days.filter((d) => {
-    if (!d.inCurrentGridMonth) return false;
-    const personal = getPersonalDatesForSolarDay(personalDates, d.solar.monthId, d.solar.day);
-    const hasMarker =
-      d.events.length > 0 ||
-      d.solar.isSangrand ||
-      d.lunar.isPuranmashi ||
-      d.lunar.isMasya ||
-      personal.length > 0;
-    return hasMarker && dayMatchesFilter(d, activeFilter, personal.length);
-  });
+  const inMonthHighlights = useMemo(() => {
+    if (!highlightsReady) return [];
+    return days.filter((d) => {
+      if (!d.inCurrentGridMonth) return false;
+      const personal = getPersonalDatesForSolarDay(personalDates, d.solar.monthId, d.solar.day);
+      const hasMarker =
+        d.events.length > 0 ||
+        d.solar.isSangrand ||
+        d.lunar.isPuranmashi ||
+        d.lunar.isMasya ||
+        personal.length > 0;
+      return hasMarker && dayMatchesFilter(d, activeFilter, personal.length);
+    });
+  }, [highlightsReady, days, personalDates, activeFilter]);
 
   const activeFilterLabel = FILTER_OPTIONS.find((f) => f.id === activeFilter);
 
@@ -706,30 +717,37 @@ export const MonthlyJantriGrid: React.FC<MonthlyJantriGridProps> = memo(({
         </div>
       </div>
 
-      {/* Month Highlights Strip (Below-the-fold lazy chunk with reserved min-height for 0 CLS) */}
-      <Suspense
-        fallback={
-          <div
-            aria-hidden="true"
-            className="border-t border-[var(--border-subtle)] pt-5 min-h-[260px]"
+      {/* Month Highlights Strip (Below-the-fold lazy chunk deferred past first paint with reserved min-height for 0 CLS) */}
+      {highlightsReady ? (
+        <Suspense
+          fallback={
+            <div
+              aria-hidden="true"
+              className="border-t border-[var(--border-subtle)] pt-5 min-h-[260px]"
+            />
+          }
+        >
+          <MonthHighlightsStrip
+            isSolarMode={isSolarMode}
+            isPa={isPa}
+            isBi={isBi}
+            lang={lang}
+            year={year}
+            monthIndex0={monthIndex0}
+            currentSolarNameEn={currentSolarMeta.nameEn}
+            currentSolarNamePa={currentSolarMeta.namePa}
+            currentSolarSambat={currentSolarSpan.sambat}
+            inMonthHighlights={inMonthHighlights}
+            personalDates={personalDates}
+            onSelectDay={onSelectDay}
           />
-        }
-      >
-        <MonthHighlightsStrip
-          isSolarMode={isSolarMode}
-          isPa={isPa}
-          isBi={isBi}
-          lang={lang}
-          year={year}
-          monthIndex0={monthIndex0}
-          currentSolarNameEn={currentSolarMeta.nameEn}
-          currentSolarNamePa={currentSolarMeta.namePa}
-          currentSolarSambat={currentSolarSpan.sambat}
-          inMonthHighlights={inMonthHighlights}
-          personalDates={personalDates}
-          onSelectDay={onSelectDay}
+        </Suspense>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="border-t border-[var(--border-subtle)] pt-5 min-h-[260px]"
         />
-      </Suspense>
+      )}
     </section>
   );
 });

@@ -54,6 +54,7 @@ interface TodayHeroProps {
   lang: LanguageMode;
   onJumpToDate: (isoDate: string) => void;
   onShareToday: () => void;
+  onExpandDetails?: () => void;
 }
 
 export const TodayHero: React.FC<TodayHeroProps> = memo(({
@@ -63,6 +64,7 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
   lang,
   onJumpToDate,
   onShareToday,
+  onExpandDetails,
 }) => {
   const isPa = lang === 'pa';
   const isBi = lang === 'bi';
@@ -248,7 +250,13 @@ export const TodayHero: React.FC<TodayHeroProps> = memo(({
       <div className="mt-3 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
         <button
           type="button"
-          onClick={() => setDetailsOpen((prev) => !prev)}
+          onClick={() => {
+            setDetailsOpen((prev) => {
+              const next = !prev;
+              if (next) onExpandDetails?.();
+              return next;
+            });
+          }}
           aria-expanded={detailsOpen}
           data-testid="more-details-toggle"
           className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-semibold text-[var(--text-heading)] hover:text-[var(--accent-primary-text)] transition-colors cursor-pointer"

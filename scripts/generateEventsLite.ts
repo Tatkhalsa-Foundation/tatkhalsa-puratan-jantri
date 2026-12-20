@@ -44,27 +44,35 @@ type CompactEventTuple = [
   ...(1 | 2)[],
 ];
 
-export const SAMBAT_2083_EAGER_CUTOFF_ISO = '2026-10-17';
+export const SAMBAT_2083_EAGER_START_ISO = '2026-12-01';
+export const SAMBAT_2083_EAGER_END_ISO = '2027-01-31';
 
-const buckets: Record<'2082' | '2083Early' | '2083' | '2084', Record<string, CompactEventTuple[]>> = {
+const buckets: Record<
+  '2082' | '2083Early' | '2083' | '2083Late' | '2084',
+  Record<string, CompactEventTuple[]>
+> = {
   '2082': {},
   '2083Early': {},
   '2083': {},
+  '2083Late': {},
   '2084': {},
 };
 
-const counts: Record<'2082' | '2083Early' | '2083' | '2084', number> = {
+const counts: Record<'2082' | '2083Early' | '2083' | '2083Late' | '2084', number> = {
   '2082': 0,
   '2083Early': 0,
   '2083': 0,
+  '2083Late': 0,
   '2084': 0,
 };
 
 for (const ev of HISTORICAL_EVENTS) {
-  let key: '2082' | '2083Early' | '2083' | '2084' | null = null;
+  let key: '2082' | '2083Early' | '2083' | '2083Late' | '2084' | null = null;
   if (ev.sambat === 2082) key = '2082';
   else if (ev.sambat === 2083) {
-    key = ev.date < SAMBAT_2083_EAGER_CUTOFF_ISO ? '2083Early' : '2083';
+    if (ev.date < SAMBAT_2083_EAGER_START_ISO) key = '2083Early';
+    else if (ev.date > SAMBAT_2083_EAGER_END_ISO) key = '2083Late';
+    else key = '2083';
   } else if (ev.sambat === 2084) {
     key = '2084';
   }
@@ -176,7 +184,7 @@ export function decodeCompactEventTuples(
 fs.writeFileSync(typesOutPath, typesContent, 'utf8');
 
 const specs: readonly {
-  key: '2082' | '2083Early' | '2083' | '2084';
+  key: '2082' | '2083Early' | '2083' | '2083Late' | '2084';
   filename: string;
   exportName: string;
   desc: string;
@@ -186,13 +194,19 @@ const specs: readonly {
     key: '2083Early',
     filename: 'eventsLite2083Early.ts',
     exportName: 'COMPACT_EVENTS_2083_EARLY',
-    desc: `Sambat 2083 Chet–Assu (< ${SAMBAT_2083_EAGER_CUTOFF_ISO})`,
+    desc: `Sambat 2083 early (< ${SAMBAT_2083_EAGER_START_ISO})`,
   },
   {
     key: '2083',
     filename: 'eventsLite2083.ts',
     exportName: 'COMPACT_EVENTS_2083',
-    desc: `Sambat 2083 Katak–Phagun (>= ${SAMBAT_2083_EAGER_CUTOFF_ISO})`,
+    desc: `Sambat 2083 active Poh window (${SAMBAT_2083_EAGER_START_ISO}..${SAMBAT_2083_EAGER_END_ISO})`,
+  },
+  {
+    key: '2083Late',
+    filename: 'eventsLite2083Late.ts',
+    exportName: 'COMPACT_EVENTS_2083_LATE',
+    desc: `Sambat 2083 late (> ${SAMBAT_2083_EAGER_END_ISO})`,
   },
   {key: '2084', filename: 'eventsLite2084.ts', exportName: 'COMPACT_EVENTS_2084', desc: 'Sambat 2084'},
 ];

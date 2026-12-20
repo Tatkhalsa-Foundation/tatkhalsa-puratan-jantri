@@ -11,9 +11,10 @@ import {
 
 export type PerpetualEventsResolver = (isoDate: string, sambat: number) => HistoricalEvent[];
 export type CoreLiteSambat = 2082 | 2083 | 2084;
-export type CoreChunkId = '2082' | '2083-early' | '2083' | '2084';
+export type CoreChunkId = '2082' | '2083-early' | '2083' | '2083-late' | '2084';
 
-const SAMBAT_2083_EAGER_CUTOFF_ISO = '2026-10-17';
+const SAMBAT_2083_EAGER_START_ISO = '2026-12-01';
+const SAMBAT_2083_EAGER_END_ISO = '2027-01-31';
 
 const coreChunks = new Map<CoreChunkId, CompactEventsTable>([['2083', COMPACT_EVENTS_2083]]);
 const pendingCoreLoads = new Map<CoreChunkId, Promise<boolean>>();
@@ -26,7 +27,9 @@ export function isCoreLiteSambat(sambat: number): sambat is CoreLiteSambat {
 export function getCoreChunkIdForDate(isoDate: string, sambat: number): CoreChunkId | null {
   if (sambat === 2082) return '2082';
   if (sambat === 2083) {
-    return isoDate < SAMBAT_2083_EAGER_CUTOFF_ISO ? '2083-early' : '2083';
+    if (isoDate < SAMBAT_2083_EAGER_START_ISO) return '2083-early';
+    if (isoDate > SAMBAT_2083_EAGER_END_ISO) return '2083-late';
+    return '2083';
   }
   if (sambat === 2084) return '2084';
   return null;
@@ -66,6 +69,11 @@ export function loadCoreEventsChunk(chunkId: CoreChunkId): Promise<boolean> {
         coreChunks.set('2083-early', mod.COMPACT_EVENTS_2083_EARLY);
         return true;
       }
+      if (chunkId === '2083-late') {
+        const mod = await import('../data/eventsLite2083Late');
+        coreChunks.set('2083-late', mod.COMPACT_EVENTS_2083_LATE);
+        return true;
+      }
       if (chunkId === '2084') {
         const mod = await import('../data/eventsLite2084');
         coreChunks.set('2084', mod.COMPACT_EVENTS_2084);
@@ -85,7 +93,10 @@ export function loadCoreEventsChunk(chunkId: CoreChunkId): Promise<boolean> {
 
 export function loadCoreEventsForSambat(sambat: CoreLiteSambat): Promise<boolean> {
   if (sambat === 2083) {
-    return loadCoreEventsChunk('2083-early');
+    return Promise.all([
+      loadCoreEventsChunk('2083-early'),
+      loadCoreEventsChunk('2083-late'),
+    ]).then((results) => results.every(Boolean));
   }
   return loadCoreEventsChunk(String(sambat) as CoreChunkId);
 }
@@ -105,9 +116,9 @@ export function getLiteEventsForDate(isoDate: string, sambat?: number): Historic
 
 /**
  * Lightweight JantriDay builder for initial calendar grid and TodayHero render.
- * Uses the eagerly bundled Katak–Phagun 2083 tuple index and lazily loaded
- * 2082 / early-2083 / 2084 tuple chunks, falling back to an optional perpetual
- * events resolver for 2085+ / 1900–2081.
+ * Uses the eagerly bundled active Poh 2083 tuple index and lazily loaded
+ * early-2083 / late-2083 / 2082 / 2084 tuple chunks, falling back to an optional
+ * perpetual events resolver for 2085+ / 1900–2081.
  */
 export function getJantriDayLite(
   isoDate: string,

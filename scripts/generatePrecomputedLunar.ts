@@ -16,21 +16,28 @@ const START_ISO = '2025-03-01';
 const END_ISO = '2028-04-20';
 const SAMBAT_2083_START = '2026-03-01';
 const SAMBAT_2083_END = '2027-04-20';
+const ACTIVE_START = '2026-11-25';
+const ACTIVE_END = '2027-02-05';
 
 const table: Record<string, CompactLunarTuple> = {};
-const table2083: Record<string, CompactLunarTuple> = {};
+const table2083Active: Record<string, CompactLunarTuple> = {};
+const table2083Outer: Record<string, CompactLunarTuple> = {};
 let cursor = START_ISO;
 let count = 0;
-let count2083 = 0;
+let countActive = 0;
+let countOuter = 0;
 
 while (cursor <= END_ISO) {
   const info = computeLunarInfoForDate(cursor);
   const encoded = encodeLunarInfoToCompact(cursor, info);
   table[cursor] = encoded;
   count += 1;
-  if (cursor >= SAMBAT_2083_START && cursor <= SAMBAT_2083_END) {
-    table2083[cursor] = encoded;
-    count2083 += 1;
+  if (cursor >= ACTIVE_START && cursor <= ACTIVE_END) {
+    table2083Active[cursor] = encoded;
+    countActive += 1;
+  } else if (cursor >= SAMBAT_2083_START && cursor <= SAMBAT_2083_END) {
+    table2083Outer[cursor] = encoded;
+    countOuter += 1;
   }
   cursor = addDays(cursor, 1);
 }
@@ -50,15 +57,27 @@ writeFileSync(outputPath, fileContent, 'utf8');
 console.log(`Generated ${count} precomputed lunar entries -> ${outputPath}`);
 
 const outputPath2083 = resolve(process.cwd(), 'src/data/precomputedLunar2083.ts');
-const fileContent2083 = `import type {CompactLunarTuple} from '../utils/astronomy';
+const fileContent2083 = `import type {CompactLunarTuple} from '../utils/lunarTupleDecoder';
 
 /**
- * Build-time precomputed Puratan lunar tithi lookup table focused on active Sambat 2083
- * (${SAMBAT_2083_START} to ${SAMBAT_2083_END}) to keep the initial JS bundle minimal.
- * Dates outside this window fall back automatically to the perpetual Meeus engine in astronomy.ts.
+ * Eager active-window precomputed Puratan lunar tithi lookup table (${ACTIVE_START} to ${ACTIVE_END})
+ * covering Poh 2083, adjacent grid padding, and the 35-day upcoming milestones window.
+ * Remaining Sambat 2083 dates are lazy-loaded via precomputedLunar2083Outer.ts.
  */
-export const PRECOMPUTED_LUNAR_2083: Readonly<Record<string, CompactLunarTuple>> = ${JSON.stringify(table2083)};
+export const PRECOMPUTED_LUNAR_2083: Readonly<Record<string, CompactLunarTuple>> = ${JSON.stringify(table2083Active)};
 `;
 
 writeFileSync(outputPath2083, fileContent2083, 'utf8');
-console.log(`Generated ${count2083} precomputed lunar entries -> ${outputPath2083}`);
+console.log(`Generated ${countActive} active precomputed lunar entries -> ${outputPath2083}`);
+
+const outputPath2083Outer = resolve(process.cwd(), 'src/data/precomputedLunar2083Outer.ts');
+const fileContent2083Outer = `import type {CompactLunarTuple} from '../utils/lunarTupleDecoder';
+
+/**
+ * Lazy-loaded remaining Sambat 2083 precomputed lunar tithi entries outside ${ACTIVE_START}..${ACTIVE_END}.
+ */
+export const PRECOMPUTED_LUNAR_2083_OUTER: Readonly<Record<string, CompactLunarTuple>> = ${JSON.stringify(table2083Outer)};
+`;
+
+writeFileSync(outputPath2083Outer, fileContent2083Outer, 'utf8');
+console.log(`Generated ${countOuter} outer Sambat 2083 lunar entries -> ${outputPath2083Outer}`);

@@ -17,6 +17,7 @@ import {
   getAllDirectoryObservances,
   getBikramiSolarDate,
   getDirectoryObservancesForSambat,
+  getEventsForDate,
   getJantriDay,
   getMonthCalendarGrid,
   getNextMilestones,
@@ -627,16 +628,20 @@ test('Personal Desi Dates parse, resolve across Sambat 2083–2084, and export c
 
 test('1-day-before Purab reminder engine detects tomorrow Sangrand, Puranmashi, Gurpurab & Personal Desi Dates', () => {
   // On 2026-11-23, tomorrow is 2026-11-24: Katak Puranmashi + 557th Parkash Sri Guru Nanak Dev Ji
-  const summary = getTomorrowObservances('2026-11-23', [
-    {
-      id: 'pd-1',
-      title: 'Mata Ji Janam Din',
-      kind: 'janam-din',
-      monthId: 9,
-      day: 9,
-      createdAt: '2026-11-22T00:00:00Z',
-    },
-  ]);
+  const summary = getTomorrowObservances(
+    '2026-11-23',
+    [
+      {
+        id: 'pd-1',
+        title: 'Mata Ji Janam Din',
+        kind: 'janam-din',
+        monthId: 9,
+        day: 9,
+        createdAt: '2026-11-22T00:00:00Z',
+      },
+    ],
+    getEventsForDate,
+  );
   assert.equal(summary.tomorrowIso, '2026-11-24');
   assert.equal(summary.hasReminderItems, true);
   assert.ok(summary.items.some((i) => i.kind === 'puranmashi'));
@@ -654,6 +659,11 @@ test('1-day-before Purab reminder engine detects tomorrow Sangrand, Puranmashi, 
   const sangrandEve = getTomorrowObservances('2026-12-15');
   assert.equal(sangrandEve.hasReminderItems, true);
   assert.ok(sangrandEve.items.some((i) => i.kind === 'sangrand'));
+
+  // On 2026-12-27, tomorrow is 2026-12-28 (eager Poh 2083 window): Chhote Sahibzade Shaheedi
+  const eagerPohEve = getTomorrowObservances('2026-12-27');
+  assert.equal(eagerPohEve.hasReminderItems, true);
+  assert.ok(eagerPohEve.items.some((i) => i.kind === 'purab'));
 });
 
 test('Expanded Panthic dataset includes all 15 Bhagats, 11 Bhatts, Gursikh Bani-kars, Guru Ghar families, Panj Pyare & Khalsa Shaheeds', () => {
@@ -1278,21 +1288,31 @@ test('App renders default calendar synchronously and EventsDirectoryView / TabEr
 test('Audit fixes: lazy 2082/early-2083/2084 lite chunks, optimized logo.webp, valid llms.txt markdown formatting, and Apache security headers', async () => {
   const {getJantriDayLite, hasLoadedCoreEventsForSambat, loadCoreEventsForSambat} = await import('./jantriLite');
 
-  // Katak–Phagun Sambat 2083 is eagerly available; Chet–Assu 2083, 2082 & 2084 load cleanly on demand
+  // Active Poh Sambat 2083 window (2026-12-01..2027-01-31) is eagerly available; outer 2083, 2082 & 2084 load cleanly on demand
   assert.equal(hasLoadedCoreEventsForSambat(2083), true);
-  const nov24_2083 = getJantriDayLite('2026-11-24');
-  assert.ok(nov24_2083.events.some((e) => /557th Parkash/i.test(e.titleEn)));
+  const dec20_2083 = getJantriDayLite('2026-12-20');
+  assert.equal(dec20_2083.solar.day, 5);
+  assert.equal(dec20_2083.solar.monthMeta.nameEn, 'Poh');
+  assert.equal(dec20_2083.solar.sambat, 2083);
+  const dec28_2083 = getJantriDayLite('2026-12-28');
+  assert.ok(dec28_2083.events.some((e) => /Chhote Sahibzade/i.test(e.titleEn)));
 
-  const loaded2083Early = await loadCoreEventsForSambat(2083);
+  const loaded2083Outer = await loadCoreEventsForSambat(2083);
   const loaded2082 = await loadCoreEventsForSambat(2082);
   const loaded2084 = await loadCoreEventsForSambat(2084);
-  assert.equal(loaded2083Early, true);
+  assert.equal(loaded2083Outer, true);
   assert.equal(loaded2082, true);
   assert.equal(loaded2084, true);
   assert.equal(hasLoadedCoreEventsForSambat(2083, '2026-04-14'), true);
+  assert.equal(hasLoadedCoreEventsForSambat(2083, '2026-11-24'), true);
+  assert.equal(hasLoadedCoreEventsForSambat(2083, '2027-02-20'), true);
   assert.equal(hasLoadedCoreEventsForSambat(2082), true);
   assert.equal(hasLoadedCoreEventsForSambat(2084), true);
 
+  const nov24_2083 = getJantriDayLite('2026-11-24');
+  assert.ok(nov24_2083.events.some((e) => /557th Parkash/i.test(e.titleEn)));
+  const feb20_2083 = getJantriDayLite('2027-02-20');
+  assert.ok(feb20_2083.events.some((e) => /Bhagat Ravidas/i.test(e.titleEn)));
   const vaisakhi2083 = getJantriDayLite('2026-04-14');
   assert.ok(vaisakhi2083.events.some((e) => /Vaisakhi|Khalsa/i.test(e.titleEn)));
   const vaisakhi2084 = getJantriDayLite('2027-04-14');

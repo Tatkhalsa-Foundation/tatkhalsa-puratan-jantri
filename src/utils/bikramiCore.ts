@@ -15,15 +15,40 @@ import type {
   SolarMonthSpan,
   UpcomingMilestone,
 } from '../data/types';
-import {decodeCompactLunarTuple} from './lunarTupleDecoder';
+import {decodeCompactLunarTuple, type CompactLunarTuple} from './lunarTupleDecoder';
 
 export interface PerpetualAstronomyEngine {
   computeLunarInfoForDate: (isoDate: string) => LunarInfo;
   computeSolarMonthSpansForSambat: (sambat: number) => SolarMonthSpan[];
 }
 
+export const SAMBAT_2083_LUNAR_MIN_ISO = '2026-03-01';
+export const SAMBAT_2083_LUNAR_MAX_ISO = '2027-04-20';
+
+let precomputedLunarOuter: Readonly<Record<string, CompactLunarTuple>> | null = null;
 let perpetualAstronomyEngine: PerpetualAstronomyEngine | null = null;
 const pendingFallbackLunarDates = new Set<string>();
+
+/** Register lazy-loaded outer Sambat 2083 precomputed lunar table. */
+export function registerPrecomputedLunarOuter(
+  table: Readonly<Record<string, CompactLunarTuple>>,
+): void {
+  precomputedLunarOuter = table;
+  for (const iso of pendingFallbackLunarDates) {
+    if (table[iso]) {
+      lunarCache.delete(iso);
+      pendingFallbackLunarDates.delete(iso);
+    }
+  }
+}
+
+export function hasPrecomputedLunarOuter(): boolean {
+  return precomputedLunarOuter !== null;
+}
+
+export function isWithinSambat2083LunarWindow(isoDate: string): boolean {
+  return isoDate >= SAMBAT_2083_LUNAR_MIN_ISO && isoDate <= SAMBAT_2083_LUNAR_MAX_ISO;
+}
 
 /** Register full Meeus astronomy engine for years outside precomputed Sambat 2083 / verified 2082–2084 spans. */
 export function registerPerpetualAstronomyEngine(engine: PerpetualAstronomyEngine): void {
@@ -39,7 +64,7 @@ export function hasPerpetualAstronomyEngine(): boolean {
 }
 
 export function hasPrecomputedLunar(isoDate: string): boolean {
-  return Boolean(PRECOMPUTED_LUNAR_2083[isoDate]);
+  return Boolean(PRECOMPUTED_LUNAR_2083[isoDate] || precomputedLunarOuter?.[isoDate]);
 }
 
 /**
@@ -274,7 +299,7 @@ export function getBikramiSolarDate(isoDate: string): BikramiSolarDate {
 export function getLunarInfoCached(isoDate: string): LunarInfo {
   let info = lunarCache.get(isoDate);
   if (!info) {
-    const precomputed = PRECOMPUTED_LUNAR_2083[isoDate];
+    const precomputed = PRECOMPUTED_LUNAR_2083[isoDate] ?? precomputedLunarOuter?.[isoDate];
     if (precomputed) {
       info = decodeCompactLunarTuple(isoDate, precomputed);
       lunarCache.set(isoDate, info);
