@@ -18,11 +18,11 @@ import {POTHI_BARAH_MAHA_URL} from '../data/sambatData';
 import type {EventCalendarType, LanguageMode, PersonalDesiDate} from '../data/types';
 import {useLiveClock} from '../hooks/useLiveClock';
 import {
-  formatDualTime,
   formatGregorianDate,
   getJantriDay,
   toGurmukhiNumerals,
 } from '../utils/bikramiEngine';
+import {formatDualTime} from '../utils/dualTime';
 import {generateSingleDayIcs} from '../utils/icsExport';
 import {getPersonalDateKindLabel, getPersonalDatesForSolarDay} from '../utils/personalDates';
 import {MoonPhaseIcon} from './MoonPhaseIcon';

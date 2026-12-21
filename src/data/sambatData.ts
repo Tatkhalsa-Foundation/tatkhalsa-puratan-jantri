@@ -4,476 +4,93 @@ export const POTHI_BASE_URL = 'https://pothi.tatkhalsa.in';
 export const POTHI_BARAH_MAHA_URL = 'https://pothi.tatkhalsa.in/';
 
 export const BIKRAMI_MONTHS: readonly BikramiMonthMeta[] = [
-  {
-    id: 1,
-    key: 'chet',
-    nameEn: 'Chet',
-    namePa: 'ਚੇਤ',
-    seasonEn: 'Spring Blossom (Basant)',
-    seasonPa: 'ਬਸੰਤ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 133',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੩',
-    barahMahaOpeningPa: 'ਚੇਤਿ ਗੋਵਿੰਦੁ ਅਰਾਧੀਐ ਹੋਵੈ ਅਨੰਦੁ ਘਣਾ ॥',
-    barahMahaOpeningTranslit: 'Chet Govind araadheeai hovai anand ghanaa.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 2,
-    key: 'vaisakh',
-    nameEn: 'Vaisakh',
-    namePa: 'ਵੈਸਾਖ',
-    seasonEn: 'Harvest & Renewal',
-    seasonPa: 'ਵਾਢੀ ਅਤੇ ਖ਼ਾਲਸਾ ਸਾਜਨਾ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 133',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੩',
-    barahMahaOpeningPa: 'ਵੈਸਾਖਿ ਧੀਰਨਿ ਕਿਉ ਵਾਢੀਆ ਜਿਨਾ ਪ੍ਰੇਮ ਬਿਛੋਹੁ ॥',
-    barahMahaOpeningTranslit: 'Vaisaakh dheeran kio vaadheeaa jinaa prem bichhoh.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 3,
-    key: 'jeth',
-    nameEn: 'Jeth',
-    namePa: 'ਜੇਠ',
-    seasonEn: 'Early Summer (Grisham)',
-    seasonPa: 'ਗ੍ਰੀਖਮ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 134',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੪',
-    barahMahaOpeningPa: 'ਮਾਹਿ ਜੇਠਿ ਹਰਿ ਪ੍ਰਭੁ ਮਿਲੈ ਤਿਸੁ ਆਗੈ ਨਿਵਿ ਲਾਗਉ ॥',
-    barahMahaOpeningTranslit: 'Maah Jeth Har Prabh milai tis aagai niv laagau.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 4,
-    key: 'harh',
-    nameEn: 'Harh',
-    namePa: 'ਹਾੜ੍ਹ',
-    seasonEn: 'Peak Summer Heat',
-    seasonPa: 'ਤਪਦੀ ਗਰਮੀ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 134',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੪',
-    barahMahaOpeningPa: 'ਆਸਾੜੁ ਤਪੰਦਾ ਤਿਸੁ ਲਗੈ ਹਰਿ ਨਾਹੁ ਨ ਜਿੰਨਾ ਪਾਸਿ ॥',
-    barahMahaOpeningTranslit: 'Aasaarh tapandaa tis lagai Har naahu na jinnaa paas.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 5,
-    key: 'sawan',
-    nameEn: 'Sawan',
-    namePa: 'ਸਾਵਣ',
-    seasonEn: 'Monsoon Rains (Barkha)',
-    seasonPa: 'ਬਰਖਾ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 134',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੪',
-    barahMahaOpeningPa: 'ਸਾਵਣਿ ਸਰਸੀ ਕਾਮਣੀ ਚਰਨ ਕਮਲ ਸਿਉ ਪਿਆਰੁ ॥',
-    barahMahaOpeningTranslit: 'Saavan sarsee kaamnee charan kamal sio piaar.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 6,
-    key: 'bhadon',
-    nameEn: 'Bhadon',
-    namePa: 'ਭਾਦੋਂ',
-    seasonEn: 'Late Monsoon Humidity',
-    seasonPa: 'ਭਾਦੋਂ ਵਰਖਾ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 134',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੪',
-    barahMahaOpeningPa: 'ਭਾਦੁਇ ਭਰਮਿ ਭੁਲਾਣੀਆ ਦੂਜੈ ਲਗਾ ਹੇਤੁ ॥',
-    barahMahaOpeningTranslit: 'Bhaadui bharam bhulaaneeaa doojai lagaa het.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 7,
-    key: 'assu',
-    nameEn: 'Assu',
-    namePa: 'ਅੱਸੂ',
-    seasonEn: 'Early Autumn (Sarat)',
-    seasonPa: 'ਸਰਦ ਰੁੱਤ ਦਾ ਆਰੰਭ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 134',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੪',
-    barahMahaOpeningPa: 'ਅਸੁਨਿ ਪ੍ਰੇਮ ਉਮਾਹੜਾ ਕਿਉ ਮਿਲੀਐ ਹਰਿ ਜਾਇ ॥',
-    barahMahaOpeningTranslit: 'Asun prem umaahraa kio mileeai Har jaae.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 8,
-    key: 'katak',
-    nameEn: 'Katak',
-    namePa: 'ਕੱਤਕ',
-    seasonEn: 'Clear Autumn Skies',
-    seasonPa: 'ਨਿਰਮਲ ਸਰਦ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 135',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੫',
-    barahMahaOpeningPa: 'ਕਤਿਕਿ ਕਰਮ ਕਮਾਵਣੇ ਦੋਸੁ ਨ ਕਾਹੂ ਜੋਗੁ ॥',
-    barahMahaOpeningTranslit: 'Katik karam kamaavane dos na kaahoo jog.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 9,
-    key: 'maghar',
-    nameEn: 'Maghar',
-    namePa: 'ਮੱਘਰ',
-    seasonEn: 'Crisp Pre-Winter (Himkar)',
-    seasonPa: 'ਹਿਮਕਰ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 135',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੫',
-    barahMahaOpeningPa: 'ਮੰਘਿਰਿ ਮਾਹਿ ਸੋਹੰਦੀਆ ਹਰਿ ਪਿਰ ਸੰਗਿ ਬੈਠੜੀਆਹ ॥',
-    barahMahaOpeningTranslit: 'Manghir maah sohandeeaa Har pir sang baithreeaah.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 10,
-    key: 'poh',
-    nameEn: 'Poh',
-    namePa: 'ਪੋਹ',
-    seasonEn: 'Deep Winter Frost (Sisir)',
-    seasonPa: 'ਕੜਾਕੇ ਦੀ ਸਰਦੀ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 135',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੫',
-    barahMahaOpeningPa: 'ਪੋਖਿ ਤੁਖਾਰੁ ਨ ਵਿਆਪਈ ਕੰਠਿ ਮਿਲਿਆ ਹਰਿ ਨਾਹੁ ॥',
-    barahMahaOpeningTranslit: 'Pokh tukhaar na viaapaee kanth miliaa Har naahu.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 11,
-    key: 'magh',
-    nameEn: 'Magh',
-    namePa: 'ਮਾਘ',
-    seasonEn: 'Late Winter Dawn',
-    seasonPa: 'ਮਾਘ ਸੀਤ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 135',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੫',
-    barahMahaOpeningPa: 'ਮਾਘਿ ਮਜਨੁ ਸੰਗਿ ਸਾਧੂਆ ਧੂੜੀ ਕਰਿ ਇਸਨਾਨੁ ॥',
-    barahMahaOpeningTranslit: 'Maagh majan sang saadhooaa dhooree kar isnaan.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
-  {
-    id: 12,
-    key: 'phagun',
-    nameEn: 'Phagun',
-    namePa: 'ਫੱਗਣ',
-    seasonEn: 'Awakening Spring',
-    seasonPa: 'ਫੱਗਣ ਬਹਾਰ ਰੁੱਤ',
-    barahMahaRefEn: 'Barah Maha Majh · SGGS Ang 136',
-    barahMahaRefPa: 'ਬਾਰਹ ਮਾਹਾ ਮਾਂਝ · ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅੰਗ ੧੩੬',
-    barahMahaOpeningPa: 'ਫਲਗੁਣਿ ਅਨੰਦ ਉਪਾਰਜਨਾ ਹਰਿ ਸਜਣ ਪ੍ਰਗਟੇ ਆਇ ॥',
-    barahMahaOpeningTranslit: 'Phalgun anand upaarjanaa Har sajan pragate aae.',
-    pothiUrl: POTHI_BARAH_MAHA_URL,
-  },
+  {id: 1, key: 'chet', nameEn: 'Chet', namePa: 'ਚੇਤ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 2, key: 'vaisakh', nameEn: 'Vaisakh', namePa: 'ਵੈਸਾਖ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 3, key: 'jeth', nameEn: 'Jeth', namePa: 'ਜੇਠ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 4, key: 'harh', nameEn: 'Harh', namePa: 'ਹਾੜ੍ਹ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 5, key: 'sawan', nameEn: 'Sawan', namePa: 'ਸਾਵਣ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 6, key: 'bhadon', nameEn: 'Bhadon', namePa: 'ਭਾਦੋਂ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 7, key: 'assu', nameEn: 'Assu', namePa: 'ਅੱਸੂ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 8, key: 'katak', nameEn: 'Katak', namePa: 'ਕੱਤਕ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 9, key: 'maghar', nameEn: 'Maghar', namePa: 'ਮੱਘਰ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 10, key: 'poh', nameEn: 'Poh', namePa: 'ਪੋਹ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 11, key: 'magh', nameEn: 'Magh', namePa: 'ਮਾਘ', pothiUrl: POTHI_BARAH_MAHA_URL},
+  {id: 12, key: 'phagun', nameEn: 'Phagun', namePa: 'ਫੱਗਣ', pothiUrl: POTHI_BARAH_MAHA_URL},
 ] as const;
+
+type CompactSpanTuple = readonly [
+  sambat: number,
+  monthId: number,
+  startDate: string,
+  days: number,
+  sankrantiUtc: string,
+];
+
+function computeEndDate(startDate: string, days: number): string {
+  const [y, m, d] = startDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days - 1));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+}
 
 /**
  * Verified Puratan Bikrami Solar Month Spans (Sidereal Sankranti Udaya in Punjab / Sri Anandpur Sahib IST).
- * True Punjabi solar months vary naturally between 29 and 32 days according to Earth's orbital velocity.
- * Covers full Sambat 2082 (Chet–Phagun, 14 Mar 2025 – 13 Mar 2026), full Sambat 2083 (Chet–Phagun,
- * 14 Mar 2026 – 14 Mar 2027), full Sambat 2084 (Chet–Phagun, 15 Mar 2027 – 13 Mar 2028),
- * and Chet 2085 opening anchor for smooth boundary calculations.
+ * Compactly encoded as [sambat, monthId, startDate, days, sankrantiUtc] to keep initial bundle lean.
+ * Covers full Sambat 2082, 2083, 2084, and Chet 2085 opening anchor.
  */
-export const SOLAR_MONTH_SPANS: readonly SolarMonthSpan[] = [
-  // Full Sambat 2082 (1 Chet 2082 to 29 Phagun 2082 — 14 Mar 2025 – 13 Mar 2026, 365 days)
-  {
-    sambat: 2082,
-    monthId: 1, // Chet (Sambat 2082 New Year)
-    startDate: '2025-03-14',
-    endDate: '2025-04-13',
-    days: 31,
-    sankrantiUtc: '2025-03-14T06:54:00Z', // Mar 14 12:24 IST
-  },
-  {
-    sambat: 2082,
-    monthId: 2, // Vaisakh (Vaisakhi / 326th Khalsa Sajna Divas)
-    startDate: '2025-04-14',
-    endDate: '2025-05-14',
-    days: 31,
-    sankrantiUtc: '2025-04-13T15:16:00Z', // Apr 13 20:46 IST -> Udaya Apr 14
-  },
-  {
-    sambat: 2082,
-    monthId: 3, // Jeth
-    startDate: '2025-05-15',
-    endDate: '2025-06-14',
-    days: 31,
-    sankrantiUtc: '2025-05-14T18:25:00Z', // May 14 23:55 IST -> Udaya May 15
-  },
-  {
-    sambat: 2082,
-    monthId: 4, // Harh
-    startDate: '2025-06-15',
-    endDate: '2025-07-15',
-    days: 31,
-    sankrantiUtc: '2025-06-14T18:30:00Z', // Jun 15 00:00 IST
-  },
-  {
-    sambat: 2082,
-    monthId: 5, // Sawan (32 days near solar aphelion)
-    startDate: '2025-07-16',
-    endDate: '2025-08-16',
-    days: 32,
-    sankrantiUtc: '2025-07-16T05:21:00Z', // Jul 16 10:51 IST
-  },
-  {
-    sambat: 2082,
-    monthId: 6, // Bhadon
-    startDate: '2025-08-17',
-    endDate: '2025-09-16',
-    days: 31,
-    sankrantiUtc: '2025-08-16T13:48:00Z', // Aug 16 19:18 IST -> Udaya Aug 17
-  },
-  {
-    sambat: 2082,
-    monthId: 7, // Assu
-    startDate: '2025-09-17',
-    endDate: '2025-10-16',
-    days: 30,
-    sankrantiUtc: '2025-09-16T13:50:00Z', // Sep 16 19:20 IST -> Udaya Sep 17
-  },
-  {
-    sambat: 2082,
-    monthId: 8, // Katak
-    startDate: '2025-10-17',
-    endDate: '2025-11-15',
-    days: 30,
-    sankrantiUtc: '2025-10-17T01:55:00Z', // Oct 17 07:25 IST
-  },
-  {
-    sambat: 2082,
-    monthId: 9, // Maghar
-    startDate: '2025-11-16',
-    endDate: '2025-12-15',
-    days: 30,
-    sankrantiUtc: '2025-11-16T01:50:00Z', // Nov 16 07:20 IST
-  },
-  {
-    sambat: 2082,
-    monthId: 10, // Poh
-    startDate: '2025-12-16',
-    endDate: '2026-01-13',
-    days: 29,
-    sankrantiUtc: '2025-12-15T16:33:00Z', // Dec 15 22:03 IST -> Udaya Dec 16
-  },
-  {
-    sambat: 2082,
-    monthId: 11, // Magh (Makara Sankranti / Maghi)
-    startDate: '2026-01-14',
-    endDate: '2026-02-12',
-    days: 30,
-    sankrantiUtc: '2026-01-14T03:18:00Z', // Jan 14 08:48 IST
-  },
-  {
-    sambat: 2082,
-    monthId: 12, // Phagun
-    startDate: '2026-02-13',
-    endDate: '2026-03-13',
-    days: 29,
-    sankrantiUtc: '2026-02-12T16:14:00Z', // Feb 12 21:44 IST -> Udaya Feb 13
-  },
+const COMPACT_SOLAR_MONTH_SPANS: readonly CompactSpanTuple[] = [
+  // Sambat 2082 (365 days)
+  [2082, 1, '2025-03-14', 31, '2025-03-14T06:54:00Z'],
+  [2082, 2, '2025-04-14', 31, '2025-04-13T15:16:00Z'],
+  [2082, 3, '2025-05-15', 31, '2025-05-14T18:25:00Z'],
+  [2082, 4, '2025-06-15', 31, '2025-06-14T18:30:00Z'],
+  [2082, 5, '2025-07-16', 32, '2025-07-16T05:21:00Z'],
+  [2082, 6, '2025-08-17', 31, '2025-08-16T13:48:00Z'],
+  [2082, 7, '2025-09-17', 30, '2025-09-16T13:50:00Z'],
+  [2082, 8, '2025-10-17', 30, '2025-10-17T01:55:00Z'],
+  [2082, 9, '2025-11-16', 30, '2025-11-16T01:50:00Z'],
+  [2082, 10, '2025-12-16', 29, '2025-12-15T16:33:00Z'],
+  [2082, 11, '2026-01-14', 30, '2026-01-14T03:18:00Z'],
+  [2082, 12, '2026-02-13', 29, '2026-02-12T16:14:00Z'],
+  // Sambat 2083 (366 days)
+  [2083, 1, '2026-03-14', 31, '2026-03-14T13:01:00Z'],
+  [2083, 2, '2026-04-14', 31, '2026-04-13T21:22:00Z'],
+  [2083, 3, '2026-05-15', 31, '2026-05-14T18:07:00Z'],
+  [2083, 4, '2026-06-15', 31, '2026-06-15T00:37:00Z'],
+  [2083, 5, '2026-07-16', 32, '2026-07-16T11:28:00Z'],
+  [2083, 6, '2026-08-17', 31, '2026-08-16T19:55:00Z'],
+  [2083, 7, '2026-09-17', 30, '2026-09-16T19:57:00Z'],
+  [2083, 8, '2026-10-17', 30, '2026-10-17T08:02:00Z'],
+  [2083, 9, '2026-11-16', 30, '2026-11-16T07:48:00Z'],
+  [2083, 10, '2026-12-16', 29, '2026-12-15T22:24:00Z'],
+  [2083, 11, '2027-01-14', 30, '2027-01-14T09:08:00Z'],
+  [2083, 12, '2027-02-13', 30, '2027-02-12T22:09:00Z'],
+  // Sambat 2084 (365 days)
+  [2084, 1, '2027-03-15', 30, '2027-03-14T19:00:00Z'],
+  [2084, 2, '2027-04-14', 31, '2027-04-14T03:30:00Z'],
+  [2084, 3, '2027-05-15', 31, '2027-05-15T00:22:00Z'],
+  [2084, 4, '2027-06-15', 32, '2027-06-15T06:58:00Z'],
+  [2084, 5, '2027-07-17', 31, '2027-07-16T17:50:00Z'],
+  [2084, 6, '2027-08-17', 31, '2027-08-17T02:12:00Z'],
+  [2084, 7, '2027-09-17', 31, '2027-09-17T02:08:00Z'],
+  [2084, 8, '2027-10-18', 30, '2027-10-17T14:04:00Z'],
+  [2084, 9, '2027-11-17', 29, '2027-11-16T13:52:00Z'],
+  [2084, 10, '2027-12-16', 30, '2027-12-16T04:31:00Z'],
+  [2084, 11, '2028-01-15', 29, '2028-01-14T15:13:00Z'],
+  [2084, 12, '2028-02-13', 30, '2028-02-13T04:12:00Z'],
+  // Opening anchor of Sambat 2085
+  [2085, 1, '2028-03-14', 30, '2028-03-14T00:58:00Z'],
+];
 
-  // Full Sambat 2083 (1 Chet 2083 to 30 Phagun 2083 — 14 Mar 2026 – 14 Mar 2027, 366 days)
-  {
-    sambat: 2083,
-    monthId: 1, // Chet (Sambat 2083 New Year)
-    startDate: '2026-03-14',
-    endDate: '2026-04-13',
-    days: 31,
-    sankrantiUtc: '2026-03-14T13:01:00Z', // Mar 14 18:31 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 2, // Vaisakh (Vaisakhi / 327th Khalsa Sajna Divas)
-    startDate: '2026-04-14',
-    endDate: '2026-05-14',
-    days: 31,
-    sankrantiUtc: '2026-04-13T21:22:00Z', // Apr 14 02:52 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 3, // Jeth
-    startDate: '2026-05-15',
-    endDate: '2026-06-14',
-    days: 31,
-    sankrantiUtc: '2026-05-14T18:07:00Z', // May 14 23:37 IST -> Udaya May 15
-  },
-  {
-    sambat: 2083,
-    monthId: 4, // Harh
-    startDate: '2026-06-15',
-    endDate: '2026-07-15',
-    days: 31,
-    sankrantiUtc: '2026-06-15T00:37:00Z', // Jun 15 06:07 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 5, // Sawan (32 days near solar aphelion)
-    startDate: '2026-07-16',
-    endDate: '2026-08-16',
-    days: 32,
-    sankrantiUtc: '2026-07-16T11:28:00Z', // Jul 16 16:58 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 6, // Bhadon
-    startDate: '2026-08-17',
-    endDate: '2026-09-16',
-    days: 31,
-    sankrantiUtc: '2026-08-16T19:55:00Z', // Aug 17 01:25 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 7, // Assu
-    startDate: '2026-09-17',
-    endDate: '2026-10-16',
-    days: 30,
-    sankrantiUtc: '2026-09-16T19:57:00Z', // Sep 17 01:27 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 8, // Katak
-    startDate: '2026-10-17',
-    endDate: '2026-11-15',
-    days: 30,
-    sankrantiUtc: '2026-10-17T08:02:00Z', // 13:32 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 9, // Maghar (1 Maghar = Nov 16, 2026 -> 9 Maghar = Tue Nov 24, 2026!)
-    startDate: '2026-11-16',
-    endDate: '2026-12-15',
-    days: 30,
-    sankrantiUtc: '2026-11-16T07:48:00Z', // 13:18 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 10, // Poh
-    startDate: '2026-12-16',
-    endDate: '2027-01-13',
-    days: 29,
-    sankrantiUtc: '2026-12-15T22:24:00Z', // Dec 16 03:54 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 11, // Magh (Makara Sankranti / Maghi)
-    startDate: '2027-01-14',
-    endDate: '2027-02-12',
-    days: 30,
-    sankrantiUtc: '2027-01-14T09:08:00Z', // 14:38 IST
-  },
-  {
-    sambat: 2083,
-    monthId: 12, // Phagun
-    startDate: '2027-02-13',
-    endDate: '2027-03-14',
-    days: 30,
-    sankrantiUtc: '2027-02-12T22:09:00Z', // Feb 13 03:39 IST
-  },
-
-  // Full Sambat 2084 (1 Chet 2084 to 30 Phagun 2084 — 365 days)
-  {
-    sambat: 2084,
-    monthId: 1, // Chet (Sambat 2084 New Year)
-    startDate: '2027-03-15',
-    endDate: '2027-04-13',
-    days: 30,
-    sankrantiUtc: '2027-03-14T19:00:00Z', // Mar 15 00:30 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 2, // Vaisakh (Vaisakhi / Khalsa Sajna Divas)
-    startDate: '2027-04-14',
-    endDate: '2027-05-14',
-    days: 31,
-    sankrantiUtc: '2027-04-14T03:30:00Z', // 09:00 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 3, // Jeth
-    startDate: '2027-05-15',
-    endDate: '2027-06-14',
-    days: 31,
-    sankrantiUtc: '2027-05-15T00:22:00Z', // 05:52 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 4, // Harh (32 days near solar aphelion)
-    startDate: '2027-06-15',
-    endDate: '2027-07-16',
-    days: 32,
-    sankrantiUtc: '2027-06-15T06:58:00Z', // 12:28 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 5, // Sawan (Sankranti late night Jul 16 IST -> Udaya Sangrand Jul 17)
-    startDate: '2027-07-17',
-    endDate: '2027-08-16',
-    days: 31,
-    sankrantiUtc: '2027-07-16T17:50:00Z', // Jul 16 23:20 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 6, // Bhadon
-    startDate: '2027-08-17',
-    endDate: '2027-09-16',
-    days: 31,
-    sankrantiUtc: '2027-08-17T02:12:00Z', // 07:42 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 7, // Assu
-    startDate: '2027-09-17',
-    endDate: '2027-10-17',
-    days: 31,
-    sankrantiUtc: '2027-09-17T02:08:00Z', // 07:38 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 8, // Katak (Sankranti evening Oct 17 IST -> Udaya Sangrand Oct 18)
-    startDate: '2027-10-18',
-    endDate: '2027-11-16',
-    days: 30,
-    sankrantiUtc: '2027-10-17T14:04:00Z', // Oct 17 19:34 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 9, // Maghar (Sankranti evening Nov 16 IST -> Udaya Sangrand Nov 17)
-    startDate: '2027-11-17',
-    endDate: '2027-12-15',
-    days: 29,
-    sankrantiUtc: '2027-11-16T13:52:00Z', // Nov 16 19:22 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 10, // Poh
-    startDate: '2027-12-16',
-    endDate: '2028-01-14',
-    days: 30,
-    sankrantiUtc: '2027-12-16T04:31:00Z', // 10:01 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 11, // Magh (Sankranti evening Jan 14 IST -> Udaya Sangrand Jan 15)
-    startDate: '2028-01-15',
-    endDate: '2028-02-12',
-    days: 29,
-    sankrantiUtc: '2028-01-14T15:13:00Z', // Jan 14 20:43 IST
-  },
-  {
-    sambat: 2084,
-    monthId: 12, // Phagun (2028 leap year: Feb 13 – Mar 13 = 30 days)
-    startDate: '2028-02-13',
-    endDate: '2028-03-13',
-    days: 30,
-    sankrantiUtc: '2028-02-13T04:12:00Z', // 09:42 IST
-  },
-
-  // Opening anchor of Sambat 2085 (for Mar 2028 calendar grid tail & next Sangrand countdown)
-  {
-    sambat: 2085,
-    monthId: 1, // Chet 2085
-    startDate: '2028-03-14',
-    endDate: '2028-04-12',
-    days: 30,
-    sankrantiUtc: '2028-03-14T00:58:00Z', // 06:28 IST
-  },
-] as const;
+export const SOLAR_MONTH_SPANS: readonly SolarMonthSpan[] = COMPACT_SOLAR_MONTH_SPANS.map(
+  ([sambat, monthId, startDate, days, sankrantiUtc]) => ({
+    sambat,
+    monthId,
+    startDate,
+    endDate: computeEndDate(startDate, days),
+    days,
+    sankrantiUtc,
+  }),
+);
 
 export const WEEKDAYS = [
   {index: 0, shortEn: 'Sun', fullEn: 'Sunday', shortPa: 'ਐਤ', fullPa: 'ਐਤਵਾਰ'},

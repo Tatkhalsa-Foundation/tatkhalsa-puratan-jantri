@@ -1,7 +1,9 @@
+import {getBikramiMonthProse} from '../data/bikramiMonthProse';
 import {EVENTS_BY_DATE, HISTORICAL_EVENTS} from '../data/eventsData';
 import {getBikramiMonthMeta} from '../data/sambatData';
 import type {DirectoryObservance, HistoricalEvent, JantriDay} from '../data/types';
 import {computeLunarInfoForDate, computeSolarMonthSpansForSambat} from './astronomy';
+export {formatDualTime} from './dualTime';
 import {
   addDaysIso,
   BROWSEABLE_SOLAR_SPANS,
@@ -27,7 +29,6 @@ export {
   addDaysIso,
   BROWSEABLE_SOLAR_SPANS,
   diffDaysIso,
-  formatDualTime,
   formatGregorianDate,
   formatNum,
   formatShortGregorian,
@@ -241,6 +242,7 @@ export function getDirectoryObservancesForSambat(sambat: number): readonly Direc
 
   for (const span of spans) {
     const meta = getBikramiMonthMeta(span.monthId);
+    const prose = getBikramiMonthProse(span.monthId);
     items.push({
       id: `dir-sangrand-${span.sambat}-${meta.key}`,
       date: span.startDate,
@@ -249,12 +251,12 @@ export function getDirectoryObservancesForSambat(sambat: number): readonly Direc
       calendarType: 'solar_parvishta',
       titleEn: `${meta.nameEn} Sangrand — 1 ${meta.nameEn}, Sambat ${span.sambat}`,
       titlePa: `${meta.namePa} ਸੰਗਰਾਂਦ — ੧ ${meta.namePa}, ਸੰਮਤ ${toGurmukhiNumerals(span.sambat)}`,
-      ruleEn: `Solar Ingress · ${span.days} days (${meta.seasonEn})`,
-      rulePa: `ਸੂਰਜੀ ਸੰਕ੍ਰਾਂਤੀ · ${toGurmukhiNumerals(span.days)} ਦਿਨ (${meta.seasonPa})`,
-      summaryEn: `${meta.barahMahaRefEn} — "${meta.barahMahaOpeningTranslit}"`,
-      summaryPa: `${meta.barahMahaRefPa} — "${meta.barahMahaOpeningPa}"`,
+      ruleEn: `Solar Ingress · ${span.days} days (${prose.seasonEn})`,
+      rulePa: `ਸੂਰਜੀ ਸੰਕ੍ਰਾਂਤੀ · ${toGurmukhiNumerals(span.days)} ਦਿਨ (${prose.seasonPa})`,
+      summaryEn: `${prose.barahMahaRefEn} — "${prose.barahMahaOpeningTranslit}"`,
+      summaryPa: `${prose.barahMahaRefPa} — "${prose.barahMahaOpeningPa}"`,
       citationCount: 1,
-      sourceSearchText: `${meta.nameEn} ${meta.namePa} Sangrand Barah Maha ${meta.barahMahaRefEn}`,
+      sourceSearchText: `${meta.nameEn} ${meta.namePa} Sangrand Barah Maha ${prose.barahMahaRefEn}`,
       pothiUrl: meta.pothiUrl,
     });
   }

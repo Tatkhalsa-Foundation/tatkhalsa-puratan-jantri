@@ -1,12 +1,13 @@
 import {ArrowUpRight} from 'lucide-react';
 import React from 'react';
+import {getBikramiMonthProse} from '../data/bikramiMonthProse';
 import type {JantriDay, LanguageMode, UpcomingMilestone} from '../data/types';
 import {
-  formatDualTime,
   formatGregorianDate,
   formatNum,
   toGurmukhiNumerals,
 } from '../utils/bikramiCore';
+import {formatDualTime} from '../utils/dualTime';
 
 interface TodayHeroDetailsProps {
   today: JantriDay;
@@ -24,6 +25,7 @@ export const TodayHeroDetails: React.FC<TodayHeroDetailsProps> = ({
   const isPa = lang === 'pa';
   const isBi = lang === 'bi';
   const tithiDual = formatDualTime(today.lunar.tithiEndsAtUtc);
+  const monthProse = getBikramiMonthProse(today.solar.monthId);
   const illuminationPct = Math.round(today.lunar.illumination * 100);
 
   const formatCountdown = (days: number) => {
@@ -67,16 +69,16 @@ export const TodayHeroDetails: React.FC<TodayHeroDetailsProps> = ({
       <div className="lg:col-span-7 space-y-4">
         <div className="space-y-1.5">
           <p className="font-gurmukhi text-base text-[var(--text-primary)] leading-relaxed">
-            {today.solar.monthMeta.barahMahaOpeningPa}
+            {monthProse.barahMahaOpeningPa}
           </p>
           {!isPa && (
             <p className="text-xs sm:text-sm italic text-[var(--text-muted)]">
-              {today.solar.monthMeta.barahMahaOpeningTranslit}
+              {monthProse.barahMahaOpeningTranslit}
             </p>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
             <span className="text-[var(--text-faint)]">
-              {isPa ? today.solar.monthMeta.barahMahaRefPa : today.solar.monthMeta.barahMahaRefEn}
+              {isPa ? monthProse.barahMahaRefPa : monthProse.barahMahaRefEn}
             </span>
             <a
               href={today.solar.monthMeta.pothiUrl}

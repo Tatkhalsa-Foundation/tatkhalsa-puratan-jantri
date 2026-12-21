@@ -64,12 +64,6 @@ export interface BikramiMonthMeta {
     | 'phagun';
   nameEn: string;
   namePa: string;
-  seasonEn: string;
-  seasonPa: string;
-  barahMahaRefEn: string;
-  barahMahaRefPa: string;
-  barahMahaOpeningPa: string;
-  barahMahaOpeningTranslit: string;
   pothiUrl: string;
 }
 

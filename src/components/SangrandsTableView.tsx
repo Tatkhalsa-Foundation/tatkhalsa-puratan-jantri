@@ -1,14 +1,15 @@
 import {ArrowUpRight, ChevronRight} from 'lucide-react';
 import React, {useMemo} from 'react';
+import {getBikramiMonthProse} from '../data/bikramiMonthProse';
 import {getBikramiMonthMeta} from '../data/sambatData';
 import type {LanguageMode} from '../data/types';
 import {
-  formatDualTime,
   formatGregorianDate,
   formatNum,
   getSolarMonthSpansForSambat,
   toGurmukhiNumerals,
 } from '../utils/bikramiCore';
+import {formatDualTime} from '../utils/dualTime';
 
 const PERPETUAL_SANGRAND_SAMBATS = Array.from({length: 16}, (_, i) => 2080 + i);
 
@@ -141,7 +142,7 @@ export const SangrandsTableView: React.FC<SangrandsTableViewProps> = ({
                     />
                   </div>
                   <span className="block text-xs text-[var(--text-faint)] mt-0.5">
-                    {isPa ? meta.seasonPa : meta.seasonEn}
+                    {isPa ? getBikramiMonthProse(span.monthId).seasonPa : getBikramiMonthProse(span.monthId).seasonEn}
                   </span>
                 </button>
 
@@ -239,7 +240,7 @@ export const SangrandsTableView: React.FC<SangrandsTableViewProps> = ({
                           : `${meta.id}. ${meta.nameEn} (${meta.namePa})`}
                       </span>
                       <span className="block text-xs text-[var(--text-faint)]">
-                        {isPa ? meta.seasonPa : meta.seasonEn}
+                        {isPa ? getBikramiMonthProse(span.monthId).seasonPa : getBikramiMonthProse(span.monthId).seasonEn}
                       </span>
                     </button>
                   </td>

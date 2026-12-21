@@ -13,8 +13,8 @@ export type PerpetualEventsResolver = (isoDate: string, sambat: number) => Histo
 export type CoreLiteSambat = 2082 | 2083 | 2084;
 export type CoreChunkId = '2082' | '2083-early' | '2083' | '2083-late' | '2084';
 
-const SAMBAT_2083_EAGER_START_ISO = '2026-12-01';
-const SAMBAT_2083_EAGER_END_ISO = '2027-01-31';
+const SAMBAT_2083_EAGER_START_ISO = '2026-12-13';
+const SAMBAT_2083_EAGER_END_ISO = '2027-01-16';
 
 const coreChunks = new Map<CoreChunkId, CompactEventsTable>([['2083', COMPACT_EVENTS_2083]]);
 const pendingCoreLoads = new Map<CoreChunkId, Promise<boolean>>();

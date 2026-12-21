@@ -44,8 +44,8 @@ type CompactEventTuple = [
   ...(1 | 2)[],
 ];
 
-export const SAMBAT_2083_EAGER_START_ISO = '2026-12-01';
-export const SAMBAT_2083_EAGER_END_ISO = '2027-01-31';
+export const SAMBAT_2083_EAGER_START_ISO = '2026-12-13';
+export const SAMBAT_2083_EAGER_END_ISO = '2027-01-16';
 
 const buckets: Record<
   '2082' | '2083Early' | '2083' | '2083Late' | '2084',

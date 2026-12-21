@@ -16,8 +16,8 @@ const START_ISO = '2025-03-01';
 const END_ISO = '2028-04-20';
 const SAMBAT_2083_START = '2026-03-01';
 const SAMBAT_2083_END = '2027-04-20';
-const ACTIVE_START = '2026-11-25';
-const ACTIVE_END = '2027-02-05';
+const ACTIVE_START = '2026-12-10';
+const ACTIVE_END = '2027-01-27';
 
 const table: Record<string, CompactLunarTuple> = {};
 const table2083Active: Record<string, CompactLunarTuple> = {};

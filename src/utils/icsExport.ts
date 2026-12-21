@@ -1,3 +1,4 @@
+import {getBikramiMonthProse} from '../data/bikramiMonthProse';
 import {getBikramiMonthMeta} from '../data/sambatData';
 import type {HistoricalEvent, IcsExportOptions, PersonalDesiDate} from '../data/types';
 import {
@@ -301,6 +302,7 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
         const spans = getSolarMonthSpansForSambat(sambat);
         for (const span of spans) {
           const meta = getBikramiMonthMeta(span.monthId);
+          const prose = getBikramiMonthProse(span.monthId);
           const sankrantiDual = formatDualTime(span.sankrantiUtc, 'Asia/Kolkata');
           records.push({
             uid: `sangrand-${span.sambat}-${meta.key}-${span.startDate}`,
@@ -311,8 +313,8 @@ export function collectJantriIcsRecords(options: IcsExportOptions): {
                 ? `${meta.namePa} ਸੰਗਰਾਂਦ · ੧ ${meta.namePa} ਸੰਮਤ ${toGurmukhiNumerals(span.sambat)}`
                 : `${meta.nameEn} Sangrand · 1 ${meta.nameEn}, Sambat ${span.sambat}`,
             description: isPa
-              ? `ਪੁਰਾਤਨ ਬਿਕ੍ਰਮੀ ਸੰਗਰਾਂਦ (${meta.barahMahaRefPa})। ਸੰਕ੍ਰਾਂਤੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ IST): ${sankrantiDual.amritsarTime}, ${sankrantiDual.amritsarDate}। ਬਾਰਹ ਮਾਹਾ: ${meta.pothiUrl}\nhttps://calendar.tatkhalsa.in/`
-              : `Puratan Bikrami Sangrand (${meta.barahMahaRefEn}). Sankranti (Sri Anandpur Sahib IST): ${sankrantiDual.amritsarTime}, ${sankrantiDual.amritsarDate}. Read Barah Maha: ${meta.pothiUrl}\nhttps://calendar.tatkhalsa.in/`,
+              ? `ਪੁਰਾਤਨ ਬਿਕ੍ਰਮੀ ਸੰਗਰਾਂਦ (${prose.barahMahaRefPa})। ਸੰਕ੍ਰਾਂਤੀ (ਸ੍ਰੀ ਅਨੰਦਪੁਰ ਸਾਹਿਬ IST): ${sankrantiDual.amritsarTime}, ${sankrantiDual.amritsarDate}। ਬਾਰਹ ਮਾਹਾ: ${meta.pothiUrl}\nhttps://calendar.tatkhalsa.in/`
+              : `Puratan Bikrami Sangrand (${prose.barahMahaRefEn}). Sankranti (Sri Anandpur Sahib IST): ${sankrantiDual.amritsarTime}, ${sankrantiDual.amritsarDate}. Read Barah Maha: ${meta.pothiUrl}\nhttps://calendar.tatkhalsa.in/`,
             categories: 'Sangrand,Tat Khalsa Puratan Jantri',
           });
         }
