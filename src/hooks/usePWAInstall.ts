@@ -28,9 +28,6 @@ export function usePWAInstall() {
   const [isIOS, setIsIOS] = useState<boolean>(() => detectIsIOS());
 
   useEffect(() => {
-    setIsInstalled(detectIsStandalone());
-    setIsIOS(detectIsIOS());
-
     const mql = window.matchMedia('(display-mode: standalone)');
     const handleDisplayModeChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
