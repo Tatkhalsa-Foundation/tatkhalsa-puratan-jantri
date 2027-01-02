@@ -944,6 +944,16 @@ export default function App() {
             >
               {isPa ? '.ics / ਸਿੰਕ' : 'Export .ics'}
             </button>
+            <a
+              href="https://komjot.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-komjot-link"
+              className="inline-flex items-center gap-1 min-h-[36px] py-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary-text)] hover:underline underline-offset-4"
+            >
+              <span>Made by KomJot</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </footer>
